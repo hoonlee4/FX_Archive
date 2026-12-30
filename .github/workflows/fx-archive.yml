@@ -14,6 +14,7 @@ on:
       - '.github/workflows/fx-archive.yml'
   schedule:
     - cron: '0 0 * * 0,1,3,5' # Seoul 09:00 videos
+    - cron: '40 0 * * 0,1,3,5' # Seoul 09:40 analysis retry
     - cron: '20 0 * * 0,1,3,5' # Seoul 09:20 calendars
     - cron: '0 1 * * 1'       # Seoul Monday 10:00 tools
     - cron: '0 10 * * 0,1,3,5' # Seoul 19:00 audit
@@ -23,7 +24,7 @@ on:
         description: 'Choose a read-only test, or publish after activation'
         default: validate
         type: choice
-        options: [validate, probe, test-discovery, test-analysis, test-videos, test-tools, test-calendars, monitor, publish, update-tools, update-calendars]
+        options: [validate, probe, test-discovery, test-analysis, test-videos, test-tools, test-calendars, monitor, publish, update-tools, update-calendars, update-videos, update-analyses]
 permissions:
   contents: read
 concurrency:
@@ -60,6 +61,7 @@ jobs:
           if [[ "$EVENT" == schedule ]]; then
             case "$CRON" in
               '0 0 * * 0,1,3,5') if [[ "$VIDEO_ACTIVE" == true ]]; then mode=videos; fi ;;
+              '40 0 * * 0,1,3,5') if [[ "$VIDEO_ACTIVE" == true ]]; then mode=analyses; fi ;;
               '20 0 * * 0,1,3,5') if [[ "$CALENDAR_ACTIVE" == true ]]; then mode=calendars; fi ;;
               '0 1 * * 1') mode=tools ;;
               '0 10 * * 0,1,3,5') mode=monitor ;;
@@ -67,7 +69,13 @@ jobs:
             esac
           elif [[ "$EVENT" == workflow_dispatch ]]; then
             mode="$INPUT_MODE"
-            if [[ "$mode" == update-tools ]]; then
+            if [[ "$mode" == update-videos ]]; then
+              [[ "$ACTIVE" == true ]] || exit 1
+              mode=videos
+            elif [[ "$mode" == update-analyses ]]; then
+              [[ "$ACTIVE" == true ]] || exit 1
+              mode=analyses
+            elif [[ "$mode" == update-tools ]]; then
               [[ "$ACTIVE" == true ]] || exit 1
               mode=tools
             elif [[ "$mode" == update-calendars ]]; then
@@ -75,7 +83,7 @@ jobs:
               mode=calendars
             fi
           fi
-          if [[ "$ACTIVE" == true && ( "$mode" == videos || "$mode" == tools || "$mode" == calendars || "$mode" == publish || "$EVENT" == push ) ]]; then
+          if [[ "$ACTIVE" == true && ( "$mode" == videos || "$mode" == analyses || "$mode" == tools || "$mode" == calendars || "$mode" == publish || "$EVENT" == push ) ]]; then
             deploy=true
           fi
           if [[ "$mode" == publish && "$deploy" != true ]]; then
@@ -93,7 +101,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           case "$MODE" in
-            videos|tools|calendars|monitor|test-analysis|test-discovery) python3 scripts/archive.py "$MODE" ;;
+            videos|analyses|tools|calendars|monitor|test-analysis|test-discovery) python3 scripts/archive.py "$MODE" ;;
             test-videos|test-tools|test-calendars)
               tmp=$(mktemp -d)
               cp index.html catalog.json external-tools.json "$tmp/"
@@ -106,7 +114,7 @@ jobs:
             *) exit 1 ;;
           esac
       - name: Commit only catalog changes
-        if: steps.mode.outputs.mode == 'videos' || steps.mode.outputs.mode == 'tools' || steps.mode.outputs.mode == 'calendars'
+        if: steps.mode.outputs.mode == 'videos' || steps.mode.outputs.mode == 'analyses' || steps.mode.outputs.mode == 'tools' || steps.mode.outputs.mode == 'calendars'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

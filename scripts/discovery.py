@@ -62,8 +62,9 @@ def candidates(category,seen):
         if category=="2D 이펙트" and not re.search(r"after effects|aftereffects|애프터 이펙트",blob):continue
         try:
             proof=api("https://www.youtube.com/oembed",{"url":yt_url(i),"format":"json"},timeout=20)
-            _,sec=metadata(i)
-            if not 15<=sec<=900 or not proof.get("title"):continue
+            try: _,sec=metadata(i)
+            except (Stop,ValueError): sec=0
+            if not proof.get("title"):continue
         except (Stop,ValueError):continue
         output.append({"id":i,"snippet":{"title":proof["title"],"description":desc,"publishedAt":ts},"contentDetails":{"duration":f"PT{sec}S"},"status":{"privacyStatus":"public","embeddable":True}})
     print(f"{category}: {len(output)} verified metadata candidates via {feed_ok} public creator feeds")

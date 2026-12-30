@@ -21,10 +21,29 @@ class Tests(unittest.TestCase):
         analysis["segments"][1]["start"]=5
         analysis["screenObserved"]=False
         self.assertIsNone(archive.prepare_video("123456789ab","이펙트영상",candidate,20,analysis))
-    def test_no_keys(self):
-        with patch.dict(archive.os.environ,{},clear=True):
-            with self.assertRaises(archive.Stop):
-                archive.videos({})
+    def test_registration_without_analysis(self):
+        item={"id":"123456789ab","snippet":{"title":"AI Unity VFX creation","description":"Build a shader","publishedAt":"2026-12-30T00:00:00Z"},"status":{"privacyStatus":"public","embeddable":True},"contentDetails":{}}
+        self.assertTrue(archive.relevant_metadata("AI영상",item))
+        self.assertFalse(archive.relevant_metadata("AI영상",{**item,"snippet":{"title":"AI video generation","description":"Movie trailer"}}))
+        v,t=archive.pending_video(item["id"],"AI영상",item,0)
+        self.assertEqual(t["status"],"pending")
+        self.assertEqual(t["segments"],[])
+        self.assertEqual(v["analysis"],{})
+        self.assertNotIn("duration",v)
+    def test_retry_preserves_and_completes(self):
+        item={"snippet":{"title":"Example","publishedAt":"2026-12-30T00:00:00Z"}}
+        v,t=archive.pending_video("123456789ab","이펙트영상",item,20)
+        v["analysis"]={"visual":"기존"}
+        c={"videos":[v],"videoTimelines":{"123456789ab":t}}
+        a={"relevant":True,"screenObserved":True,"description":"실습","tags":["VFX"],"analysis":{x:"실습" for x in archive.FIELDS},"segments":[{"start":i,"end":i+5,"title":"예시","detail":"화면","tip":"제안"} for i in [0,5,10]]}
+        with patch.dict(archive.os.environ,{"GEMINI_API_KEY":"test"}), patch.object(archive,"gemini",side_effect=archive.Stop("API error")):
+            self.assertEqual(archive.retry_analyses(c),1)
+            self.assertEqual(c["videoTimelines"]["123456789ab"]["status"],"pending")
+        with patch.dict(archive.os.environ,{"GEMINI_API_KEY":"test"}), patch.object(archive,"gemini",return_value=a):
+            self.assertEqual(archive.retry_analyses(c),0)
+        self.assertEqual(c["videoTimelines"]["123456789ab"]["status"],"visual")
+        self.assertEqual(v["analysis"]["visual"],"기존")
+        self.assertEqual(v["analysis"]["tech"],"실습")
     def test_current_archive(self):
         archive.validate(archive.read(archive.CAT),archive.read(archive.TOOLS))
 

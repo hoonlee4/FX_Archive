@@ -21,3 +21,7 @@ Actions → FX Archive independent automation → Run workflow:
 GitHub Pages Source를 GitHub Actions로 변경한 다음 변수 설정 및 publish를 실행해야 자동 생성된 커밋을 실제 Pages에 배포할 수 있습니다. 실제 운영 URL의 데이터 일치가 확인된 후 중복 ChatGPT 예약 작업을 종료합니다.
 현재 도구 검색은 검증 가능한 GitHub Pages 웹 도구에 한정됩니다. 신작게임달력의 공개 EXACT 데이터와 WAME 공개 ICS를 수집하며 불확실한 일정은 보류합니다. YouTube Data API 키가 없으면 기존 등록 제작자 중심의 공개 피드 검색으로 제한됩니다. 영상 분석은 무료 Gemini 모델이 실제 입력을 처리해 타임스탬프를 반환할 때만 등록합니다.
 GitHub Actions에서 실패한 실행의 알림을 받으려면 GitHub 계정 Notifications의 Actions 실패 알림 설정을 확인합니다.
+
+
+## 영상 수집/분석 분리
+월·수·금·일 09:00 공개 메타데이터에서 관련성이 확인된 영상을 먼저 등록합니다. 상세 분석이 없으면 분석 대기 상태이며 재생 시간 미확인도 허용합니다. 09:40 별도 재분석은 매회 최대 3개 대기 자료를 오래된 시도 순으로 처리하며 무료 API 실패 시 기존 자료와 대기 상태를 보존합니다. `update-videos`, `update-analyses` 수동 실행 가능. API 키가 없는 공개 피드 경로는 검색 범위가 제한됩니다.

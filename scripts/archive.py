@@ -165,39 +165,106 @@ def check_video_links(c):
             status,note="unknown","YouTube Data API에서 공개 재생 여부 미확인."
         checks[i]={"status":status,"checkedAt":DAY,"note":note}
 
+def relevant_metadata(category,item):
+    sn=item.get("snippet",{})
+    blob=(sn.get("title","")+" "+sn.get("description","")).lower()
+    vfx=bool(re.search(r"\bvfx\b|visual effects|particle|niagara|shader|flipbook|sprite sheet|이펙트|셰이더|パーティクル",blob))
+    engine=bool(re.search(r"unity|unreal|niagara|houdini|game|게임|ue[45]",blob))
+    if category=="게임영상":
+        return bool(re.search(r"gameplay|game play|combat|battle|trailer|전투|트레일러|게임플레이",blob))
+    if category=="AI영상":
+        return vfx and engine and bool(re.search(r"\bai\b|gemini|claude|chatgpt|astra|comfyui|인공지능",blob)) and bool(re.search(r"creat|mak|build|generat|workflow|tutorial|breakdown|implement|제작|만들|구현|개선",blob))
+    if category=="2D 이펙트":
+        return vfx and bool(re.search(r"after effects|aftereffects|애프터 이펙트",blob)) and bool(re.search(r"game|unity|unreal|sprite|flipbook|게임|스프라이트",blob))
+    return vfx and engine
+
+def pending_video(i,category,item,sec):
+    sn=item["snippet"]
+    title=clean(sn.get("title"),200)
+    pub=sn.get("publishedAt","")[:10]
+    if not title or not DATE.fullmatch(pub): return None
+    if re.search(r"(?:AIza[\w-]{30,}|AQ\.[\w-]{30,}|gh[pousr]_[\w]{25,}|sk-[\w-]{24,})",title): return None
+    v={"id":"auto_"+i,"category":category,"title":title,"youtubeUrl":yt_url(i),
+       "dayLabel":"월화수목금토일"[NOW.weekday()]+"요일 ("+NOW.strftime("%m/%d")+")",
+       "addedAt":NOW.isoformat(),"publishedAt":pub,"tags":[category],
+       "description":"공개 영상의 제목·설명으로 분야 관련성을 확인한 레퍼런스입니다. 실제 화면의 제작 기법과 구간별 분석은 검증 후 자동 추가됩니다.",
+       "analysis":{}}
+    if sec>0:v["duration"]=f"{sec//60}:{sec%60:02}"
+    t={"status":"pending","sourceUrl":yt_url(i),"checkedAt":DAY,
+       "basis":"공개 원본 메타데이터를 확인했습니다. 실제 화면 분석은 아직 완료되지 않았으며 향후 자동 재시도합니다.","segments":[]}
+    return v,t
+
 def videos(c):
-    if not os.environ.get("GEMINI_API_KEY"): raise Stop("GEMINI_API_KEY missing; no data changed")
-    seen=known_ids(c); found=0; attempts=0; failures=0
-    # Bound requests to 4 searches and at most 8 analysis calls per run.
+    seen=known_ids(c); found=0; failures=0; successful=0
     for category,query in CATEGORIES.items():
-        if os.environ.get("YOUTUBE_API_KEY"):
-            search=yt_api("search",part="snippet",type="video",q=query,order="date",maxResults=15,videoEmbeddable="true",publishedAfter=(NOW-dt.timedelta(days=90)).isoformat())
-            candidates=[x["id"]["videoId"] for x in search.get("items",[]) if ID.fullmatch(x["id"].get("videoId","")) and x["id"]["videoId"] not in seen]
-            if not candidates: continue
-            details=yt_api("videos",part="snippet,contentDetails,status",id=",".join(candidates)).get("items",[])
-        else:
-            from discovery import candidates as feed_candidates
-            details=feed_candidates(category,seen)
-        category_attempts=0
+        try:
+            if os.environ.get("YOUTUBE_API_KEY"):
+                search=yt_api("search",part="snippet",type="video",q=query,order="date",maxResults=15,videoEmbeddable="true",publishedAfter=(NOW-dt.timedelta(days=90)).isoformat())
+                ids=[x["id"]["videoId"] for x in search.get("items",[]) if ID.fullmatch(x["id"].get("videoId","")) and x["id"]["videoId"] not in seen]
+                details=yt_api("videos",part="snippet,contentDetails,status",id=",".join(ids)).get("items",[]) if ids else []
+            else:
+                from discovery import candidates as feed_candidates
+                details=feed_candidates(category,seen)
+            successful+=1
+        except (Stop,ValueError,KeyError) as exc:
+            failures+=1; print(f"::warning::{category} search unavailable: {exc}"); continue
         for item in details:
-            i=item["id"]; sec=duration(item["contentDetails"]["duration"])
-            if i in seen or not 15<=sec<=900 or item["status"].get("privacyStatus")!="public" or not item["status"].get("embeddable"): continue
-            sn=item["snippet"]; blob=(sn["title"]+" "+sn.get("description","")).lower()
-            if category=="AI영상" and not (re.search(r"\bai\b|gemini|claude|chatgpt|astra|comfyui|인공지능",blob) and re.search(r"vfx|niagara|shader|이펙트|셰이더|flipbook|texture",blob)): continue
-            if category=="2D 이펙트" and not re.search(r"after effects|aftereffects|애프터 이펙트",blob): continue
-            if attempts>=8 or category_attempts>=2: break
-            attempts+=1; category_attempts+=1
-            try: result=prepare_video(i,category,item,sec,gemini(i,category,item,sec))
-            except Stop as exc:
-                raise Stop(f"Analysis deferred: {i}: {exc}; no changes committed") from None
+            i=item["id"]; sec=duration(item.get("contentDetails",{}).get("duration",""))
+            if not ID.fullmatch(i) or i in seen or item["status"].get("privacyStatus")!="public" or not item["status"].get("embeddable") or not relevant_metadata(category,item):continue
+            result=pending_video(i,category,item,sec)
             if result:
-                v,t=result; c["videos"].insert(0,v); c["videoTimelines"][i]=t; seen.add(i); found+=1
-                print(f"Accepted {category}: {i}"); break
-    if failures: raise Stop(f"{failures} analysis request(s) failed. No partial batch committed.")
-    check_video_links(c)
-    c["videoCheckedAt"]=DAY
-    if found: c["videoUpdatedAt"]=DAY
-    print(f"Video search completed: {found} added, {attempts} analyzed")
+                v,t=result;c["videos"].insert(0,v);c["videoTimelines"][i]=t;seen.add(i);found+=1
+                print(f"Registered analysis pending {category}: {i}");break
+    if not successful:raise Stop("All video searches failed; catalog unchanged")
+    try:check_video_links(c)
+    except (Stop,ValueError,KeyError) as exc: print(f"::warning::Link recheck unavailable: {exc}")
+    if not failures:c["videoCheckedAt"]=DAY
+    if found:c["videoUpdatedAt"]=DAY
+    print(f"Video search completed: {found} added pending, {failures} categories failed")
+
+def retry_analyses(c):
+    """Separate scheduled retry: no search dependency, no fabricated analysis."""
+    if not os.environ.get("GEMINI_API_KEY"):
+        raise Stop("GEMINI_API_KEY missing; pending materials retained")
+    by_id={yt_id(v["youtubeUrl"]):v for v in c["videos"]}
+    attempts=c.setdefault("videoAnalysisAttempts",{})
+    pending=sorted((i for i,t in c["videoTimelines"].items() if t["status"]=="pending" and i in by_id),
+                   key=lambda i:(attempts.get(i,{}).get("at",""),i))
+    count=0; failures=0
+    for i in pending[:3]:
+        v=by_id[i]; sec=0
+        raw=v.get("duration","")
+        if re.fullmatch(r"\d+:\d{2}",raw or ""):
+            minute,second=map(int,raw.split(":")); sec=minute*60+second
+        if not sec:
+            try:
+                from discovery import metadata
+                _,sec=metadata(i)
+            except (Stop,ValueError):pass
+        if not 15<=sec<=900:
+            attempts[i]={"at":NOW.isoformat(),"status":"duration-unverified"}
+            continue
+        item={"snippet":{"title":v["title"],"publishedAt":v.get("publishedAt",DAY)}}
+        try:
+            result=prepare_video(i,v["category"],item,sec,gemini(i,v["category"],item,sec))
+        except (Stop,ValueError,KeyError) as exc:
+            attempts[i]={"at":NOW.isoformat(),"status":"api-unavailable"}
+            failures+=1; print(f"::warning::Analysis deferred for {i}: {exc}")
+            break
+        if not result:
+            attempts[i]={"at":NOW.isoformat(),"status":"unverified"}
+            continue
+        analyzed,t=result
+        # Keep existing user/legacy analysis fields; new empty records get all results.
+        v["analysis"]={**analyzed["analysis"],**v.get("analysis",{})}
+        if not v.get("description") or v["description"].startswith("공개 영상의 제목·설명으로"):
+            v["description"]=analyzed["description"]
+        for k in ("subject","purpose","style","engine","effect","duration"):
+            if not v.get(k) and analyzed.get(k):v[k]=analyzed[k]
+        c["videoTimelines"][i]=t
+        attempts[i]={"at":NOW.isoformat(),"status":"complete"};count+=1
+    print(f"Analysis retry: {count} completed; {len(pending)-count} pending; {failures} API failures")
+    return failures
 
 def tools(t):
     # GitHub repository search only: require public, non-archived, browser demo on github.io
@@ -251,12 +318,15 @@ def verify_live(c,t):
             time.sleep(15)
 
 def main():
-    parser=argparse.ArgumentParser(); parser.add_argument("mode",choices=["validate","videos","tools","monitor","test-analysis","calendars","test-discovery"]); args=parser.parse_args()
+    parser=argparse.ArgumentParser(); parser.add_argument("mode",choices=["validate","videos","tools","monitor","test-analysis","calendars","test-discovery","analyses"]); args=parser.parse_args()
     c,t=read(CAT),read(TOOLS); validate(c,t)
     if args.mode=="videos":
         before=list(c["videos"]); videos(c); validate(c,t)
         assert all(x in c["videos"] for x in before)
         save(CAT,c)
+    elif args.mode=="analyses":
+        failures=retry_analyses(c); validate(c,t); save(CAT,c)
+        if failures: print("::warning::Free analysis unavailable; pending queue preserved")
     elif args.mode=="tools":
         before=list(t["tools"]); tools(t); validate(c,t)
         assert all(x in t["tools"] for x in before)
