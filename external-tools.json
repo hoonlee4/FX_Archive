@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "lastCheckedAt": null,
+  "lastAddedAt": "2026-12-28",
+  "tools": [
+    {
+      "key": "fireball",
+      "title": "Fireball FX Editor",
+      "owner": "haruyoshi1818",
+      "url": "https://haruyoshi1818.github.io/my_hobby/",
+      "cat": "이펙트 편집",
+      "icon": "fire-flame-curved",
+      "desc": "파이어볼 이펙트 실시간 편집",
+      "tags": [
+        "파이어볼",
+        "3D",
+        "WebGL"
+      ],
+      "gpu": true
+    },
+    {
+      "key": "texturemaker",
+      "title": "EffectTextureMaker",
+      "owner": "mebiusbox",
+      "url": "https://mebiusbox.github.io/contents/EffectTextureMaker/",
+      "cat": "텍스처 생성",
+      "icon": "layer-group",
+      "desc": "절차적 VFX 텍스처, 노멀맵, 애니메이션 시트 제작",
+      "tags": [
+        "텍스처",
+        "노이즈",
+        "플립북",
+        "WebGL"
+      ],
+      "gpu": true
+    },
+    {
+      "key": "2vfx",
+      "externalOnly": true,
+      "title": "2VFX",
+      "owner": "2VFX",
+      "url": "https://2vfx.online/editor",
+      "cat": "이펙트 편집",
+      "icon": "burst",
+      "desc": "불꽃·연기·스파크 등 파티클 편집, 3D 모델 적용과 투명 스프라이트 시트 생성",
+      "tags": [
+        "Unity",
+        "3D 파티클",
+        "초기 프로토타입",
+        "WebGL"
+      ],
+      "gpu": true
+    },
+    {
+      "key": "tsubunova",
+      "externalOnly": true,
+      "title": "TsubuNova",
+      "owner": "HarukiExplorer",
+      "url": "https://tsubunova-demo.h72067341.workers.dev/",
+      "cat": "이펙트 편집",
+      "icon": "wand-magic-sparkles",
+      "desc": "파티클과 셰이더를 조합하는 3D VFX 에디터. 브라우저 데모에서 편집 가능",
+      "tags": [
+        "3D",
+        "셰이더",
+        "웹 데모"
+      ],
+      "gpu": true
+    },
+    {
+      "key": "particle",
+      "externalOnly": true,
+      "title": "Particle Texture Generator",
+      "owner": "Eric VFX Studio",
+      "url": "https://ericvfxstudio.com/tools/particle-texture/",
+      "cat": "텍스처 생성",
+      "icon": "star",
+      "desc": "글로우, 스파크, 쇼크웨이브, 연기·화염용 PNG 텍스처 생성",
+      "tags": [
+        "무료",
+        "PNG",
+        "Unity"
+      ]
+    },
+    {
+      "key": "magiccircle",
+      "externalOnly": true,
+      "title": "Magic Circle Generator",
+      "owner": "Eric VFX Studio",
+      "url": "https://ericvfxstudio.com/tools/magic-circle/",
+      "cat": "텍스처 생성",
+      "icon": "circle-notch",
+      "desc": "소환진·룬·마법진의 레이어와 글로우 조절 후 투명 PNG 내보내기",
+      "tags": [
+        "무료",
+        "마법진",
+        "2048px"
+      ]
+    },
+    {
+      "key": "noise",
+      "externalOnly": true,
+      "title": "Noise Texture Generator",
+      "owner": "Eric VFX Studio",
+      "url": "https://ericvfxstudio.com/tools/noise-texture/",
+      "cat": "텍스처 생성",
+      "icon": "wave-square",
+      "desc": "Perlin, Voronoi, Turbulence 노이즈와 디졸브 마스크, RGBA 노이즈 팩 제작",
+      "tags": [
+        "무료",
+        "Shader Graph",
+        "타일러블"
+      ]
+    },
+    {
+      "key": "flipbook",
+      "externalOnly": true,
+      "title": "VFX Flipbook Tool",
+      "owner": "Eric VFX Studio",
+      "url": "https://ericvfxstudio.com/tools/flipbook/",
+      "cat": "플립북 · 변환",
+      "icon": "film",
+      "desc": "PNG 시퀀스·영상·GIF를 스프라이트 시트로 변환하고 프레임 분리",
+      "tags": [
+        "무료",
+        "PNG",
+        "GIF",
+        "Unity"
+      ]
+    },
+    {
+      "key": "flowmap",
+      "title": "Flow Map Generator",
+      "owner": "Pavel Zosim",
+      "url": "https://www.pavelzosim.com/online-tools/flow-map-generator/",
+      "cat": "셰이더 · 맵",
+      "icon": "water",
+      "desc": "소용돌이, 방향 벡터, Curl Noise를 조합·페인팅하여 UV 흐름용 텍스처 제작",
+      "tags": [
+        "무료",
+        "디스토션",
+        "Flow Map",
+        "4K"
+      ]
+    },
+    {
+      "key": "channelpack",
+      "title": "PBR Channel Packer",
+      "owner": "Pavel Zosim",
+      "url": "https://www.pavelzosim.com/online-tools/pbr-channel-packer/",
+      "cat": "셰이더 · 맵",
+      "icon": "grip",
+      "desc": "마스크를 R·G·B·A 채널로 병합하고 레벨·반전 조절 후 PNG 출력",
+      "tags": [
+        "무료",
+        "RGBA",
+        "4K"
+      ]
+    },
+    {
+      "key": "sdf",
+      "title": "SDF Texture Generator",
+      "owner": "Pavel Zosim",
+      "url": "https://www.pavelzosim.com/online-tools/sdf-texture-generator/",
+      "cat": "셰이더 · 맵",
+      "icon": "draw-polygon",
+      "desc": "이미지에서 Signed Distance Field를 생성해 아웃라인·글로우·디졸브용 마스크 제작",
+      "tags": [
+        "무료",
+        "SDF",
+        "마스크"
+      ]
+    },
+    {
+      "key": "normalmap",
+      "title": "NormalMap-Online",
+      "owner": "Christian Petry",
+      "url": "https://cpetry.github.io/NormalMap-Online/",
+      "cat": "셰이더 · 맵",
+      "icon": "cube",
+      "desc": "높이맵을 이용해 노멀, 디스플레이스먼트, AO 및 스페큘러 맵 생성",
+      "tags": [
+        "무료",
+        "Normal Map",
+        "WebGL"
+      ],
+      "gpu": true
+    }
+  ]
+}
