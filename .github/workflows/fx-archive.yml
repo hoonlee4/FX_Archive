@@ -10,6 +10,7 @@ on:
       - 'scripts/test_archive.py'
       - 'scripts/probe.py'
       - 'scripts/calendars.py'
+      - 'scripts/discovery.py'
       - '.github/workflows/fx-archive.yml'
   schedule:
     - cron: '0 0 * * 0,1,3,5' # Seoul 09:00 videos
@@ -22,7 +23,7 @@ on:
         description: 'Choose a read-only test, or publish after activation'
         default: validate
         type: choice
-        options: [validate, probe, test-analysis, test-videos, test-tools, test-calendars, monitor, publish, update-tools, update-calendars]
+        options: [validate, probe, test-discovery, test-analysis, test-videos, test-tools, test-calendars, monitor, publish, update-tools, update-calendars]
 permissions:
   contents: read
 concurrency:
@@ -92,7 +93,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           case "$MODE" in
-            videos|tools|calendars|monitor|test-analysis) python3 scripts/archive.py "$MODE" ;;
+            videos|tools|calendars|monitor|test-analysis|test-discovery) python3 scripts/archive.py "$MODE" ;;
             test-videos|test-tools|test-calendars)
               tmp=$(mktemp -d)
               cp index.html catalog.json external-tools.json "$tmp/"
