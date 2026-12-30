@@ -89,7 +89,7 @@ AI영상은 생성형 AI를 활용해 게임 엔진용 이펙트, 셰이더, 텍
 2D 이펙트는 After Effects로 게임용 2D VFX/스프라이트/플립북을 실제 제작할 때만 적합합니다.
 실제 화면을 보지 못했거나 적합하지 않으면 relevant=false. 제목/설명만 보고 타임스탬프나 기술을 지어내지 마세요.
 실제로 관찰된 화면/제작자 설명과 추론 또는 실무 재현 제안을 명확히 분리. 추정은 추정이라고 표기. 구간은 정수 초, 실제 영상 범위 안, 3~8개, 겹치지 않도록. 각 구간 detail은 실제 화면의 모양/색/움직임/구현 단서, tip은 실습 제안. 한국어로 간결하고 구체적으로 작성.
-JSON 객체만 반환: {{ "relevant":true, "screenObserved":true, "description":"", "subject":"", "purpose":"", "style":"", "engine":"", "effect":"", "tags":[""], "analysis":{{{','.join('"'+x+'":""' for x in FIELDS)}}}, "segments":[{{"start":0,"end":3,"title":"","detail":"","tip":""}}] }}.
+description은 1~2문장, 220자 이내. keyTechniques에 핵심 기법 3~4개(10~45자), 확인되지 않은 것은 재현 제안으로 표시. JSON 객체만 반환: {{ "relevant":true, "screenObserved":true, "description":"", "subject":"", "purpose":"", "style":"", "engine":"", "effect":"", "tags":[""], "keyTechniques":[""], "analysis":{{{','.join('"'+x+'":""' for x in FIELDS)}}}, "segments":[{{"start":0,"end":3,"title":"","detail":"","tip":""}}] }}.
 실제 화면을 분석할 수 없으면 relevant=false, screenObserved=false. 오디오나 음악을 복제하지 말 것."""
     data={"contents":[{"parts":[{"fileData":{"fileUri":yt_url(i)}},{"text":prompt}]}],"generationConfig":{"responseMimeType":"application/json","temperature":0.2,"maxOutputTokens":8192}}
     result=api("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",headers={"x-goog-api-key":key,"Content-Type":"application/json"},data=data,timeout=180)
@@ -118,11 +118,34 @@ def prepare_video(i,category,item,sec,a):
     taglist=list(dict.fromkeys(clean(x,40) for x in tags if clean(x,40)))[:8]
     basis="Gemini API에 공개 YouTube 영상을 직접 입력하여 자동 분석한 결과입니다. 타임스탬프는 AI의 화면 관찰에 따른 근사값이며 사람의 독립 검수는 미실시입니다. "+analysis["basis"]
     analysis["basis"]=basis
+    raw_tech=a.get("keyTechniques",[])
+    if isinstance(raw_tech,list):
+        analysis["keyTechniques"]=[clean(x,100) for x in raw_tech if clean(x,100)][:4]
     sn=item["snippet"]
     v={"id":"auto_"+i,"category":category,"title":clean(sn["title"],200),"youtubeUrl":yt_url(i),"dayLabel":"월화수목금토일"[NOW.weekday()]+"요일 ("+NOW.strftime("%m/%d")+")","addedAt":NOW.isoformat(),"publishedAt":sn["publishedAt"][:10],"duration":f"{sec//60}:{sec%60:02}","tags":taglist,"analysis":analysis}
-    for k in ("description","subject","purpose","style","engine","effect"): v[k]=clean(a.get(k),1000)
+    for k in ("description","subject","purpose","style","engine","effect"): v[k]=clean(a.get(k),220 if k=="description" else 1000)
     if not v["description"] or not v["title"]: return None
+    if re.search(r"(?:AIza[\w-]{30,}|AQ\.[\w-]{30,}|gh[pousr]_[\w]{25,}|sk-[\w-]{24,})",json.dumps([v,segments],ensure_ascii=False)): return None
     return v,{"status":"visual","sourceUrl":yt_url(i),"checkedAt":DAY,"basis":basis,"segments":segments}
+
+def check_video_links(c):
+    ids=known_ids(c)
+    checks=c.setdefault("videoChecks",{})
+    batch=sorted(ids,key=lambda i: (checks.get(i,{}).get("checkedAt",""), i))[:12]
+    if not batch: return
+    data=yt_api("videos",part="snippet,status",id=",".join(batch))
+    items={v["id"]:v for v in data.get("items",[])}
+    for i in batch:
+        item=items.get(i)
+        if not item:
+            status,note="unknown","YouTube Data API 조회 결과에서 누락. 삭제 또는 비공개로 단정하지 않음."
+        elif item["status"].get("privacyStatus")=="public" and item["status"].get("embeddable"):
+            status,note="available","YouTube Data API 공개/임베드 가능 확인. 지역별 실제 재생 가능 여부는 별도."
+        elif item["status"].get("embeddable") is False:
+            status,note="unavailable","YouTube Data API에서 임베드 불가 확인. 삭제 여부는 단정하지 않음."
+        else:
+            status,note="unknown","YouTube Data API에서 공개 재생 여부 미확인."
+        checks[i]={"status":status,"checkedAt":DAY,"note":note}
 
 def videos(c):
     if not os.environ.get("GEMINI_API_KEY") or not os.environ.get("YOUTUBE_API_KEY"): raise Stop("Both free-tier API secrets are required; no data changed")
@@ -133,14 +156,15 @@ def videos(c):
         candidates=[x["id"]["videoId"] for x in search.get("items",[]) if ID.fullmatch(x["id"].get("videoId","")) and x["id"]["videoId"] not in seen]
         if not candidates: continue
         details=yt_api("videos",part="snippet,contentDetails,status",id=",".join(candidates))
+        category_attempts=0
         for item in details.get("items",[]):
             i=item["id"]; sec=duration(item["contentDetails"]["duration"])
             if i in seen or not 15<=sec<=900 or item["status"].get("privacyStatus")!="public" or not item["status"].get("embeddable"): continue
             sn=item["snippet"]; blob=(sn["title"]+" "+sn.get("description","")).lower()
             if category=="AI영상" and not (re.search(r"\bai\b|gemini|claude|chatgpt|astra|comfyui|인공지능",blob) and re.search(r"vfx|niagara|shader|이펙트|셰이더|flipbook|texture",blob)): continue
             if category=="2D 이펙트" and not re.search(r"after effects|aftereffects|애프터 이펙트",blob): continue
-            if attempts>=8: break
-            attempts+=1
+            if attempts>=8 or category_attempts>=2: break
+            attempts+=1; category_attempts+=1
             try: result=prepare_video(i,category,item,sec,gemini(i,category,item,sec))
             except Stop as exc:
                 failures+=1; print(f"Analysis deferred: {i}: {exc}"); break
@@ -148,8 +172,9 @@ def videos(c):
                 v,t=result; c["videos"].insert(0,v); c["videoTimelines"][i]=t; seen.add(i); found+=1
                 print(f"Accepted {category}: {i}"); break
     if failures: raise Stop(f"{failures} analysis request(s) failed. No partial batch committed.")
-    if attempts and not found: raise Stop("Candidates found but none met the analysis/selection rules; previous catalog remains")
-    c["videoUpdatedAt"]=DAY
+    check_video_links(c)
+    c["videoCheckedAt"]=DAY
+    if found: c["videoUpdatedAt"]=DAY
     print(f"Video search completed: {found} added, {attempts} analyzed")
 
 def tools(t):
@@ -223,7 +248,7 @@ def main():
         print("Gemini video analysis test passed:",len(result[1]["segments"]),"validated timestamp ranges; no data changed")
     elif args.mode=="monitor":
         verify_live(c,t)
-        for label,date,days in [("videos",c.get("videoUpdatedAt"),4),("tools",t.get("lastCheckedAt"),8)]:
+        for label,date,days in [("videos",c.get("videoCheckedAt") or c.get("videoUpdatedAt"),4),("tools",t.get("lastCheckedAt"),8)]:
             if not isinstance(date,str) or not DATE.fullmatch(date) or (NOW.date()-dt.date.fromisoformat(date)).days>days: raise Stop(label+" update is stale")
     print(f"Validated: {len(c['videos'])} catalog videos, {len(t['tools'])} tools, {len(c['schedules'])} calendar rows")
 if __name__=="__main__":
