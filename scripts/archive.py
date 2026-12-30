@@ -204,7 +204,7 @@ def verify_live(c,t):
             time.sleep(15)
 
 def main():
-    parser=argparse.ArgumentParser(); parser.add_argument("mode",choices=["validate","videos","tools","monitor"]); args=parser.parse_args()
+    parser=argparse.ArgumentParser(); parser.add_argument("mode",choices=["validate","videos","tools","monitor","test-analysis"]); args=parser.parse_args()
     c,t=read(CAT),read(TOOLS); validate(c,t)
     if args.mode=="videos":
         before=list(c["videos"]); videos(c); validate(c,t)
@@ -214,6 +214,13 @@ def main():
         before=list(t["tools"]); tools(t); validate(c,t)
         assert all(x in t["tools"] for x in before)
         save(TOOLS,t)
+    elif args.mode=="test-analysis":
+        # Existing known 58-second public video, read-only API connectivity test.
+        candidate=next(v for v in c["videos"] if yt_id(v["youtubeUrl"])=="8OEVQ2SWi0Q")
+        item={"snippet":{"title":candidate["title"],"publishedAt":candidate["publishedAt"]}}
+        result=prepare_video("8OEVQ2SWi0Q","AI영상",item,58,gemini("8OEVQ2SWi0Q","AI영상",item,58))
+        if not result: raise Stop("Gemini's test analysis failed structure or video relevance checks")
+        print("Gemini video analysis test passed:",len(result[1]["segments"]),"validated timestamp ranges; no data changed")
     elif args.mode=="monitor":
         verify_live(c,t)
         for label,date,days in [("videos",c.get("videoUpdatedAt"),4),("tools",t.get("lastCheckedAt"),8)]:

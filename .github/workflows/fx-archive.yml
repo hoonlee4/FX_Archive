@@ -19,7 +19,7 @@ on:
         description: 'Choose a read-only test, or publish after activation'
         default: validate
         type: choice
-        options: [validate, test-videos, test-tools, monitor, publish]
+        options: [validate, test-analysis, test-videos, test-tools, monitor, publish]
 permissions:
   contents: read
 concurrency:
@@ -79,7 +79,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           case "$MODE" in
-            videos|tools|monitor) python3 scripts/archive.py "$MODE" ;;
+            videos|tools|monitor|test-analysis) python3 scripts/archive.py "$MODE" ;;
             test-videos|test-tools)
               tmp=$(mktemp -d)
               cp index.html catalog.json external-tools.json "$tmp/"
