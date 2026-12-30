@@ -29,9 +29,31 @@
       "tags": [
         "이펙트영상"
       ],
-      "description": "공개 영상의 제목·설명으로 분야 관련성을 확인한 레퍼런스입니다. 실제 화면의 제작 기법과 구간별 분석은 검증 후 자동 추가됩니다.",
-      "analysis": {},
-      "duration": "2:59"
+      "description": "Unity URP와 VFX Graph, Shader Graph를 활용해 폭포와 물보라(Ripple, Foam) 이펙트를 단계별로 제작하는 과정을 보여주는 튜토리얼 영상.",
+      "analysis": {
+        "basis": "Gemini API에 공개 YouTube 영상을 직접 입력하여 자동 분석한 결과입니다. 타임스탬프는 AI의 화면 관찰에 따른 근사값이며 사람의 독립 검수는 미실시입니다. 영상 내 Blender 뷰포트 및 Unity Inspector, Node Graph UI 화면을 직접 관찰하여 분석함",
+        "visual": "청색 계열의 투명한 폭포수와 하단부의 흰색 거품 및 물보라가 역동적으로 흐르는 형태",
+        "timing": "0초부터 179초까지 메쉬 제작, 셰이더 그래프, 파라미터 조절 단계가 순차적으로 진행됨",
+        "tech": "Unity URP, VFX Graph, Shader Graph (Voronoi, Lerp, Multiply 노드 등)",
+        "tip": "텍스처 제작 시 Wrap Mode를 활용해 심리스 텍스처를 만드는 것이 중요함",
+        "focus": "셰이더 노드 구성과 메쉬 베이킹의 연계성",
+        "timingPlan": "메쉬 제작(0-23s) -  VFX Graph 설정(23-33s) -  셰이더 및 텍스처 구현(33-179s)",
+        "recipe": "Plane/Circle 메쉬 -  VFX Graph(Mesh Output) -  Voronoi & Panning Shader -  Dissolve 및 Foam 적용",
+        "quality": "카툰/스타일라이즈드 게임에 적합한 깔끔하고 가독성 좋은 셰이더",
+        "practice": "Voronoi 노드와 Time 노드를 조합해 자연스러운 폭포 흐름을 연출하는 연습 추천",
+        "keyTechniques": [
+          "Blender를 이용한 폭포 및 리플 메쉬 제작",
+          "VFX Graph에서 커스텀 메쉬 연결",
+          "Voronoi 노드 기반 물결 및 폼(Foam) 셰이더 제작",
+          "알파 클리핑 및 텍스처 스크롤링 기법"
+        ]
+      },
+      "duration": "2:59",
+      "subject": "Unity 폭포 및 물 이펙트 제작",
+      "purpose": "게임 내 환경(폭포, 물결)에 활용되는 셰이더 및 VFX 그래프 구현법 학습",
+      "style": "스타일리시 3D 게임 에셋",
+      "engine": "Unity",
+      "effect": "폭포수, 물보라, 리플 이펙트"
     },
     {
       "id": "auto_n4x5RxvCkT0",
@@ -4161,11 +4183,54 @@
       ]
     },
     "uQSOxwZj2Mc": {
-      "status": "pending",
+      "status": "visual",
       "sourceUrl": "https://www.youtube.com/watch?v=uQSOxwZj2Mc",
       "checkedAt": "2026-12-30",
-      "basis": "공개 원본 메타데이터를 확인했습니다. 실제 화면 분석은 아직 완료되지 않았으며 향후 자동 재시도합니다.",
-      "segments": []
+      "basis": "Gemini API에 공개 YouTube 영상을 직접 입력하여 자동 분석한 결과입니다. 타임스탬프는 AI의 화면 관찰에 따른 근사값이며 사람의 독립 검수는 미실시입니다. 영상 내 Blender 뷰포트 및 Unity Inspector, Node Graph UI 화면을 직접 관찰하여 분석함",
+      "segments": [
+        {
+          "start": 5,
+          "end": 22,
+          "title": "폭포 메쉬 제작",
+          "detail": "Blender에서 Plane을 생성하고 그리드 형태를 변형하여 폭포가 흘러내릴 곡면 메쉬를 제작함.",
+          "tip": "게임 내 배경 지형의 곡선에 맞춰 메쉬의 형태를 자연스럽게 다듬어주세요."
+        },
+        {
+          "start": 23,
+          "end": 32,
+          "title": "VFX Graph 설정",
+          "detail": "Unity에서 VFX Graph를 생성하고 Output Shader Graph Mesh 노드를 통해 제작한 폭포 메쉬를 할당함.",
+          "tip": "기본 파티클 대신 커스텀 메쉬를 사용하면 정교한 폭포 형태를 유지할 수 있습니다."
+        },
+        {
+          "start": 33,
+          "end": 49,
+          "title": "폭포 셰이더 생성 및 Voronoi 적용",
+          "detail": "URP Shader Graph를 생성하고 Support VFX Graph를 활성화한 뒤, Voronoi 노드를 베이스 컬러에 연결함.",
+          "tip": "노이즈 텍스처 대신 Voronoi 노드를 활용하면 물방울이나 세포 형태의 패턴을 쉽게 만들 수 있습니다."
+        },
+        {
+          "start": 50,
+          "end": 60,
+          "title": "패닝(Panning) 효과",
+          "detail": "Vector2 리플 스피드와 Time 노드를 곱하고 Add 노드로 UV에 더해주어 Voronoi 패턴이 아래로 흐르게 만듦.",
+          "tip": "스피드 값을 조절하여 물이 흘러내리는 속도를 연출할 수 있습니다."
+        },
+        {
+          "start": 61,
+          "end": 124,
+          "title": "폼(Foam) 및 하단 거품 생성",
+          "detail": "Power 노드와 One Minus 노드를 활용해 Voronoi를 디졸브하고, 폭포 하단부에 밝은 거품 영역을 강조함.",
+          "tip": "하단부로 갈수록 텍스처가 밝아지도록 그라데이션 마스크를 결합하면 자연스럽습니다."
+        },
+        {
+          "start": 125,
+          "end": 179,
+          "title": "리플 텍스처 및 최종 디졸브",
+          "detail": "Blender에서 원형 메쉬를 만들어 호수 리플을 배치하고, 스크롤 셰이더와 알파 클리핑을 적용해 완성함.",
+          "tip": "포토샵이나 Krita에서 Shift+W 랩 모드를 활용해 심리스 리플 텍스처를 직접 제작해 보세요."
+        }
+      ]
     },
     "tJJ-w2JzCGQ": {
       "status": "pending",
@@ -4357,5 +4422,19 @@
       "note": "YouTube 공식 oEmbed에 공개 임베드 정보 확인. 실제 지역별 재생 여부는 별도."
     }
   },
-  "videoCheckedAt": "2026-12-30"
+  "videoCheckedAt": "2026-12-30",
+  "videoAnalysisAttempts": {
+    "IJo8cwH2hYA": {
+      "at": "2026-12-30T23:38:29.235773+09:00",
+      "status": "duration-unverified"
+    },
+    "tJJ-w2JzCGQ": {
+      "at": "2026-12-30T23:38:29.235773+09:00",
+      "status": "duration-unverified"
+    },
+    "uQSOxwZj2Mc": {
+      "at": "2026-12-30T23:38:29.235773+09:00",
+      "status": "complete"
+    }
+  }
 }
