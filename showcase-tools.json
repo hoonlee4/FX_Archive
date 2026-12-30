@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-30",
+  "tools": [
+    {
+      "title": "Fireball FX Editor",
+      "url": "https://haruyoshi1818.github.io/my_hobby/",
+      "description": "파이어볼 이펙트 실시간 편집"
+    },
+    {
+      "title": "EffectTextureMaker",
+      "url": "https://mebiusbox.github.io/contents/EffectTextureMaker/",
+      "description": "절차적 VFX 텍스처, 노멀맵, 애니메이션 시트 제작"
+    },
+    {
+      "title": "Noise Texture Generator",
+      "url": "https://ericvfxstudio.com/tools/noise-texture/",
+      "description": "Perlin, Voronoi, Turbulence 노이즈와 디졸브 마스크, RGBA 노이즈 팩 제작"
+    }
+  ]
+}
