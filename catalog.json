@@ -1,8 +1,8 @@
 {
   "version": 1,
   "videoUpdatedAt": "2026-12-30",
-  "scheduleUpdatedAt": "2026-12-28",
-  "scheduleCoverage": "기존 확인 일정 유지 · 2026-12-30 신작게임달력/WAME 원본 접근 실패(일정 재검증 미완료)",
+  "scheduleUpdatedAt": "2026-12-30",
+  "scheduleCoverage": "2026-12-30 신작게임달력 공개 데이터의 EXACT 일정 및 WAME 공개 ICS(2026-12-30~2027-02-28) 확인. 월·연도 경계의 정밀도 불명확한 WAME 일정 12건과 출처·기존 기록 날짜 상충 2건은 보류, 기존 기록 보존. 두 출처의 일정은 변경될 수 있음.",
   "videos": [
     {
       "id": "auto_n4x5RxvCkT0",
@@ -294,6 +294,159 @@
         "tech": "영상 설명 기준: After Effects를 활용하는 Unity 게임 이펙트 제작 튜토리얼입니다. 세부 구현은 원본 영상에서 확인하세요.",
         "tip": "제작 참고 관점: 화염 애니메이션의 프레임 변화가 작은 화면에서도 읽히는지 확인하고 Unity에서 반복 재생을 테스트해 보세요."
       }
+    },
+    {
+      "id": "auto_0UFzxtsvVWs",
+      "youtubeUrl": "https://www.youtube.com/watch?v=0UFzxtsvVWs",
+      "dayLabel": "수요일 (12/30)",
+      "addedAt": "2026-12-30T10:39:01.472Z",
+      "category": "게임영상",
+      "title": "ANANTA: 8 Minutes of Single-Player Gameplay | Game Overview Trailer",
+      "publishedAt": "2026-12-07",
+      "tags": [
+        "액션 RPG",
+        "전투",
+        "캐릭터 교체",
+        "게임플레이"
+      ],
+      "subject": "ANANTA",
+      "purpose": "오픈월드 액션 RPG 전투 연출 참고",
+      "description": "AMD Gaming이 공개한 ANANTA 게임플레이 개요 영상. 도시 탐색, 캐릭터 소개, 무술 전투와 캐릭터 교체 구간을 중심으로 게임 내 스킬의 가독성과 전환 연출을 연구하기 좋은 자료입니다.",
+      "analysis": {
+        "basis": "AMD Gaming 공개 설명과 시간표, YouTube oEmbed 제목/ID를 확인했습니다. 실제 영상 프레임 및 내부 제작 정보는 직접 검증하지 못했으며 아래 시각 분석은 관찰 과제와 재현 제안입니다.",
+        "visual": "관찰 과제: 전투 구간에서 스킬 방향, 캐릭터 실루엣, 공격의 충돌 위치가 배경과 얼마나 구분되는지 비교하세요. 캐릭터 전환 전후 색채와 효과 형태의 구분도 확인할 대상입니다.",
+        "timing": "제작자 시간표에서 4:52 무술 전투, 5:38 캐릭터 전환 구간이 확인됩니다. 세부 타격 프레임은 미확인으로, 실제 시청 후 준비→타격→회복 단계로 분해하는 것을 제안합니다.",
+        "tech": "공개 설명은 무술 스타일과 캐릭터 전환을 명시하지만 게임 내부 이펙트 구현이나 엔진 노드는 확인되지 않습니다. 재현 제안으로 공격 애니메이션과 이펙트 이벤트를 분리하고 피격 반응을 별도 레이어로 설계하세요.",
+        "tip": "동일한 공격을 가까운 카메라와 원거리 카메라에서 테스트해 공격 방향과 타격점이 읽히는지 확인하세요.",
+        "keyTechniques": [
+          "관찰 과제: 무술 전투의 타격 가독성",
+          "관찰 과제: 캐릭터 전환 연출",
+          "재현 제안: 공격 이벤트와 이펙트 분리"
+        ],
+        "focus": "제작자가 공개한 전투 챕터를 먼저 확인한 뒤 캐릭터와 배경 사이의 대비 및 스킬 형태를 비교합니다. 실제 색, 레이어 수와 기술은 영상 직접 관찰 후 판단해야 합니다.",
+        "timingPlan": "재현 제안: 공격 시작, 유효 타격, 피격 반응, 잔상으로 상태를 구분합니다. 캐릭터 교체 전후에는 발동 시점과 기존 효과의 종료 시점을 독립적으로 조정합니다.",
+        "recipe": "실습 제안: ① 무술 동작의 공격 이벤트를 표시합니다. ② 방향성 타격 효과와 충돌 효과를 분리합니다. ③ 캐릭터별 색상과 실루엣을 달리합니다. ④ 카메라 거리별로 가독성을 검증합니다.",
+        "quality": "도시 배경의 밝기와 복잡성이 달라져도 타격 위치가 읽히는지 확인합니다. 투명 이펙트 중첩 시 과도한 오버드로우와 화면 번쩍임을 측정합니다.",
+        "practice": "두 가지 무술 스타일의 동일한 타격을 제작하여 타이밍과 실루엣만으로 구분할 수 있는지 테스트합니다. 캐릭터 전환 직전의 잔여 효과가 다음 캐릭터 연출을 가리지 않으면 성공입니다."
+      }
+    },
+    {
+      "id": "auto_7iai1U150Io",
+      "youtubeUrl": "https://www.youtube.com/watch?v=7iai1U150Io",
+      "dayLabel": "수요일 (12/30)",
+      "addedAt": "2026-12-30T10:39:01.472Z",
+      "category": "이펙트영상",
+      "title": "Unity VFX Graph - Black Hole Effect Tutorial",
+      "publishedAt": "2026-05-13",
+      "tags": [
+        "Unity",
+        "VFX Graph",
+        "Shader Graph",
+        "Blender",
+        "Material Maker",
+        "블랙홀"
+      ],
+      "subject": "Unity 블랙홀 효과",
+      "engine": "Unity VFX Graph · Shader Graph",
+      "purpose": "링 메시와 스크롤 셰이더를 결합한 블랙홀 제작",
+      "description": "Gabriel Aguiar Prod.의 블랙홀 제작 강의. Blender 링 메시, Material Maker 노이즈·그라데이션 텍스처, Unity VFX Graph와 Shader Graph의 조합을 제작자 챕터로 확인할 수 있습니다.",
+      "analysis": {
+        "basis": "제작자 원본 설명과 공식 시간표, YouTube oEmbed 제목을 검증했습니다. 실제 화면 및 노드 값은 확인하지 못했으므로 시간표가 확인해 주는 작업 주제와 실무 제안을 구분합니다.",
+        "visual": "확인된 주제는 블랙홀, 링, Fresnel, 스크롤 셰이더입니다. 관찰 과제는 링의 흐름과 중심/가장자리 대비가 명확히 분리되는지 보는 것입니다.",
+        "timing": "1:07 VFX Graph, 2:35 Fresnel, 4:20 링 모델링, 7:48 스크롤 셰이더, 16:37 결과 챕터가 확인됩니다. 실제 효과의 발동·유지 시간은 미확인입니다.",
+        "tech": "제작자는 Blender, Material Maker, VFX Graph, Shader Graph 사용을 명시합니다. 재현 제안은 링 메시에 이동하는 UV와 노이즈/그라데이션을 적용하여 에너지 흐름을 독립적으로 제어하는 것입니다.",
+        "tip": "링 기하와 텍스처의 UV 흐름을 나누고, 링이 카메라 각도에 따라 사라지거나 과도하게 왜곡되지 않는지 검수하세요.",
+        "keyTechniques": [
+          "Fresnel 셰이더 구성",
+          "Blender 링 메시 모델링",
+          "스크롤 셰이더 및 노이즈 텍스처",
+          "Material Maker 그라데이션 제작"
+        ],
+        "focus": "제작자 챕터에서 링과 셰이더, 텍스처를 작업 단위로 분리한 점이 확인됩니다. 실습에서는 중심과 발광 가장자리, 흐름 방향을 따로 비교하세요.",
+        "timingPlan": "원본 시간표에는 메시와 머티리얼 제작 과정 순서가 제시됩니다. 재현 시 생성·회전 유지·소멸의 커브를 분리해 타이밍을 제어합니다.",
+        "recipe": "실습 제안: ① Blender로 링 메시와 UV를 만듭니다. ② Fresnel 기반 외곽 표현을 구성합니다. ③ 노이즈와 그라데이션을 제작하고 스크롤 속도를 파라미터화합니다. ④ VFX Graph와 결합해 레이어별 효과를 점검합니다.",
+        "quality": "원근과 시점 변화에 따른 링 실루엣 및 텍스처 반복 이음을 검수합니다. GPU 파티클 수, 투명 레이어 중첩과 텍스처 메모리를 실제 플랫폼에서 측정합니다.",
+        "practice": "하나의 링 메시를 공유하는 두 가지 스크롤 속도 프리셋을 만들고, 흐름이 구분되는지 확인합니다. 외곽 표현과 중심 형태를 각각 조절할 수 있으면 성공입니다."
+      }
+    },
+    {
+      "id": "auto_EE1Vuvs3dos",
+      "youtubeUrl": "https://www.youtube.com/watch?v=EE1Vuvs3dos",
+      "dayLabel": "수요일 (12/30)",
+      "addedAt": "2026-12-30T10:39:01.472Z",
+      "category": "AI영상",
+      "title": "MidJourney for UE5.1 Niagara FX Tutorial | Free Download Files",
+      "publishedAt": "2023-01-06",
+      "tags": [
+        "AI",
+        "MidJourney",
+        "Unreal Engine 5.1",
+        "Niagara",
+        "화염",
+        "UV 왜곡",
+        "Vortex"
+      ],
+      "subject": "AI 화염 텍스처를 실제 게임 VFX에 적용",
+      "engine": "Unreal Engine 5.1 · Niagara",
+      "purpose": "AI 생성 텍스처부터 게임 엔진 파티클 제작까지",
+      "description": "CGHOW의 실시간 VFX 제작 강의. MidJourney로 화염 소재를 생성하고 UE5 머티리얼의 UV 왜곡·동적 파라미터 및 Niagara 이미터를 활용해 실제 게임용 효과로 구성하는 흐름을 다룹니다.",
+      "analysis": {
+        "basis": "CGHOW가 공개한 설명과 공식 시간표 및 oEmbed 제목을 검증했습니다. 실제 영상 프레임과 세부 파라미터는 미확인입니다. 아래 확인 항목은 설명에서 명시된 제작 기법이며 그 외는 재현 제안입니다.",
+        "visual": "설명에 따르면 AI가 화염 텍스처 소재를 생성하고 UE에서 움직임을 담당합니다. 소재 자체와 동적인 파티클 연출을 분리하는 워크플로우를 관찰할 수 있는 참고 자료입니다.",
+        "timing": "0:30 소재 생성, 2:27 UE 머티리얼, 3:45 UV 왜곡, 7:30 Niagara, 10:48 토러스 이미터, 12:54 마무리 순서가 공식 시간표로 확인됩니다.",
+        "tech": "MidJourney 화염 소재, 방사형 UV 변형과 Panner, 머티리얼 인스턴스·동적 파라미터, 회전 속도와 컬 노이즈를 활용하는 Niagara 이미터를 설명에서 확인했습니다. 정확한 노드 설정과 수치는 영상 직접 관찰이 필요합니다.",
+        "tip": "AI는 소재 제작에 제한하고 실제 구현은 엔진에서 제어하세요. 알파 품질, 사용 권리, UV 이음, 반복 패턴 및 프레임 비용을 확인하세요.",
+        "keyTechniques": [
+          "MidJourney 화염 텍스처 생성",
+          "방사형 UV 왜곡과 Panner",
+          "Niagara 다층 이미터 구성",
+          "Vortex 속도 및 Curl Noise"
+        ],
+        "focus": "AI가 만든 단일 소재와 엔진에서 제어하는 움직임을 구분하는 것이 핵심입니다. 생성 이미지의 실루엣과 실제 파티클 움직임의 관계는 직접 재생하며 비교하세요.",
+        "timingPlan": "제작 순서는 소재→머티리얼→이미터→레이어 마무리입니다. 실습에서는 발생량, 회전, 입자 수명과 소멸 커브를 각각 분리해 재사용할 수 있도록 설계합니다.",
+        "recipe": "실습 제안: ① 불꽃 텍스처를 AI로 생성하고 사용 권리를 확인합니다. ② 머티리얼에서 UV 흐름과 왜곡을 파라미터화합니다. ③ Niagara에서 여러 이미터의 이동과 색을 구축합니다. ④ 색·크기·광량 및 각 레이어의 비용을 확인합니다.",
+        "quality": "생성된 이미지의 가장자리 및 검은 바탕 처리, 해상도, 압축 시 노이즈 품질을 체크합니다. Niagara의 입자 수, 투명 오버드로우, 원거리 가독성과 반복성을 실제 프로젝트에서 비교하세요.",
+        "practice": "하나의 AI 화염 텍스처를 서로 다른 UV 흐름과 이미터 설정으로 두 가지 스킬에 활용해 보세요. 소재 교체 없이 두 효과의 형태와 리듬이 구분되고 같은 엔진 설정으로 재생되면 성공입니다."
+      }
+    },
+    {
+      "id": "auto_EGdj1Nuf4fU",
+      "youtubeUrl": "https://www.youtube.com/watch?v=EGdj1Nuf4fU",
+      "dayLabel": "수요일 (12/30)",
+      "addedAt": "2026-12-30T10:39:01.472Z",
+      "category": "2D 이펙트",
+      "title": "【After Effects】Digital Hit Effect Tutorial【Anime Explosion】【Game VFX】【Fractal Noise】【No Plugins】",
+      "publishedAt": "2025-06-09",
+      "tags": [
+        "After Effects",
+        "2D",
+        "타격",
+        "프랙탈 노이즈",
+        "플레어",
+        "게임 VFX"
+      ],
+      "subject": "After Effects 디지털 타격 이펙트",
+      "engine": "After Effects",
+      "purpose": "2D 게임용 타격 효과 레이어 구성",
+      "description": "게임 이펙터 TAKE_EFFECT_NEO의 After Effects 디지털 타격 효과 강의. 플레어, 노이즈, 원형 요소를 제작하고 합성하는 챕터가 있으며 2D 타격 소재의 레이어 설계를 참고하기 좋습니다.",
+      "analysis": {
+        "basis": "제작자의 YouTube 제목, 공개 시간표 및 oEmbed 메타데이터를 검증했습니다. 화면, 실제 키프레임, 플러그인 사용 및 엔진 내보내기 과정은 직접 확인하지 못했습니다.",
+        "visual": "공식 시간표에 플레어·노이즈·원형 요소가 분리되어 있습니다. 관찰 과제는 밝은 중심과 외곽 노이즈의 명암 및 실루엣 기여도를 비교하는 것입니다.",
+        "timing": "0:09 플레어, 1:53 노이즈, 7:01 원형 요소, 10:16 합성으로 제작 주제가 나뉩니다. 완성 애니메이션의 실제 타격 프레임 타이밍은 미확인입니다.",
+        "tech": "제목에서 Fractal Noise를, 제작자 챕터에서 플레어·노이즈·원형 레이어와 합성을 확인했습니다. 정확한 효과 스택·키프레임 및 실제 게임 엔진 적용 여부는 추가 확인 필요합니다.",
+        "tip": "실습 때 각 레이어를 독립 투명 프레임으로 출력하고 알파 및 픽셀 경계의 이음을 확인하세요.",
+        "keyTechniques": [
+          "플레어 요소 제작",
+          "Fractal Noise를 활용한 노이즈",
+          "원형 충격 요소 제작",
+          "분리 레이어 합성"
+        ],
+        "focus": "구성 요소별 명암과 실루엣이 독립적으로 전달되는지 분석하는 것을 제안합니다. 원형 충격과 노이즈의 대비가 가독성에 주는 영향은 실제 영상에서 확인해야 합니다.",
+        "timingPlan": "재현 제안: 플레어를 짧게 발동시키고 원형 요소가 확장되며 노이즈가 점차 소멸하도록 키프레임을 분리합니다. 원본의 세부 키프레임과 동일하다고 주장하지 않습니다.",
+        "recipe": "실습 제안: ① 플레어의 마스크와 밝기를 구성합니다. ② 노이즈 요소의 형태 변화를 조절합니다. ③ 원형 충격 레이어를 추가합니다. ④ 합성 결과를 투명 PNG 시트로 변환해 엔진에서 테스트합니다.",
+        "quality": "작은 해상도의 효과에서도 핵심 타격 실루엣이 살아 있는지 확인합니다. 투명 배경 출력, 프레임 여백, 알파 경계 및 텍스처 압축을 검수합니다.",
+        "practice": "세 레이어를 각각 독립적으로 재생할 수 있는 짧은 타격 애니메이션을 만드세요. 밝은 배경과 어두운 배경 모두에서 충돌 위치가 쉽게 읽히면 성공입니다."
+      }
     }
   ],
   "schedules": [
@@ -421,6 +574,555 @@
       "note": "팝업스토어 · 한국 · Steam · CAPCOM",
       "source": "WAME",
       "sourceUrl": "https://www.wame.is/ko/game/2706"
+    },
+    {
+      "id": "feed_newgame_ragnarok-online-plus",
+      "title": "라그나로크 온라인 플러스",
+      "date": "2027-02-25",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/ragnarok-online-plus"
+    },
+    {
+      "id": "feed_newgame_oshikano",
+      "title": "최애의 그녀",
+      "date": "2027-02-22",
+      "category": "게임출시",
+      "note": "얼리액세스 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/oshikano"
+    },
+    {
+      "id": "feed_newgame_삼국지-난세격전",
+      "title": "삼국지: 난세격전",
+      "date": "2027-02-18",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/%EC%82%BC%EA%B5%AD%EC%A7%80-%EB%82%9C%EC%84%B8%EA%B2%A9%EC%A0%84"
+    },
+    {
+      "id": "feed_newgame_ruins-of-the-titan",
+      "title": "거신의 유적",
+      "date": "2027-01-05",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/ruins-of-the-titan"
+    },
+    {
+      "id": "feed_wame_5148",
+      "title": "엠버 앤 블레이드 (Ember and Blade)",
+      "date": "2027-01-08",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/3514"
+    },
+    {
+      "id": "feed_wame_8353",
+      "title": "엠버빌",
+      "date": "2027-01-08",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6511"
+    },
+    {
+      "id": "feed_wame_8286",
+      "title": "하이롤러 페니",
+      "date": "2027-01-12",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6450"
+    },
+    {
+      "id": "feed_wame_5691",
+      "title": "네조리",
+      "date": "2027-01-14",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4036"
+    },
+    {
+      "id": "feed_wame_8204",
+      "title": "Sanrio Kawaii Me Live!",
+      "date": "2027-01-14",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6375"
+    },
+    {
+      "id": "feed_wame_6284",
+      "title": "스트레인저 댄 헤븐",
+      "date": "2027-01-15",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4587"
+    },
+    {
+      "id": "feed_wame_7770",
+      "title": "무한대 (아난타)",
+      "date": "2027-01-15",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4935"
+    },
+    {
+      "id": "feed_wame_8095",
+      "title": "13Z: 조디악 시련 (더 조디악 트라이얼)",
+      "date": "2027-01-15",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6274"
+    },
+    {
+      "id": "feed_wame_7360",
+      "title": "포션 크래프트",
+      "date": "2027-01-17",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/3869"
+    },
+    {
+      "id": "feed_wame_5920",
+      "title": "헬포지드",
+      "date": "2027-01-19",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4244"
+    },
+    {
+      "id": "feed_wame_6610",
+      "title": "포비든러브",
+      "date": "2027-01-19",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4881"
+    },
+    {
+      "id": "feed_wame_8443",
+      "title": "레테의 강 (Below Lethe)",
+      "date": "2027-01-19",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6593"
+    },
+    {
+      "id": "feed_wame_5354",
+      "title": "글러트니",
+      "date": "2027-01-20",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/3714"
+    },
+    {
+      "id": "feed_wame_5729",
+      "title": "칼크스",
+      "date": "2027-01-21",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4073"
+    },
+    {
+      "id": "feed_wame_5889",
+      "title": "리듬 호텔",
+      "date": "2027-01-21",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4222"
+    },
+    {
+      "id": "feed_wame_6104",
+      "title": "헬카드 2",
+      "date": "2027-01-21",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4423"
+    },
+    {
+      "id": "feed_wame_6334",
+      "title": "바닷가세척 (시사이드 워시)",
+      "date": "2027-01-21",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4628"
+    },
+    {
+      "id": "feed_wame_8106",
+      "title": "스타파인더: 애프터라이트",
+      "date": "2027-01-21",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6286"
+    },
+    {
+      "id": "feed_wame_7530",
+      "title": "총과 공주와 용사 Guns, Princess and Braves",
+      "date": "2027-01-22",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/5752"
+    },
+    {
+      "id": "feed_wame_8591",
+      "title": "프로스트레일",
+      "date": "2027-01-22",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6726"
+    },
+    {
+      "id": "feed_wame_8695",
+      "title": "애리조나 선샤인",
+      "date": "2027-01-22",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6875"
+    },
+    {
+      "id": "feed_wame_6038",
+      "title": "나이트홀드",
+      "date": "2027-01-25",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4357"
+    },
+    {
+      "id": "feed_wame_6086",
+      "title": "프라이멀 서바이벌",
+      "date": "2027-01-26",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4405"
+    },
+    {
+      "id": "feed_wame_7850",
+      "title": "다이 딥",
+      "date": "2027-01-27",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6045"
+    },
+    {
+      "id": "feed_wame_8592",
+      "title": "게이트 가드 시뮬레이터",
+      "date": "2027-01-27",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6727"
+    },
+    {
+      "id": "feed_wame_7598",
+      "title": "위치브룩",
+      "date": "2027-01-28",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/5815"
+    },
+    {
+      "id": "feed_wame_8696",
+      "title": "페이트/엑스트라 레코드",
+      "date": "2027-01-28",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6880"
+    },
+    {
+      "id": "feed_wame_8709",
+      "title": "언틸 던2",
+      "date": "2027-01-28",
+      "category": "게임출시",
+      "note": "정식 출시 · 플레이스테이션 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6913"
+    },
+    {
+      "id": "feed_wame_8710",
+      "title": "메트로이드 래버너스",
+      "date": "2027-01-28",
+      "category": "게임출시",
+      "note": "정식 출시 · NS · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6914"
+    },
+    {
+      "id": "feed_wame_9922",
+      "title": "칼라드리우스 2  - 다크 엘레멘트",
+      "date": "2027-01-28",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/7429"
+    },
+    {
+      "id": "feed_wame_5172",
+      "title": "컴 투 마이 파티!",
+      "date": "2027-01-29",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/3536"
+    },
+    {
+      "id": "feed_wame_5510",
+      "title": "운명은 주사위 (데스티니 이즈 다이스)",
+      "date": "2027-01-29",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/3865"
+    },
+    {
+      "id": "feed_wame_6206",
+      "title": "머스 아일랜드",
+      "date": "2027-01-29",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4512"
+    },
+    {
+      "id": "feed_wame_6414",
+      "title": "러쉬걸 루카",
+      "date": "2027-01-29",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4703"
+    },
+    {
+      "id": "feed_wame_7755",
+      "title": "에버 애프터 어게인",
+      "date": "2027-01-29",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/5952"
+    },
+    {
+      "id": "feed_wame_8061",
+      "title": "레치드 테일즈: 신데렐라",
+      "date": "2027-01-29",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6242"
+    },
+    {
+      "id": "feed_wame_8651",
+      "title": "에스텔라",
+      "date": "2027-01-29",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6786"
+    },
+    {
+      "id": "feed_wame_6103",
+      "title": "샤드브레이커즈",
+      "date": "2027-01-30",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4422"
+    },
+    {
+      "id": "feed_wame_7853",
+      "title": "뮤리엣: 심장의 계승자",
+      "date": "2027-01-30",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6048"
+    },
+    {
+      "id": "feed_wame_8697",
+      "title": "게임 퀘스트: 더 백로그 배틀러",
+      "date": "2027-02-02",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6884"
+    },
+    {
+      "id": "feed_wame_6181",
+      "title": "메트로 2039",
+      "date": "2027-02-05",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4493"
+    },
+    {
+      "id": "feed_wame_6513",
+      "title": "오보로 무라마사: 괴이록",
+      "date": "2027-02-05",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4793"
+    },
+    {
+      "id": "feed_wame_8698",
+      "title": "로맨싱 사가3: 데스티니스 유나이티드",
+      "date": "2027-02-05",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6890"
+    },
+    {
+      "id": "feed_wame_6059",
+      "title": "Ant Colony: Wild Forest",
+      "date": "2027-02-06",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4378"
+    },
+    {
+      "id": "feed_wame_7862",
+      "title": "몽각지흔",
+      "date": "2027-02-06",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6057"
+    },
+    {
+      "id": "feed_wame_5951",
+      "title": "아웃워드 2",
+      "date": "2027-02-08",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4270"
+    },
+    {
+      "id": "feed_wame_6096",
+      "title": "물댕댕 탐험대",
+      "date": "2027-02-12",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4415"
+    },
+    {
+      "id": "feed_wame_8673",
+      "title": "거니 어센드",
+      "date": "2027-02-12",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6808"
+    },
+    {
+      "id": "feed_wame_5979",
+      "title": "툼 레이더: 레거시 오브 아틀란티스",
+      "date": "2027-02-13",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4298"
+    },
+    {
+      "id": "feed_wame_5823",
+      "title": "괴물여관",
+      "date": "2027-02-16",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4160"
+    },
+    {
+      "id": "feed_wame_8360",
+      "title": "갓 오브 워 라우페이",
+      "date": "2027-02-16",
+      "category": "게임출시",
+      "note": "정식 출시 · 플레이스테이션 · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6517"
+    },
+    {
+      "id": "feed_wame_5980",
+      "title": "페르소나4 리바이벌",
+      "date": "2027-02-18",
+      "category": "게임출시",
+      "note": "정식 출시 · PC/플레이스테이션/NS · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4299"
+    },
+    {
+      "id": "feed_wame_8506",
+      "title": "더 로드 오브 더스트 앤 더 소로우",
+      "date": "2027-02-20",
+      "category": "게임출시",
+      "note": "정식 출시 · PC/NS/플레이스테이션 · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6646"
+    },
+    {
+      "id": "feed_wame_5508",
+      "title": "캐슬 어웨이",
+      "date": "2027-02-23",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/3863"
+    },
+    {
+      "id": "feed_wame_5950",
+      "title": "페이블",
+      "date": "2027-02-24",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4269"
+    },
+    {
+      "id": "feed_wame_8091",
+      "title": "리버스 오브 아르카디아는",
+      "date": "2027-02-24",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6269"
+    },
+    {
+      "id": "feed_wame_6341",
+      "title": "카리아의 아틀리에 ~밤의 왕국과 추억의 이정표~",
+      "date": "2027-02-25",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4633"
     }
   ],
   "videoTimelines": {
@@ -2152,6 +2854,211 @@
           "tip": "빔 종료 시 신규 입자 발생을 멈추고 기존 입자는 수명에 따라 소멸시키세요. 잔류 지면 효과는 별도 수명/풀링으로 관리합니다."
         }
       ]
+    },
+    "0UFzxtsvVWs": {
+      "status": "chapter",
+      "sourceUrl": "https://www.youtube.com/watch?v=0UFzxtsvVWs",
+      "checkedAt": "2026-12-30",
+      "basis": "제작자가 공개한 원본 YouTube 설명 및 챕터 시각을 검증했습니다. 실제 영상 프레임/자막은 미확인; 구체 구현과 파라미터 미확인. 팁은 재현 제안입니다.",
+      "segments": [
+        {
+          "start": 278,
+          "end": 292,
+          "title": "캐릭터군 소개",
+          "detail": "공개 챕터는 캐릭터 소개를 다룹니다. 캐릭터별 스킬 형태는 직접 확인하지 못했으며 영상에서 추가 관찰할 구간입니다.",
+          "tip": "캐릭터별 형태와 색의 일관성을 비교하세요."
+        },
+        {
+          "start": 292,
+          "end": 338,
+          "title": "무술 전투",
+          "detail": "제작자 설명에서 여러 무술 전투 스타일을 사용할 수 있음을 확인했습니다. 실제 타격 효과의 레이어와 시점은 미확인입니다.",
+          "tip": "타격 순간을 중심으로 준비 모션과 충돌 효과를 따로 기록하세요."
+        },
+        {
+          "start": 338,
+          "end": 386,
+          "title": "캐릭터 교체",
+          "detail": "원본 챕터는 캐릭터 변경 기능을 소개합니다. 교체 시점의 파티클·셰이더 등 세부 구현은 확인되지 않습니다.",
+          "tip": "전환 전후의 효과 종료와 새 효과 시작 타이밍을 비교하세요."
+        },
+        {
+          "start": 386,
+          "end": 421,
+          "title": "전개 및 선택",
+          "detail": "원본 챕터상 이야기 선택과 전개를 다루는 구간입니다. 실제 전투 VFX 구간인지 확인되지 않아 제작 기법은 단정하지 않습니다.",
+          "tip": "전투 구간과 연출 구간을 분리하여 참고하세요."
+        }
+      ]
+    },
+    "7iai1U150Io": {
+      "status": "chapter",
+      "sourceUrl": "https://www.youtube.com/watch?v=7iai1U150Io",
+      "checkedAt": "2026-12-30",
+      "basis": "제작자가 공개한 원본 YouTube 설명 및 챕터 시각을 검증했습니다. 실제 영상 프레임/자막은 미확인; 구체 구현과 파라미터 미확인. 팁은 재현 제안입니다.",
+      "segments": [
+        {
+          "start": 67,
+          "end": 155,
+          "title": "VFX Graph 구성",
+          "detail": "원본 시간표에 VFX Graph 작업이 표시됩니다. 세부 노드와 파티클 설정은 미확인입니다.",
+          "tip": "시스템을 레이어 단위로 분리해 보세요."
+        },
+        {
+          "start": 155,
+          "end": 246,
+          "title": "Fresnel 표현",
+          "detail": "Fresnel 셰이더 작업이 명시됩니다. 실제 수식과 파라미터는 확인하지 못했습니다.",
+          "tip": "시점 변화에 따른 가장자리 밝기를 비교하세요."
+        },
+        {
+          "start": 260,
+          "end": 468,
+          "title": "링 메시 제작",
+          "detail": "Blender에서 첫 링 메시를 만드는 챕터입니다. 토폴로지와 UV 구체값은 미확인입니다.",
+          "tip": "링 UV 이음과 방향을 점검하세요."
+        },
+        {
+          "start": 468,
+          "end": 573,
+          "title": "스크롤 셰이더",
+          "detail": "제작자 시간표는 스크롤 셰이더 설정을 다룹니다. 실제 이동 방향과 속도는 확인되지 않습니다.",
+          "tip": "속도·방향을 머티리얼 파라미터로 제어하는 실습을 권장합니다."
+        },
+        {
+          "start": 573,
+          "end": 689,
+          "title": "노이즈 텍스처 제작",
+          "detail": "Material Maker에서 첫 노이즈 텍스처를 제작하는 구간입니다. 세부 노드 연결은 미확인입니다.",
+          "tip": "노이즈 반복성과 대비를 비교하세요."
+        },
+        {
+          "start": 715,
+          "end": 756,
+          "title": "그라데이션 텍스처",
+          "detail": "Material Maker 첫 그라데이션 챕터를 확인했습니다. 실제 그라데이션 색상은 미확인입니다.",
+          "tip": "알파와 RGB를 구분하여 테스트하세요."
+        },
+        {
+          "start": 799,
+          "end": 830,
+          "title": "두 번째 그라데이션",
+          "detail": "두 번째 그라데이션 텍스처 작업이 명시됩니다. 사용 채널과 해상도는 확인되지 않습니다.",
+          "tip": "레이어별 그라데이션 기여도를 비교하세요."
+        },
+        {
+          "start": 941,
+          "end": 979,
+          "title": "두 번째 노이즈 제작",
+          "detail": "두 번째 노이즈 텍스처를 만드는 작업이 표시됩니다. 정확한 노이즈 함수는 미확인입니다.",
+          "tip": "서로 다른 주파수의 노이즈를 비교해 보세요."
+        },
+        {
+          "start": 997,
+          "end": 1016,
+          "title": "결과 검토",
+          "detail": "완성 결과를 제시하는 공식 챕터입니다. 실제 최종 픽셀과 렌더 비용은 직접 확인하지 못했습니다.",
+          "tip": "링과 중심부를 개별적으로 켜고 끄며 비교하세요."
+        }
+      ]
+    },
+    "EE1Vuvs3dos": {
+      "status": "chapter",
+      "sourceUrl": "https://www.youtube.com/watch?v=EE1Vuvs3dos",
+      "checkedAt": "2026-12-30",
+      "basis": "제작자가 공개한 원본 YouTube 설명 및 챕터 시각을 검증했습니다. 실제 영상 프레임/자막은 미확인; 구체 구현과 파라미터 미확인. 팁은 재현 제안입니다.",
+      "segments": [
+        {
+          "start": 30,
+          "end": 120,
+          "title": "AI 화염 텍스처 생성",
+          "detail": "공개 설명에서 MidJourney 프롬프트로 화염과 VFX 텍스처를 얻는 과정이 확인됩니다. 구체 프롬프트와 개별 결과 이미지는 미확인입니다.",
+          "tip": "형태와 배경 대비를 요청해 마스크 추출에 적합한 소재를 비교하세요."
+        },
+        {
+          "start": 120,
+          "end": 147,
+          "title": "텍스처 준비 및 내보내기",
+          "detail": "제작자 챕터는 이미지 확대 및 내보내기 단계입니다. 실제 파일 포맷과 해상도는 확인되지 않았습니다.",
+          "tip": "엔진 임포트 전 알파와 라이선스 조건을 검사하세요."
+        },
+        {
+          "start": 147,
+          "end": 225,
+          "title": "언리얼 머티리얼 적용",
+          "detail": "UE5로 소재를 가져와 머티리얼을 구성하는 시간대입니다. 구체 셰이더 연결은 미확인입니다.",
+          "tip": "알파와 컬러 채널을 독립 검수하세요."
+        },
+        {
+          "start": 225,
+          "end": 345,
+          "title": "UV 왜곡과 흐름",
+          "detail": "공식 설명은 방사형 UV 왜곡 및 Panner를 명시합니다. 실제 그래프 수식과 속도는 미확인입니다.",
+          "tip": "이음이 튀지 않도록 좌표 중심과 흐름을 비교하세요."
+        },
+        {
+          "start": 345,
+          "end": 450,
+          "title": "머티리얼 동적 제어",
+          "detail": "머티리얼 인스턴스와 동적 파라미터 구성 챕터가 확인됩니다. 파라미터 이름은 미확인입니다.",
+          "tip": "색·속도를 파티클 레이어별로 제어하는 실습을 권장합니다."
+        },
+        {
+          "start": 450,
+          "end": 648,
+          "title": "Niagara 파티클 시스템",
+          "detail": "제작자 설명은 여러 이미터의 파티클 구성을 명시합니다. 실제 생성량과 수명값은 확인하지 못했습니다.",
+          "tip": "레이어를 하나씩 켜고 끄며 형태 기여도를 확인하세요."
+        },
+        {
+          "start": 648,
+          "end": 774,
+          "title": "토러스 이미터 및 회전·노이즈",
+          "detail": "원문에서 토러스 이미터, vortex velocity, noise 계열 작업을 확인했습니다. 구체 값은 미확인입니다.",
+          "tip": "회전 방향과 난류 세기를 독립 조절해 보세요."
+        },
+        {
+          "start": 774,
+          "title": "레이어 및 광량 마무리",
+          "detail": "색상·크기·라이팅을 다듬는 마지막 챕터입니다. 최종 수치와 영상의 정확한 종료 시점은 미확인입니다.",
+          "tip": "배경 밝기별 최종 가독성을 검수하세요."
+        }
+      ]
+    },
+    "EGdj1Nuf4fU": {
+      "status": "chapter",
+      "sourceUrl": "https://www.youtube.com/watch?v=EGdj1Nuf4fU",
+      "checkedAt": "2026-12-30",
+      "basis": "제작자가 공개한 원본 YouTube 설명 및 챕터 시각을 검증했습니다. 실제 영상 프레임/자막은 미확인; 구체 구현과 파라미터 미확인. 팁은 재현 제안입니다.",
+      "segments": [
+        {
+          "start": 9,
+          "end": 113,
+          "title": "플레어 요소",
+          "detail": "공식 시간표는 플레어 제작을 표시합니다. 세부 수정 값 및 실제 형상은 미확인입니다.",
+          "tip": "중심 발광과 확장 속도를 별도 조절하세요."
+        },
+        {
+          "start": 113,
+          "end": 421,
+          "title": "노이즈 요소",
+          "detail": "제목에 프랙탈 노이즈, 시간표에 노이즈 제작 구간이 명시됩니다. 구체 설정과 합성 모드는 직접 검증하지 못했습니다.",
+          "tip": "노이즈 대비와 가장자리 마스크를 독립 조절하세요."
+        },
+        {
+          "start": 421,
+          "end": 616,
+          "title": "원형 요소",
+          "detail": "제작자 시간표에서 원형 레이어 작업을 확인했습니다. 정확한 마스크와 변형 방식은 미확인입니다.",
+          "tip": "확장과 알파 감쇠 커브를 함께 비교하세요."
+        },
+        {
+          "start": 616,
+          "title": "레이어 합성",
+          "detail": "원본 시간표는 여러 요소를 합성하는 최종 작업을 표시합니다. 실제 색상·최종 프레임 수는 미확인입니다.",
+          "tip": "작은 해상도와 투명 배경에서 출력 결과를 검수하세요."
+        }
+      ]
     }
   },
   "videoChecks": {
@@ -2214,6 +3121,86 @@
       "status": "unknown",
       "checkedAt": "2026-12-30",
       "note": "원본 YouTube URL에 접근하지 못해 현재 공개·재생 여부 미확인. 삭제·비공개로 단정하지 않음."
+    },
+    "K5r9tjqxaBo": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed HTTP 200 및 공개 제목 확인. 실제 플레이어 재생은 별도 미검증."
+    },
+    "R0MorBzHcgg": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed HTTP 200 및 공개 제목 확인. 실제 플레이어 재생은 별도 미검증."
+    },
+    "cBx_yxznpY8": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed HTTP 200 및 공개 제목 확인. 실제 플레이어 재생은 별도 미검증."
+    },
+    "6Q23T7GVXUU": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed HTTP 200 및 공개 제목 확인. 실제 플레이어 재생은 별도 미검증."
+    },
+    "ZCtEQrEOx_M": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed HTTP 200 및 공개 제목 확인. 실제 플레이어 재생은 별도 미검증."
+    },
+    "QpLvBIFyhuE": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed HTTP 200 및 공개 제목 확인. 실제 플레이어 재생은 별도 미검증."
+    },
+    "t0kqD8FKyV0": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed HTTP 200 및 공개 제목 확인. 실제 플레이어 재생은 별도 미검증."
+    },
+    "FtlZZ_Shs_w": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed HTTP 200 및 공개 제목 확인. 실제 플레이어 재생은 별도 미검증."
+    },
+    "xZsgyeEj2rc": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed HTTP 200 및 공개 제목 확인. 실제 플레이어 재생은 별도 미검증."
+    },
+    "n4x5RxvCkT0": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed HTTP 200 및 공개 제목 확인. 실제 플레이어 재생은 별도 미검증."
+    },
+    "8OEVQ2SWi0Q": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed HTTP 200 및 공개 제목 확인. 실제 플레이어 재생은 별도 미검증."
+    },
+    "IJo8cwH2hYA": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed HTTP 200 및 공개 제목 확인. 실제 플레이어 재생은 별도 미검증."
+    },
+    "0UFzxtsvVWs": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 공개 설명·챕터와 oEmbed HTTP 200 및 공개 제목 확인. 실제 재생은 별도 미검증."
+    },
+    "7iai1U150Io": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 공개 설명·챕터와 oEmbed HTTP 200 및 공개 제목 확인. 실제 재생은 별도 미검증."
+    },
+    "EE1Vuvs3dos": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 공개 설명·챕터와 oEmbed HTTP 200 및 공개 제목 확인. 실제 재생은 별도 미검증."
+    },
+    "EGdj1Nuf4fU": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 공개 설명·챕터와 oEmbed HTTP 200 및 공개 제목 확인. 실제 재생은 별도 미검증."
     }
   }
 }
