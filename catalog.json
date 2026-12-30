@@ -5,6 +5,35 @@
   "scheduleCoverage": "2026-12-30 공개 신작게임달력 EXACT 87건 / WAME ICS 106건 확인. 신규 119건, 정밀도 불확실 20건 및 기존 제목/일정 상충 3건 보류. 기존 기록 보존.",
   "videos": [
     {
+      "id": "auto_tJJ-w2JzCGQ",
+      "category": "AI영상",
+      "title": "AI만으로 만든 언리얼5 이펙트 완성본 - 쉴드 브레이크 (파이어볼·블랙홀·빔)",
+      "youtubeUrl": "https://www.youtube.com/watch?v=tJJ-w2JzCGQ",
+      "dayLabel": "수요일 (12/30)",
+      "addedAt": "2026-12-30T23:37:04.426695+09:00",
+      "publishedAt": "2026-12-29",
+      "tags": [
+        "AI영상"
+      ],
+      "description": "공개 영상의 제목·설명으로 분야 관련성을 확인한 레퍼런스입니다. 실제 화면의 제작 기법과 구간별 분석은 검증 후 자동 추가됩니다.",
+      "analysis": {}
+    },
+    {
+      "id": "auto_uQSOxwZj2Mc",
+      "category": "이펙트영상",
+      "title": "Create a Waterfall #VFX in #Unity in 3 minutes #GameDev",
+      "youtubeUrl": "https://www.youtube.com/watch?v=uQSOxwZj2Mc",
+      "dayLabel": "수요일 (12/30)",
+      "addedAt": "2026-12-30T23:37:04.426695+09:00",
+      "publishedAt": "2026-12-23",
+      "tags": [
+        "이펙트영상"
+      ],
+      "description": "공개 영상의 제목·설명으로 분야 관련성을 확인한 레퍼런스입니다. 실제 화면의 제작 기법과 구간별 분석은 검증 후 자동 추가됩니다.",
+      "analysis": {},
+      "duration": "2:59"
+    },
+    {
       "id": "auto_n4x5RxvCkT0",
       "category": "AI영상",
       "title": "AI만으로 만든 언리얼5 이펙트 브레이크다운 - 쉴드 브레이크 제작 과정 (VFX Breakdown)",
@@ -4130,13 +4159,27 @@
           "tip": "작은 해상도와 투명 배경에서 출력 결과를 검수하세요."
         }
       ]
+    },
+    "uQSOxwZj2Mc": {
+      "status": "pending",
+      "sourceUrl": "https://www.youtube.com/watch?v=uQSOxwZj2Mc",
+      "checkedAt": "2026-12-30",
+      "basis": "공개 원본 메타데이터를 확인했습니다. 실제 화면 분석은 아직 완료되지 않았으며 향후 자동 재시도합니다.",
+      "segments": []
+    },
+    "tJJ-w2JzCGQ": {
+      "status": "pending",
+      "sourceUrl": "https://www.youtube.com/watch?v=tJJ-w2JzCGQ",
+      "checkedAt": "2026-12-30",
+      "basis": "공개 원본 메타데이터를 확인했습니다. 실제 화면 분석은 아직 완료되지 않았으며 향후 자동 재시도합니다.",
+      "segments": []
     }
   },
   "videoChecks": {
     "1oZjwUUNIpU": {
-      "status": "unknown",
+      "status": "available",
       "checkedAt": "2026-12-30",
-      "note": "원본 URL에서 제목은 표시되었으나 재생과 원문 콘텐츠 확인 불가."
+      "note": "YouTube 공식 oEmbed에 공개 임베드 정보 확인. 실제 지역별 재생 여부는 별도."
     },
     "TJGYXUoTmSU": {
       "status": "unknown",
@@ -4211,7 +4254,7 @@
     "6Q23T7GVXUU": {
       "status": "available",
       "checkedAt": "2026-12-30",
-      "note": "YouTube 공식 oEmbed HTTP 200 및 공개 제목 확인. 실제 플레이어 재생은 별도 미검증."
+      "note": "YouTube 공식 oEmbed에 공개 임베드 정보 확인. 실제 지역별 재생 여부는 별도."
     },
     "ZCtEQrEOx_M": {
       "status": "available",
@@ -4256,12 +4299,12 @@
     "0UFzxtsvVWs": {
       "status": "available",
       "checkedAt": "2026-12-30",
-      "note": "YouTube 공식 공개 설명·챕터와 oEmbed HTTP 200 및 공개 제목 확인. 실제 재생은 별도 미검증."
+      "note": "YouTube 공식 oEmbed에 공개 임베드 정보 확인. 실제 지역별 재생 여부는 별도."
     },
     "7iai1U150Io": {
       "status": "available",
       "checkedAt": "2026-12-30",
-      "note": "YouTube 공식 공개 설명·챕터와 oEmbed HTTP 200 및 공개 제목 확인. 실제 재생은 별도 미검증."
+      "note": "YouTube 공식 oEmbed에 공개 임베드 정보 확인. 실제 지역별 재생 여부는 별도."
     },
     "EE1Vuvs3dos": {
       "status": "available",
@@ -4272,6 +4315,47 @@
       "status": "available",
       "checkedAt": "2026-12-30",
       "note": "YouTube 공식 공개 설명·챕터와 oEmbed HTTP 200 및 공개 제목 확인. 실제 재생은 별도 미검증."
+    },
+    "Lxp2ngbnvrs": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed에 공개 임베드 정보 확인. 실제 지역별 재생 여부는 별도."
+    },
+    "S7zDzXUD66Q": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed에 공개 임베드 정보 확인. 실제 지역별 재생 여부는 별도."
+    },
+    "T-ZNkGwImcI": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed에 공개 임베드 정보 확인. 실제 지역별 재생 여부는 별도."
+    },
+    "T_zktTRBCCA": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed에 공개 임베드 정보 확인. 실제 지역별 재생 여부는 별도."
+    },
+    "_eSk556EEJ4": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed에 공개 임베드 정보 확인. 실제 지역별 재생 여부는 별도."
+    },
+    "tJJ-w2JzCGQ": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed에 공개 임베드 정보 확인. 실제 지역별 재생 여부는 별도."
+    },
+    "u0hynwGhHIQ": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed에 공개 임베드 정보 확인. 실제 지역별 재생 여부는 별도."
+    },
+    "uQSOxwZj2Mc": {
+      "status": "available",
+      "checkedAt": "2026-12-30",
+      "note": "YouTube 공식 oEmbed에 공개 임베드 정보 확인. 실제 지역별 재생 여부는 별도."
     }
-  }
+  },
+  "videoCheckedAt": "2026-12-30"
 }
