@@ -229,7 +229,7 @@ def verify_live(c,t):
             time.sleep(15)
 
 def main():
-    parser=argparse.ArgumentParser(); parser.add_argument("mode",choices=["validate","videos","tools","monitor","test-analysis"]); args=parser.parse_args()
+    parser=argparse.ArgumentParser(); parser.add_argument("mode",choices=["validate","videos","tools","monitor","test-analysis","calendars"]); args=parser.parse_args()
     c,t=read(CAT),read(TOOLS); validate(c,t)
     if args.mode=="videos":
         before=list(c["videos"]); videos(c); validate(c,t)
@@ -239,6 +239,12 @@ def main():
         before=list(t["tools"]); tools(t); validate(c,t)
         assert all(x in t["tools"] for x in before)
         save(TOOLS,t)
+    elif args.mode=="calendars":
+        import calendars
+        before=list(c["schedules"])
+        calendars.collect(c)
+        assert all(x in c["schedules"] for x in before)
+        validate(c,t); save(CAT,c)
     elif args.mode=="test-analysis":
         # Existing known 58-second public video, read-only API connectivity test.
         candidate=next(v for v in c["videos"] if yt_id(v["youtubeUrl"])=="8OEVQ2SWi0Q")
