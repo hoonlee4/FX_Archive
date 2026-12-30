@@ -2,7 +2,7 @@
   "version": 1,
   "videoUpdatedAt": "2026-12-30",
   "scheduleUpdatedAt": "2026-12-30",
-  "scheduleCoverage": "2026-12-30 신작게임달력 공개 데이터의 EXACT 일정 및 WAME 공개 ICS(2026-12-30~2027-02-28) 확인. 월·연도 경계의 정밀도 불명확한 WAME 일정 12건과 출처·기존 기록 날짜 상충 2건은 보류, 기존 기록 보존. 두 출처의 일정은 변경될 수 있음.",
+  "scheduleCoverage": "2026-12-30 공개 신작게임달력 EXACT 87건 / WAME ICS 106건 확인. 신규 119건, 정밀도 불확실 20건 및 기존 제목/일정 상충 3건 보류. 기존 기록 보존.",
   "videos": [
     {
       "id": "auto_n4x5RxvCkT0",
@@ -1123,6 +1123,1077 @@
       "note": "정식 출시 · PC · 글로벌 · WAME 공개 일정",
       "source": "WAME",
       "sourceUrl": "https://www.wame.is/ko/game/4633"
+    },
+    {
+      "id": "feed_newgame_whisperborne",
+      "title": "바람의 흔적",
+      "date": "2027-02-01",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/whisperborne"
+    },
+    {
+      "id": "feed_newgame_cat-ark",
+      "title": "캣아크",
+      "date": "2026-12-30",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/cat-ark"
+    },
+    {
+      "id": "feed_newgame_mini-fighter",
+      "title": "미니 파이터",
+      "date": "2026-12-29",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/mini-fighter"
+    },
+    {
+      "id": "feed_newgame_bubble-fighter-survival",
+      "title": "버블파이터 서바이벌",
+      "date": "2026-12-29",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/bubble-fighter-survival"
+    },
+    {
+      "id": "feed_newgame_night-knights-grow",
+      "title": "야간 용사 키우기",
+      "date": "2026-12-28",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/night-knights-grow"
+    },
+    {
+      "id": "feed_newgame_pixel-frontier",
+      "title": "픽셀 프론티어",
+      "date": "2026-12-27",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/pixel-frontier"
+    },
+    {
+      "id": "feed_newgame_demon-lord-doesnt-want-to-die",
+      "title": "마왕님은 죽기 싫어: 방치형 핵앤슬래시 RPG",
+      "date": "2026-12-26",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/demon-lord-doesnt-want-to-die"
+    },
+    {
+      "id": "feed_newgame_gyaru-ninja-idle-rpg",
+      "title": "갸루닌자 키우기",
+      "date": "2026-12-26",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/gyaru-ninja-idle-rpg"
+    },
+    {
+      "id": "feed_newgame_mini-it-starts-with-a-sword",
+      "title": "검 한 자루로",
+      "date": "2026-12-25",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/mini-it-starts-with-a-sword"
+    },
+    {
+      "id": "feed_newgame_mirren-star-legends",
+      "title": "뮈렌: 스타 레전드",
+      "date": "2026-12-25",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/mirren-star-legends"
+    },
+    {
+      "id": "feed_newgame_zero-to-hero",
+      "title": "제로 투 히어로",
+      "date": "2026-12-24",
+      "category": "테스트·데모",
+      "note": "얼리액세스 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/zero-to-hero"
+    },
+    {
+      "id": "feed_newgame_grisaia-shketsu-no-hyakka",
+      "title": "그리자이아 집결의 백과",
+      "date": "2026-12-24",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 일본",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/grisaia-shketsu-no-hyakka"
+    },
+    {
+      "id": "feed_newgame_sector-ix",
+      "title": "섹터 나인",
+      "date": "2026-12-24",
+      "category": "테스트·데모",
+      "note": "테스트 · PC/모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/sector-ix"
+    },
+    {
+      "id": "feed_newgame_crazy-arcade-idle-rpg",
+      "title": "크아 키우기",
+      "date": "2026-12-23",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/crazy-arcade-idle-rpg"
+    },
+    {
+      "id": "feed_newgame_laid-back-camp-cook-off",
+      "title": "유루캠△ 우리 함께 와챠와챠! 캠핑 쿡!",
+      "date": "2026-12-23",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일/PC · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/laid-back-camp-cook-off"
+    },
+    {
+      "id": "feed_newgame_mirror-of-time",
+      "title": "시공의 거울",
+      "date": "2026-12-23",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 중국/한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/mirror-of-time"
+    },
+    {
+      "id": "feed_newgame_sword-master-story",
+      "title": "소드마스터 스토리",
+      "date": "2026-12-23",
+      "category": "게임출시",
+      "note": "정식 출시 · PC/모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/sword-master-story"
+    },
+    {
+      "id": "feed_newgame_touch-maple-online",
+      "title": "터치 메이플 온라인 : 자동 사냥 방치형 MMORPG",
+      "date": "2026-12-22",
+      "category": "게임출시",
+      "note": "정식 출시 · PC/모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/touch-maple-online"
+    },
+    {
+      "id": "feed_newgame_max-classic",
+      "title": "맥스 클래식",
+      "date": "2026-12-22",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/max-classic"
+    },
+    {
+      "id": "feed_newgame_freezeborne-freezetag-idle",
+      "title": "프리즈본 키우기 : 방치형 얼음땡 RPG",
+      "date": "2026-12-22",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/freezeborne-freezetag-idle"
+    },
+    {
+      "id": "feed_newgame_cosmic-squad-text-roguelike",
+      "title": "은하원정대: 우주 텍스트 덱빌딩 로그라이크",
+      "date": "2026-12-22",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/cosmic-squad-text-roguelike"
+    },
+    {
+      "id": "feed_newgame_rechained-links-of-redemption",
+      "title": "리체인드: 구원의 사슬",
+      "date": "2026-12-21",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/rechained-links-of-redemption"
+    },
+    {
+      "id": "feed_newgame_ninja-way-idle-ninja-rpg",
+      "title": "닌자의 길: 방치형 닌자 키우기 RPG",
+      "date": "2026-12-21",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/ninja-way-idle-ninja-rpg"
+    },
+    {
+      "id": "feed_newgame_the-hidden-ones",
+      "title": "더 히든 원즈",
+      "date": "2026-12-17",
+      "category": "게임출시",
+      "note": "정식 출시 · PC/모바일 · 중국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/the-hidden-ones"
+    },
+    {
+      "id": "feed_newgame_farming-life-in-another-world-reverie",
+      "title": "이세계 유유자적 농가 Reverie",
+      "date": "2026-12-17",
+      "category": "게임출시",
+      "note": "정식 출시 · PC/모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/farming-life-in-another-world-reverie"
+    },
+    {
+      "id": "feed_newgame_dicegeon-roguelike-rpg",
+      "title": "다이스전",
+      "date": "2026-12-17",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/dicegeon-roguelike-rpg"
+    },
+    {
+      "id": "feed_newgame_hare-nochi-hare-onna",
+      "title": "비 온 뒤 맑음 소녀",
+      "date": "2026-12-17",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 일본",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/hare-nochi-hare-onna"
+    },
+    {
+      "id": "feed_newgame_ravenblade",
+      "title": "레이븐블레이드",
+      "date": "2026-12-16",
+      "category": "게임출시",
+      "note": "정식 출시 · PC/모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/ravenblade"
+    },
+    {
+      "id": "feed_newgame_kaiju-princess-assemble-shu-shu-super-survival",
+      "title": "괴수공주: 어셈블! 슈·슈·슈퍼 서바이벌",
+      "date": "2026-12-16",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/kaiju-princess-assemble-shu-shu-super-survival"
+    },
+    {
+      "id": "feed_newgame_omg-goddess",
+      "title": "OMG:여신키우기",
+      "date": "2026-12-16",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/omg-goddess"
+    },
+    {
+      "id": "feed_newgame_rune-fever",
+      "title": "룬 피버",
+      "date": "2026-12-16",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/rune-fever"
+    },
+    {
+      "id": "feed_newgame_signal-encore",
+      "title": "시그널 앙코르",
+      "date": "2026-12-16",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/signal-encore"
+    },
+    {
+      "id": "feed_newgame_yggdra-path-of-relics",
+      "title": "유그드라: 유물의 길",
+      "date": "2026-12-15",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/yggdra-path-of-relics"
+    },
+    {
+      "id": "feed_newgame_icerun",
+      "title": "다함께 돔황챠!",
+      "date": "2026-12-15",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/icerun"
+    },
+    {
+      "id": "feed_newgame_tougen-anki-crimson-inferno",
+      "title": "도원암귀 크림슨 인페르노",
+      "date": "2026-12-15",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 일본",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/tougen-anki-crimson-inferno"
+    },
+    {
+      "id": "feed_newgame_valkyrie-run",
+      "title": "발키리 런",
+      "date": "2026-12-14",
+      "category": "테스트·데모",
+      "note": "테스트 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/valkyrie-run"
+    },
+    {
+      "id": "feed_newgame_riseborn-2d-pixel-mmorpg",
+      "title": "라이즈본",
+      "date": "2026-12-14",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/riseborn-2d-pixel-mmorpg"
+    },
+    {
+      "id": "feed_newgame_new-earth-survivor",
+      "title": "뉴어스 : 서바이버",
+      "date": "2026-12-14",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/new-earth-survivor"
+    },
+    {
+      "id": "feed_newgame_neonhaven",
+      "title": "네온헤이븐",
+      "date": "2026-12-14",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/neonhaven"
+    },
+    {
+      "id": "feed_newgame_blaze-crown",
+      "title": "블레이즈 크라운",
+      "date": "2026-12-14",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 일본/한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/blaze-crown"
+    },
+    {
+      "id": "feed_newgame_nyangtori-idle",
+      "title": "냥토리 키우기",
+      "date": "2026-12-13",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/nyangtori-idle"
+    },
+    {
+      "id": "feed_newgame_white-cloud",
+      "title": "백무 · 망각의 측량사",
+      "date": "2026-12-12",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/white-cloud"
+    },
+    {
+      "id": "feed_newgame_ether-online",
+      "title": "에테르 온라인",
+      "date": "2026-12-12",
+      "category": "테스트·데모",
+      "note": "얼리액세스 · PC/모바일 · 글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/ether-online"
+    },
+    {
+      "id": "feed_newgame_black-mage-idle-rpg",
+      "title": "검은마법사 키우기 : 방치형 RPG",
+      "date": "2026-12-12",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일/PC · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/black-mage-idle-rpg"
+    },
+    {
+      "id": "feed_newgame_rakshasa-street-kings-return",
+      "title": "진혼가: 왕의 귀환",
+      "date": "2026-12-11",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 중국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/rakshasa-street-kings-return"
+    },
+    {
+      "id": "feed_newgame_legend-of-edda-pegasus",
+      "title": "에다전설: 페가수스",
+      "date": "2026-12-11",
+      "category": "게임출시",
+      "note": "정식 출시 · PC/모바일 · 글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/legend-of-edda-pegasus"
+    },
+    {
+      "id": "feed_newgame_kingdom-guardians",
+      "title": "킹덤 가디언스",
+      "date": "2026-12-11",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/kingdom-guardians"
+    },
+    {
+      "id": "feed_newgame_silver-palace",
+      "title": "실버 팰리스",
+      "date": "2026-12-10",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일/PC · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/silver-palace"
+    },
+    {
+      "id": "feed_newgame_hayaku-island-of-darkness",
+      "title": "하야쿠! 어둠의 섬",
+      "date": "2026-12-10",
+      "category": "테스트·데모",
+      "note": "데모 · PC · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/hayaku-island-of-darkness"
+    },
+    {
+      "id": "feed_newgame_base-run-zombie-survival",
+      "title": "베이스런: 좀비 서바이벌",
+      "date": "2026-12-10",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/base-run-zombie-survival"
+    },
+    {
+      "id": "feed_newgame_darkeden-r",
+      "title": "다크에덴R",
+      "date": "2026-12-10",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/darkeden-r"
+    },
+    {
+      "id": "feed_newgame_attack-on-titan-3",
+      "title": "진격의거인 3",
+      "date": "2026-12-10",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/attack-on-titan-3"
+    },
+    {
+      "id": "feed_newgame_pixel-slash-endless-adventure",
+      "title": "픽셀슬래쉬 : 끝없는 모험",
+      "date": "2026-12-09",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/pixel-slash-endless-adventure"
+    },
+    {
+      "id": "feed_newgame_dragon-w",
+      "title": "드래곤W: 금기의 마법",
+      "date": "2026-12-08",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/dragon-w"
+    },
+    {
+      "id": "feed_newgame_misfitz-pvp-extraction-shooter",
+      "title": "MISFITZ PvP 익스트랙션 총게임",
+      "date": "2026-12-08",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/misfitz-pvp-extraction-shooter"
+    },
+    {
+      "id": "feed_newgame_stop-the-heroes-tower-defense",
+      "title": "용사 좀 막아봐: 랜덤 타워 디펜스",
+      "date": "2026-12-08",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/stop-the-heroes-tower-defense"
+    },
+    {
+      "id": "feed_newgame_weapon-too-big-pixel-idle-rpg",
+      "title": "무기가 너무 커졌다: 도트 방치형 키우기 RPG",
+      "date": "2026-12-08",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/weapon-too-big-pixel-idle-rpg"
+    },
+    {
+      "id": "feed_newgame_idle-marine-survival",
+      "title": "마린 생존기 : 방치형 키우기",
+      "date": "2026-12-07",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/idle-marine-survival"
+    },
+    {
+      "id": "feed_newgame_sodiumgui",
+      "title": "소디움GUI",
+      "date": "2026-12-05",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/sodiumgui"
+    },
+    {
+      "id": "feed_newgame_monstertrail-hack-slash-rpg",
+      "title": "몬스터트레일 - 육성 핵앤슬래시 RPG",
+      "date": "2026-12-05",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/monstertrail-hack-slash-rpg"
+    },
+    {
+      "id": "feed_newgame_aeterna-lucis",
+      "title": "아이테르나 루시스",
+      "date": "2026-12-04",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/aeterna-lucis"
+    },
+    {
+      "id": "feed_newgame_petit-planet",
+      "title": "쁘띠 플래닛",
+      "date": "2026-12-04",
+      "category": "게임출시",
+      "note": "정식 출시 · PC/모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/petit-planet"
+    },
+    {
+      "id": "feed_newgame_waltz-and-jam",
+      "title": "왈츠앤잼",
+      "date": "2026-12-03",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/waltz-and-jam"
+    },
+    {
+      "id": "feed_newgame_blade-of-chaos-global",
+      "title": "블레이드 오브 카오스: 글로벌",
+      "date": "2026-12-03",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/blade-of-chaos-global"
+    },
+    {
+      "id": "feed_newgame_reaper-classic",
+      "title": "사신키우기 클래식",
+      "date": "2026-12-03",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/reaper-classic"
+    },
+    {
+      "id": "feed_newgame_freestyle-football-2",
+      "title": "프리스타일 풋볼 2",
+      "date": "2026-12-03",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/freestyle-football-2"
+    },
+    {
+      "id": "feed_newgame_call-sign-kedr",
+      "title": "콜사인 케드르",
+      "date": "2026-12-03",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 일본",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/call-sign-kedr"
+    },
+    {
+      "id": "feed_newgame_arcaine",
+      "title": "아르케인: 작은 영웅들의 신화 2D MMORPG",
+      "date": "2026-12-03",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/arcaine"
+    },
+    {
+      "id": "feed_newgame_tothetop-swipe-rpg",
+      "title": "투더탑! 스와이프 RPG",
+      "date": "2026-12-02",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/tothetop-swipe-rpg"
+    },
+    {
+      "id": "feed_newgame_the-queen-is-annoyed",
+      "title": "여왕님은 귀찮아!",
+      "date": "2026-12-02",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/the-queen-is-annoyed"
+    },
+    {
+      "id": "feed_newgame_miracle-hunter-z-idle-rpg",
+      "title": "미라클 헌터 Z: 방치형 핵앤슬래시 RPG",
+      "date": "2026-12-01",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/miracle-hunter-z-idle-rpg"
+    },
+    {
+      "id": "feed_newgame_-",
+      "title": "삼국지 전기판",
+      "date": "2026-12-01",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/-"
+    },
+    {
+      "id": "feed_newgame_girls-pact-connect",
+      "title": "걸즈 팩트: 커넥트",
+      "date": "2026-12-01",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 동남아/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/girls-pact-connect"
+    },
+    {
+      "id": "feed_newgame_undying-front",
+      "title": "불멸전선: 끝나지 않은 전쟁",
+      "date": "2026-12-01",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/undying-front"
+    },
+    {
+      "id": "feed_newgame_kings-sword-idle",
+      "title": "왕검 키우기 : 방치형 RPG",
+      "date": "2026-12-01",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/kings-sword-idle"
+    },
+    {
+      "id": "feed_newgame_shinobi-nexus",
+      "title": "시노비 넥서스",
+      "date": "2026-12-01",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 일본",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/shinobi-nexus"
+    },
+    {
+      "id": "feed_newgame_elancia-mobile",
+      "title": "일랜시아 모바일",
+      "date": "2026-12-01",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 한국/글로벌",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/elancia-mobile"
+    },
+    {
+      "id": "feed_newgame_roll-call",
+      "title": "롤콜 - 학원 전략 RPG",
+      "date": "2026-12-01",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 일본",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/roll-call"
+    },
+    {
+      "id": "feed_newgame_quiz-action-rpg-wiz-generation",
+      "title": "퀴즈 액션 RPG 위즈 제너레이션",
+      "date": "2026-12-01",
+      "category": "게임출시",
+      "note": "정식 출시 · 모바일 · 일본",
+      "source": "신작게임달력",
+      "sourceUrl": "https://newgame-calendar.vercel.app/games/quiz-action-rpg-wiz-generation"
+    },
+    {
+      "id": "feed_wame_6125",
+      "title": "에너미 하츠",
+      "date": "2026-12-02",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · Haishō Interactive",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4442"
+    },
+    {
+      "id": "feed_wame_8585",
+      "title": "블라인드 디센트",
+      "date": "2026-12-02",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · META Publishing",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6720"
+    },
+    {
+      "id": "feed_wame_10603",
+      "title": "MY HERO ULTRA RUMBLE Mobile",
+      "date": "2026-12-02",
+      "category": "게임출시",
+      "note": "정식 출시 · MOBILE · GLOBAL · Bandai Namco Entertainment Inc.",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/8136"
+    },
+    {
+      "id": "feed_wame_5261",
+      "title": "엣지 오브 메모리즈",
+      "date": "2026-12-03",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · Nacon",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/3622"
+    },
+    {
+      "id": "feed_wame_8612",
+      "title": "헝거",
+      "date": "2026-12-03",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · GOOD FUN CORPORATION",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6748"
+    },
+    {
+      "id": "feed_wame_9535",
+      "title": "스텔라 나이츠: 픽셀 수집형 RPG",
+      "date": "2026-12-03",
+      "category": "게임출시",
+      "note": "정식 출시 · MOBILE · GLOBAL · CookApps",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6691"
+    },
+    {
+      "id": "feed_wame_6184",
+      "title": "레이맨 레전드 리톨드",
+      "date": "2026-12-04",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · Ubisoft",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4496"
+    },
+    {
+      "id": "feed_wame_6368",
+      "title": "드래곤 퀘스트 몬스터즈 4 메마른 나라의 비앙카와 플로라",
+      "date": "2026-12-04",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · Square Enix",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4659"
+    },
+    {
+      "id": "feed_wame_6861",
+      "title": "신더 시티",
+      "date": "2026-12-04",
+      "category": "테스트·데모",
+      "note": "테스트 · PC · GLOBAL · NC",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/5122"
+    },
+    {
+      "id": "feed_wame_7897",
+      "title": "워해머 40k 던 오브 워 4",
+      "date": "2026-12-04",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · Deep Silver",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6090"
+    },
+    {
+      "id": "feed_wame_8039",
+      "title": "레전드 오브 덕 브라더스 : 방치형 RPG",
+      "date": "2026-12-04",
+      "category": "게임출시",
+      "note": "정식 출시 · MOBILE · Teamsparta Inc.",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6222"
+    },
+    {
+      "id": "feed_wame_8586",
+      "title": "에테르나 루시스",
+      "date": "2026-12-04",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · Aeternum Game Studios S.L",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6721"
+    },
+    {
+      "id": "feed_wame_8658",
+      "title": "판타지 대장장이 시뮬레이터",
+      "date": "2026-12-04",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · Polden Publishing",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6793"
+    },
+    {
+      "id": "feed_wame_9544",
+      "title": "엠버즈 오브 더 언크라운드",
+      "date": "2026-12-04",
+      "category": "테스트·데모",
+      "note": "테스트 · PC · GLOBAL · NEXON",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6897"
+    },
+    {
+      "id": "feed_wame_10601",
+      "title": "Fish on the Floor",
+      "date": "2026-12-05",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · Works On My PC Studio",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/8134"
+    },
+    {
+      "id": "feed_wame_10681",
+      "title": "소디움 지유아이. SodiumGUI.",
+      "date": "2026-12-05",
+      "category": "게임출시",
+      "note": "정식 출시 · MOBILE · 알트탭게임스튜디오",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/8123"
+    },
+    {
+      "id": "feed_wame_8392",
+      "title": "더 카디언",
+      "date": "2026-12-07",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · OFFMOON Inc.",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6549"
+    },
+    {
+      "id": "feed_wame_8434",
+      "title": "푸키 가디스 숏 트릭",
+      "date": "2026-12-08",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · Alliance Arts",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6584"
+    },
+    {
+      "id": "feed_wame_8554",
+      "title": "천상비M2",
+      "date": "2026-12-08",
+      "category": "게임출시",
+      "note": "정식 출시 · MOBILE · KR · Sesisoft",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6689"
+    },
+    {
+      "id": "feed_wame_7300",
+      "title": "엘레멘츠 데스티니",
+      "date": "2026-12-09",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · Deck13",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/5543"
+    },
+    {
+      "id": "feed_wame_6286",
+      "title": "진격의거인３",
+      "date": "2026-12-10",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · KOEI TECMO GAMES CO., LTD.",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4589"
+    },
+    {
+      "id": "feed_wame_8587",
+      "title": "닌자 베이스볼 리그맨 – 베이시스 로디드",
+      "date": "2026-12-10",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · CITY CONNECTION",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6722"
+    },
+    {
+      "id": "feed_wame_8671",
+      "title": "레이튼 교수와 증기의 신세계",
+      "date": "2026-12-10",
+      "category": "게임출시",
+      "note": "정식 출시 · PC / PS / NS",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6801"
+    },
+    {
+      "id": "feed_wame_7833",
+      "title": "하츠네 미쿠 그래피 컬렉션 수수께끼의 음악 혜성 Re:Merge",
+      "date": "2026-12-11",
+      "category": "게임출시",
+      "note": "정식 출시 · MOBILE · クリプトン・フューチャー・メディア株式会社",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6028"
+    },
+    {
+      "id": "feed_wame_8622",
+      "title": "시티스테이트 메트로폴리스",
+      "date": "2026-12-11",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · Andy Sztark",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6757"
+    },
+    {
+      "id": "feed_wame_8655",
+      "title": "난징 대학살: 존 라베의 일기",
+      "date": "2026-12-12",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · yitian studio",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6790"
+    },
+    {
+      "id": "feed_wame_8715",
+      "title": "패스 오브 엑자일2",
+      "date": "2026-12-12",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · Grinding Gear Games",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6723"
+    },
+    {
+      "id": "feed_wame_8088",
+      "title": "샌드캐슬",
+      "date": "2026-12-15",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · Future Friends Games",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6267"
+    },
+    {
+      "id": "feed_wame_8567",
+      "title": "솔트 앤 소일",
+      "date": "2026-12-15",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · DelosX",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6703"
+    },
+    {
+      "id": "feed_wame_9547",
+      "title": "실드 라인: 라이엇 폴리스 택틱스",
+      "date": "2026-12-15",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · Rehda Games",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/7055"
+    },
+    {
+      "id": "feed_wame_9539",
+      "title": "프리즈본 : 얼음땡 키우기",
+      "date": "2026-12-16",
+      "category": "게임출시",
+      "note": "정식 출시 · MOBILE · EOAG Games Co., Ltd",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/7044"
+    },
+    {
+      "id": "feed_wame_4934",
+      "title": "아무나 나랑 결혼해줘! : 해변편",
+      "date": "2026-12-17",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · Storytaco",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/3297"
+    },
+    {
+      "id": "feed_wame_6088",
+      "title": "메탈스톰",
+      "date": "2026-12-17",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · Starform",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/4407"
+    },
+    {
+      "id": "feed_wame_10786",
+      "title": "웨이스트 건스타: 방치형 RPG",
+      "date": "2026-12-17",
+      "category": "게임출시",
+      "note": "정식 출시 · MOBILE",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/8130"
+    },
+    {
+      "id": "feed_wame_5580",
+      "title": "사촌과 두근두근 놀이시간",
+      "date": "2026-12-19",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · Saikey Studios",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/3932"
+    },
+    {
+      "id": "feed_wame_8552",
+      "title": "이 용병단 머지: 디펜스",
+      "date": "2026-12-20",
+      "category": "게임출시",
+      "note": "정식 출시 · MOBILE · DREAM CASTLE LIMITED",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6687"
+    },
+    {
+      "id": "feed_wame_10399",
+      "title": "괴물은 죽어야 해!",
+      "date": "2026-12-20",
+      "category": "게임출시",
+      "note": "정식 출시 · MOBILE · Habby",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/7907"
+    },
+    {
+      "id": "feed_wame_8287",
+      "title": "RE:CHAINED ~구원의 사슬~",
+      "date": "2026-12-22",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · BLACKSTORM INC",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6451"
+    },
+    {
+      "id": "feed_wame_10792",
+      "title": "大穢",
+      "date": "2026-12-24",
+      "category": "게임출시",
+      "note": "정식 출시 · NS · JP · dramatic create",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/8322"
+    },
+    {
+      "id": "feed_wame_8694",
+      "title": "슈퍼 단간론파 2x2",
+      "date": "2027-01-14",
+      "category": "게임출시",
+      "note": "정식 출시 · PC · GLOBAL · Spike Chunsoft Co., Ltd.",
+      "source": "WAME",
+      "sourceUrl": "https://www.wame.is/ko/game/6870"
     }
   ],
   "videoTimelines": {
