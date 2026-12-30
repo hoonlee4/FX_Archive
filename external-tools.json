@@ -222,6 +222,51 @@
       ],
       "externalOnly": true,
       "addedAt": "2026-12-30"
+    },
+    {
+      "key": "auto_gh_1517385787",
+      "title": "vfx-forge",
+      "owner": "yamamoto-h310",
+      "url": "https://yamamoto-h310.github.io/vfx-forge/",
+      "cat": "이펙트 편집",
+      "icon": "burst",
+      "desc": "개발자 설명: VFX FORGE | Browser-based game and broadcast effects editor with 124 presets and transparent PNG / MOV export",
+      "tags": [
+        "GitHub Pages",
+        "웹 도구"
+      ],
+      "externalOnly": true,
+      "addedAt": "2026-12-30"
+    },
+    {
+      "key": "auto_gh_1420456577",
+      "title": "EffectStrike",
+      "owner": "Gerbzz",
+      "url": "https://gerbzz.github.io/EffectStrike/",
+      "cat": "이펙트 편집",
+      "icon": "burst",
+      "desc": "개발자 설명: EffectStrike — open-source Rust motion graphics and VFX compositor with a native editor, keyframes, project files, and render CLI. Early alpha.",
+      "tags": [
+        "GitHub Pages",
+        "웹 도구"
+      ],
+      "externalOnly": true,
+      "addedAt": "2026-12-30"
+    },
+    {
+      "key": "auto_gh_1488001693",
+      "title": "Node_Engine",
+      "owner": "MRMARVELLOVEBOI",
+      "url": "https://mrmarvelloveboi.github.io/Node_Engine_Web/",
+      "cat": "이펙트 편집",
+      "icon": "burst",
+      "desc": "개발자 설명: Cross-platform 32-bit float desktop VFX node compositor & Premiere-style video editor (Win64 & Linux). One full app — 278 nodes (NK + Fusion FS), 110 VFX plugins (V1.0.5 dev), COMP|EDIT tabs, AI Roto & Hub Launcher. Free & unlocked (MIT).",
+      "tags": [
+        "GitHub Pages",
+        "웹 도구"
+      ],
+      "externalOnly": true,
+      "addedAt": "2026-12-30"
     }
   ]
 }
