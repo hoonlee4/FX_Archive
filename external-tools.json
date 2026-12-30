@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "lastCheckedAt": null,
-  "lastAddedAt": "2026-12-28",
+  "lastCheckedAt": "2026-12-30",
+  "lastAddedAt": "2026-12-30",
   "tools": [
     {
       "key": "fireball",
@@ -185,6 +185,43 @@
         "WebGL"
       ],
       "gpu": true
+    },
+    {
+      "key": "auto_fulgorfx",
+      "title": "FulgorFX",
+      "owner": "FM_Studio™ (FoumilStudio)",
+      "url": "https://fml-studio.itch.io/fulgorfx",
+      "cat": "이펙트 편집",
+      "icon": "burst",
+      "desc": "2D·3D 게임용 폭발, 검기, 마법진 등을 파티클·형태 레이어와 커브로 편집하고 PNG 시트·GIF·엔진용 데이터를 내보내는 무료 브라우저 도구. 데스크톱 사용 권장, 개발 중.",
+      "tags": [
+        "무료",
+        "파티클",
+        "스프라이트 시트",
+        "Unity",
+        "Godot"
+      ],
+      "externalOnly": true,
+      "addedAt": "2026-12-30"
+    },
+    {
+      "key": "auto_maxvfx_pixeffect",
+      "title": "PixEffect",
+      "owner": "maxVFX",
+      "url": "https://www.maxvfxtools.com/tools/pix-effect/",
+      "cat": "플립북 · 변환",
+      "icon": "film",
+      "desc": "기존 VFX 텍스처를 픽셀아트·하프톤으로 변환하고 시트 재생, 배경 및 알파 처리, PNG 출력까지 지원하는 무료 편집기. PNG·JPG·WEBP·TGA 입력 지원.",
+      "tags": [
+        "무료",
+        "픽셀 아트",
+        "하프톤",
+        "TGA",
+        "알파",
+        "스프라이트 시트"
+      ],
+      "externalOnly": true,
+      "addedAt": "2026-12-30"
     }
   ]
 }
