@@ -127,6 +127,11 @@
         <span>2D 이펙트</span>
         <span id="navCountFx2d" class="ml-auto text-[11px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-slate-400">0</span>
       </button>
+      <button data-tab="pixel" onclick="switchTab('pixel')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all">
+        <i class="fa-solid fa-table-cells w-4 text-center"></i>
+        <span>도트 이펙트</span>
+        <span id="navCountPixel" class="ml-auto text-[11px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-slate-400">0</span>
+      </button>
 
       <div class="pt-4">
         <p class="px-3 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-500">RESOURCE LIBRARY</p>
@@ -173,7 +178,7 @@
         </button>
         <div>
           <h1 id="pageTitle" class="text-base sm:text-lg font-bold text-white leading-tight">홈 / 대시보드</h1>
-          <p id="pageSubtitle" class="text-[11px] text-slate-400 hidden sm:block">게임영상 · 이펙트영상 · AI영상 · 2D 이펙트 큐레이션 및 분석 아카이브</p>
+          <p id="pageSubtitle" class="text-[11px] text-slate-400 hidden sm:block">게임영상 · 이펙트영상 · AI영상 · 2D 이펙트 · 도트 이펙트 큐레이션 및 분석 아카이브</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
@@ -187,7 +192,7 @@
       <!-- SECTION: HOME / DASHBOARD -->
       <section id="section-home" class="tab-section space-y-6 fade-in">
         <!-- Summary Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6 gap-4">
           <div onclick="switchTab('game')" class="cursor-pointer p-5 rounded-2xl bg-bgCard border border-white/10 hover:border-neonCyan/50 transition-all group">
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-mono text-neonCyan">게임영상</span>
@@ -221,6 +226,14 @@
             <p class="text-2xl font-bold text-white" id="statFx2d">0</p>
             <p class="text-xs text-slate-400 mt-1">After Effects 게임 VFX 제작 (월/수/금/일)</p>
           </div>
+          <div onclick="switchTab('pixel')" class="cursor-pointer p-5 rounded-2xl bg-bgCard border border-white/10 hover:border-lime-400/50 transition-all group">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-lime-300">도트 이펙트</span>
+              <i class="fa-solid fa-table-cells text-lime-300/80 group-hover:scale-110 transition-transform"></i>
+            </div>
+            <p class="text-2xl font-bold text-white" id="statPixel">0</p>
+            <p class="text-xs text-slate-400 mt-1">픽셀 아트 게임 VFX 제작 (월/수/금/일)</p>
+          </div>
           <div onclick="switchTab('schedule')" class="cursor-pointer p-5 rounded-2xl bg-bgCard border border-white/10 hover:border-amber-400/50 transition-all group">
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-mono text-amber-300">스케줄</span>
@@ -245,6 +258,7 @@
               <button data-filter="이펙트영상" onclick="setHomeFilter('이펙트영상')" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all">이펙트영상</button>
               <button data-filter="AI영상" onclick="setHomeFilter('AI영상')" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all">AI영상</button>
               <button data-filter="2D 이펙트" onclick="setHomeFilter('2D 이펙트')" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all">2D 이펙트</button>
+              <button data-filter="도트 이펙트" onclick="setHomeFilter('도트 이펙트')" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all">도트 이펙트</button>
               <button data-filter="bookmark" onclick="setHomeFilter('bookmark')" class="filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all"><i class="fa-solid fa-star text-amber-300 mr-1"></i>북마크</button>
             </div>
           </div>
@@ -305,6 +319,18 @@
           </button>
         </div>
         <div id="fx2dVideoGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+      </section>
+      <section id="section-pixel" class="tab-section hidden space-y-4 fade-in">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-white">도트 이펙트 (월 / 수 / 금 / 일)</h2>
+            <p class="text-xs text-slate-400">픽셀 아트 기반 게임용 검기·타격·마법·폭발·스프라이트 시트 및 프레임 애니메이션 제작</p>
+          </div>
+          <button onclick="openVideoModal('도트 이펙트')" class="px-3.5 py-2 rounded-xl bg-lime-500/15 border border-lime-500/40 text-lime-300 text-xs font-semibold hover:bg-lime-500/25 transition-all">
+            + 도트 이펙트 추가
+          </button>
+        </div>
+        <div id="pixelVideoGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
       </section>
 
       <!-- PERSONAL RESOURCE LIBRARY -->
@@ -469,6 +495,7 @@
             <option value="이펙트영상">이펙트영상</option>
             <option value="AI영상">AI영상</option>
             <option value="2D 이펙트">2D 이펙트</option>
+            <option value="도트 이펙트">도트 이펙트</option>
           </select>
         </div>
         <div>
@@ -1045,7 +1072,7 @@
       videos.forEach((v,i)=>{const yt=extractYoutubeId(v.youtubeUrl);if(yt&&!existingByUrl.has(yt))existingByUrl.set(yt,i);});
       let updated=false;
       for(const v of c.videos){
-        if(!v||typeof v.id!=="string"||!/^auto_[A-Za-z0-9_-]+$/.test(v.id)||typeof v.title!=="string"||!["게임영상","이펙트영상","AI영상","2D 이펙트"].includes(v.category))continue;
+        if(!v||typeof v.id!=="string"||!/^auto_[A-Za-z0-9_-]+$/.test(v.id)||typeof v.title!=="string"||!["게임영상","이펙트영상","AI영상","2D 이펙트","도트 이펙트"].includes(v.category))continue;
         const yt=extractYoutubeId(v.youtubeUrl);if(!yt)continue;
         const existingIndex=existingByUrl.get(yt);
         if(existingIndex!==undefined){
@@ -1184,7 +1211,7 @@
           const data = JSON.parse(ev.target.result);
           if (!data || typeof data !== 'object' || !['videos','schedules','bookmarks','resources'].some(k=>Array.isArray(data[k]))) throw new Error('invalid backup');
           const validId = x => x && typeof x.id === 'string' && /^[a-zA-Z0-9_-]+$/.test(x.id);
-          if (Array.isArray(data.videos) && !data.videos.every(v=>validId(v)&&typeof v.title==='string'&&extractYoutubeId(v.youtubeUrl)&&['게임영상','이펙트영상','AI영상','2D 이펙트'].includes(v.category)&&(!v.tags || (Array.isArray(v.tags)&&v.tags.every(t=>typeof t==='string'))))) throw new Error('invalid video');
+          if (Array.isArray(data.videos) && !data.videos.every(v=>validId(v)&&typeof v.title==='string'&&extractYoutubeId(v.youtubeUrl)&&['게임영상','이펙트영상','AI영상','2D 이펙트','도트 이펙트'].includes(v.category)&&(!v.tags || (Array.isArray(v.tags)&&v.tags.every(t=>typeof t==='string'))))) throw new Error('invalid video');
           if (Array.isArray(data.schedules) && !data.schedules.every(validId)) throw new Error('invalid schedule');
           if (Array.isArray(data.resources) && !data.resources.every(r=>validId(r)&&RESOURCE_META[r.type]&&typeof r.title==='string')) throw new Error('invalid resource');
           if (!confirm('현재 브라우저에 저장된 해당 자료를 백업 파일 내용으로 교체할까요? 먼저 현재 자료를 백업하는 것을 권장합니다.')) return;
@@ -1244,7 +1271,8 @@
         '게임영상': 'bg-neonCyan/10 border-neonCyan/35 text-neonCyan',
         '이펙트영상': 'bg-neonPurple/10 border-neonPurple/35 text-purple-300',
         'AI영상': 'bg-emerald-500/10 border-emerald-500/35 text-emerald-300',
-        '2D 이펙트': 'bg-rose-500/10 border-rose-500/35 text-rose-300'
+        '2D 이펙트': 'bg-rose-500/10 border-rose-500/35 text-rose-300',
+        '도트 이펙트': 'bg-lime-500/10 border-lime-500/35 text-lime-300'
       };
       return styles[category] || styles['게임영상'];
     }
@@ -1265,11 +1293,12 @@
 
     // Tab Switching
     const TAB_META = {
-      home: ['홈 / 대시보드', '게임영상 · 이펙트영상 · AI영상 · 2D 이펙트 큐레이션 및 분석 아카이브'],
+      home: ['홈 / 대시보드', '게임영상 · 이펙트영상 · AI영상 · 2D 이펙트 · 도트 이펙트 큐레이션 및 분석 아카이브'],
       game: ['게임영상', '1~3분 내외의 최신 게임 트레일러 및 인게임 VFX 분석 (월/수/금/일)'],
       vfx: ['이펙트영상', 'Unity VFX Graph 우선 큐레이션 및 튜토리얼 분석 (월/수/금/일)'],
       ai: ['AI영상', '게임 이펙트 제작에 특화된 AI 활용 레퍼런스 (월/수/금/일)'],
       fx2d: ['2D 이펙트', 'After Effects 기반 게임용 2D VFX 제작 (월/수/금/일)'],
+      pixel: ['도트 이펙트', '픽셀 아트 게임 VFX 및 스프라이트 애니메이션 (월/수/금/일)'],
       schedule: ['스케줄', 'WAME 신작 게임 출시 일정 및 개인 작업 캘린더'],
       reference: RESOURCE_META.reference, texture: RESOURCE_META.texture,
       study: ['스터디 관리','영상 시청 및 실습 진행 상태'], settings:['설정 · 데이터 백업','개인 데이터 저장 및 링크 상태'], tools:['외부 제작 도구','브라우저에서 사용하는 이펙트·텍스처 제작 도구']
@@ -1400,22 +1429,26 @@
       const vfxList = videos.filter(v => v.category === '이펙트영상');
       const aiList = videos.filter(v => v.category === 'AI영상');
       const fx2dList = videos.filter(v => v.category === '2D 이펙트');
+      const pixelList = videos.filter(v => v.category === '도트 이펙트');
 
       renderPagedGrid(applyVideoFilters(gameList,"game"),"game");
       renderPagedGrid(applyVideoFilters(vfxList,"vfx"),"vfx");
       renderPagedGrid(applyVideoFilters(aiList,"ai"),"ai");
       renderPagedGrid(applyVideoFilters(fx2dList,"fx2d"),"fx2d");
+      renderPagedGrid(applyVideoFilters(pixelList,"pixel"),"pixel");
 
       document.getElementById('statGame').textContent = gameList.length;
       document.getElementById('statVfx').textContent = vfxList.length;
       document.getElementById('statAi').textContent = aiList.length;
       document.getElementById('statFx2d').textContent = fx2dList.length;
+      document.getElementById('statPixel').textContent = pixelList.length;
       document.getElementById('statSchedule').textContent = scheduleRows().filter(s=>!isLegacySchedule(s)).length;
 
       document.getElementById('navCountGame').textContent = gameList.length;
       document.getElementById('navCountVfx').textContent = vfxList.length;
       document.getElementById('navCountAi').textContent = aiList.length;
       document.getElementById('navCountFx2d').textContent = fx2dList.length;
+      document.getElementById('navCountPixel').textContent = pixelList.length;
       document.getElementById('navCountSchedule').textContent = scheduleRows().filter(s=>!isLegacySchedule(s)).length;
     }
 
@@ -1948,7 +1981,7 @@
       renderHomeGrid();renderCategoryGrids();
     }
     function fillFilterOptions() {
-      const cats={home:null,game:'게임영상',vfx:'이펙트영상',ai:'AI영상',fx2d:'2D 이펙트'};
+      const cats={home:null,game:'게임영상',vfx:'이펙트영상',ai:'AI영상',fx2d:'2D 이펙트',pixel:'도트 이펙트'};
       Object.keys(cats).forEach(tab=>{
         const list=videos.filter(v=>!cats[tab]||v.category===cats[tab]);
         for(const [key,values,label] of [['effect',list.map(effectType),'이펙트 종류'],['facet',list.flatMap(videoFacets),'게임·스타일·엔진·AI 도구'],['tag',list.flatMap(v=>v.tags||[]).concat(list.map(v=>v.style),list.map(v=>v.engine)),'태그 / 기술']]){
@@ -1963,7 +1996,7 @@
       });
     }
     function installVideoToolbars() {
-      const grids={home:'homeVideoGrid',game:'gameVideoGrid',vfx:'vfxVideoGrid',ai:'aiVideoGrid',fx2d:'fx2dVideoGrid'};
+      const grids={home:'homeVideoGrid',game:'gameVideoGrid',vfx:'vfxVideoGrid',ai:'aiVideoGrid',fx2d:'fx2dVideoGrid',pixel:'pixelVideoGrid'};
       Object.entries(grids).forEach(([tab,id])=>{
         videoFilters[tab]={query:'',effect:'',tag:'',status:'',sort:'latest'};
         const toolbar=document.createElement('div');toolbar.className='fx-toolbar';
@@ -2180,7 +2213,7 @@
     // Workspace improvements: use separate storage for new features, preserving earlier records.
     const EXTRA_KEY='vfx_workspace_extras_v1';
     let extras={notes:{},scheduleFavorites:[],goal:{title:'',target:0,base:0}};
-    let homeExpanded=false, pageLimits={game:24,vfx:24,ai:24,fx2d:24}, selectedEffect='전체',activeVideoId=null,linkChecks={},videoTimelines={};
+    let homeExpanded=false, pageLimits={game:24,vfx:24,ai:24,fx2d:24,pixel:24}, selectedEffect='전체',activeVideoId=null,linkChecks={},videoTimelines={};
     const EFFECTS=[['전체','layer-group','#94a3b8',/.*/],['화염','fire','#fb923c',/화염|불꽃|fire|flame/i],['얼음','snowflake','#7dd3fc',/얼음|냉기|ice|frost/i],['번개','bolt','#facc15',/번개|전기|lightning|electric|shock/i],['검기','wand-sparkles','#c084fc',/검기|slash|sword|blade/i],['폭발','burst','#f87171',/폭발|explosion|burst|메테오|meteor/i],['타격','star','#fbbf24',/타격|impact|hit/i],['쉴드','shield-halved','#38bdf8',/쉴드|실드|보호막|shield/i],['힐링','heart-pulse','#4ade80',/힐링|회복|heal/i],['포탈','circle-notch','#a78bfa',/포탈|portal|warp/i],['연기','cloud','#94a3b8',/연기|smoke|dust|먼지/i],['오라','sun','#fda4af',/오라|aura|buff/i],['물·바람','water','#2dd4bf',/물결|물보라|바람|water|wind|splash/i],['기타','ellipsis','#94a3b8',/.^/]];
     const resourceKinds=t=>t==='reference'?EFFECTS.slice(1).map(x=>x[0]):t==='texture'?['마스크','노이즈','플립북','트레일','디졸브','디스토션','색상','기타']:t==='portfolio'?['스킬','환경','UI','타격','기타']:t==='tech'?['Particle System','VFX Graph','Shader Graph','Unreal Niagara','기타']:['실습','프로젝트','업무','기타'];
     function sanitizeExtras(x){const notes=Object.create(null);if(x?.notes&&typeof x.notes==='object')for(const [key,arr] of Object.entries(x.notes))if(/^[\w-]+$/.test(key)&&!['__proto__','constructor','prototype'].includes(key)&&Array.isArray(arr))notes[key]=arr.filter(n=>n&&typeof n.text==='string'&&Number.isFinite(n.seconds)&&n.seconds>=0&&typeof n.id==='string'&&/^[\w-]+$/.test(n.id));return {notes,scheduleFavorites:Array.isArray(x?.scheduleFavorites)?x.scheduleFavorites.filter(v=>typeof v==="string"):[],goal:{title:String(x?.goal?.title||'').slice(0,200),target:Math.max(0,Math.min(999,Number(x?.goal?.target)||0)),base:Math.max(0,Number(x?.goal?.base)||0)}};}
@@ -2191,7 +2224,7 @@
     function renderEffectTiles(){const el=document.getElementById('effectTiles');if(!el)return;el.innerHTML=EFFECTS.map(([name,icon,color])=>{const count=resources.filter(r=>r.type==='reference'&&(name==='전체'||resourceEffect(r)===name)).length;return '<button class="effect-tile" aria-pressed="'+(name===selectedEffect)+'" onclick="selectEffect(\''+name+'\')"><span class="effect-icon" style="color:'+color+'"><i class="fa-solid fa-'+icon+'"></i></span><span class="text-sm font-semibold min-w-0">'+name+' <span class="block text-[10px] text-slate-400">'+count+'개 자료</span></span></button>';}).join('');}
     function renderEffectVideos(){const root=document.getElementById('effectVideos');if(!root)return;const list=videos.filter(v=>videoMatchesEffect(v,selectedEffect));document.getElementById('effectMatches').textContent=selectedEffect+' · '+list.length+'개';root.innerHTML=list.length?list.slice(0,selectedEffect==='전체'?6:36).map(buildVideoCardHtml).join(''):'<p class="col-span-full text-sm text-slate-400">이 분류에 해당하는 영상이 아직 없습니다.</p>';}
     function previewResource(id){const r=resources.find(x=>x.id===id);if(!r||!validImage(r.image))return;document.getElementById('mediaLarge').src=r.image;document.getElementById('mediaDialog').showModal();}
-    function videoFacets(v){const vals=[v.subject,v.style,v.engine,v.purpose,v.cost].filter(Boolean);const txt=[v.title,v.description,...(v.tags||[])].join(' ');const facets=v.category==='게임영상'?[['액션',/action|액션/i],['RPG',/RPG|롤플레잉/i],['FPS',/FPS|슈팅/i],['격투',/격투|fighter/i],['호러',/horror|호러|공포/i],['스타일라이즈드',/stylized|스타일리|셀 셰이딩/i]]:v.category==='이펙트영상'?[['Unity',/Unity/i],['Unreal Engine',/Unreal|Niagara/i],['VFX Graph',/VFX\s?Graph/i],['Shader Graph',/Shader\s?Graph/i],['Particle System',/Particle\s?System/i]]:v.category==='2D 이펙트'?[['After Effects',/After\s*Effects|애프터\s*이펙트|에펙/i],['Unity',/Unity/i],['플립북',/flipbook|플립북/i],['스프라이트',/sprite|스프라이트/i],['텍스처',/texture|텍스처/i],['스타일라이즈드',/stylized|cartoon|카툰|스타일라이즈드/i],['검기',/slash|검기/i],['화염',/flame|fire|화염/i],['타격',/impact|hit|타격/i],['폭발',/explosion|폭발/i]]:[['Kling',/Kling/i],['Seedance',/Seedance/i],['ComfyUI',/ComfyUI/i],['Runway',/Runway/i],['Sora',/Sora/i],['Veo',/\bVeo\b/i],['Firefly',/Firefly/i],['DaVinci',/DaVinci/i],['로컬 AI',/local AI|로컬 AI/i],['텍스처 생성',/texture|텍스처/i],['영상 생성',/video|영상 생성/i],['무료',/무료|\bfree\b/i]];return [...new Set([...vals,...facets.filter(x=>x[1].test(txt)).map(x=>x[0]),...((v.category==='게임영상')?(v.tags||[]).filter(t=>!/^\d+:\d+$|게임트레일러/.test(t)):[])])];}
+    function videoFacets(v){const vals=[v.subject,v.style,v.engine,v.purpose,v.cost].filter(Boolean);const txt=[v.title,v.description,...(v.tags||[])].join(' ');const facets=v.category==='게임영상'?[['액션',/action|액션/i],['RPG',/RPG|롤플레잉/i],['FPS',/FPS|슈팅/i],['격투',/격투|fighter/i],['호러',/horror|호러|공포/i],['스타일라이즈드',/stylized|스타일리|셀 셰이딩/i]]:v.category==='이펙트영상'?[['Unity',/Unity/i],['Unreal Engine',/Unreal|Niagara/i],['VFX Graph',/VFX\s?Graph/i],['Shader Graph',/Shader\s?Graph/i],['Particle System',/Particle\s?System/i]]:v.category==='도트 이펙트'?[['Aseprite',/aseprite/i],['Pixelorama',/pixelorama/i],['PixelLab',/pixellab/i],['프레임 애니메이션',/animation|애니메이션/i],['스프라이트 시트',/sprite|스프라이트/i],['검기',/slash|검기/i],['폭발',/explosion|폭발/i],['타격',/impact|hit|타격/i],['마법',/magic|spell|마법/i],['화염',/fire|flame|화염/i]]:v.category==='2D 이펙트'?[['After Effects',/After\s*Effects|애프터\s*이펙트|에펙/i],['Unity',/Unity/i],['플립북',/flipbook|플립북/i],['스프라이트',/sprite|스프라이트/i],['텍스처',/texture|텍스처/i],['스타일라이즈드',/stylized|cartoon|카툰|스타일라이즈드/i],['검기',/slash|검기/i],['화염',/flame|fire|화염/i],['타격',/impact|hit|타격/i],['폭발',/explosion|폭발/i]]:[['Kling',/Kling/i],['Seedance',/Seedance/i],['ComfyUI',/ComfyUI/i],['Runway',/Runway/i],['Sora',/Sora/i],['Veo',/\bVeo\b/i],['Firefly',/Firefly/i],['DaVinci',/DaVinci/i],['로컬 AI',/local AI|로컬 AI/i],['텍스처 생성',/texture|텍스처/i],['영상 생성',/video|영상 생성/i],['무료',/무료|\bfree\b/i]];return [...new Set([...vals,...facets.filter(x=>x[1].test(txt)).map(x=>x[0]),...((v.category==='게임영상')?(v.tags||[]).filter(t=>!/^\d+:\d+$|게임트레일러/.test(t)):[])])];}
     function renderDashboard(){
       const week=document.getElementById('dashWeek'),work=document.getElementById('dashWork');if(!week||!work)return;
       const now=new Date(),start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+6);

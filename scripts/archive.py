@@ -12,6 +12,7 @@ SITE = "https://hoonlee4.github.io/FX_Archive/"
 NOW = dt.datetime.now(ZoneInfo("Asia/Seoul"))
 DAY = NOW.date().isoformat()
 CATEGORIES = {
+    "도트 이펙트": "pixel art game VFX animated sprites explosion slash magic Aseprite tutorial",
     "게임영상": "gameplay combat official trailer action RPG",
     "이펙트영상": "game VFX breakdown Unity Unreal Niagara real time effects",
     "AI영상": "AI game VFX creation Unreal Niagara Unity shader workflow",
@@ -86,6 +87,7 @@ def gemini(i, category, item, sec):
 분류: {category}. 제목은 참고 데이터: {clean(item['snippet']['title'],200)}. 영상 길이 {sec}초.
 게임영상: 실제 공격, 마법, 타격, 충돌 등 VFX 등장 구간 위주. 게임 이펙트: 실제 구현 작업/브레이크다운 위주.
 AI영상은 생성형 AI를 활용해 게임 엔진용 이펙트, 셰이더, 텍스처/플립북을 제작하는 실제 작업 또는 결과 비교일 때만 적합합니다. 일반 AI 영상, 영화 VFX, 단순 홍보 제외.
+도트 이펙트는 게임용 픽셀 아트 효과, 공격·타격·폭발·마법·불꽃 스프라이트 애니메이션을 대상으로 한다. 실제 화면에서 프레임별 실루엣, 픽셀 팔레트, 타격 프레임, 잔상, 파편, 루프·시트 구성 및 도구를 확인하고 추정과 분리한다.
 2D 이펙트는 After Effects로 게임용 2D VFX/스프라이트/플립북을 실제 제작할 때만 적합합니다.
 실제 화면을 보지 못했거나 적합하지 않으면 relevant=false. 제목/설명만 보고 타임스탬프나 기술을 지어내지 마세요.
 실제로 관찰된 화면/제작자 설명과 추론 또는 실무 재현 제안을 명확히 분리. 추정은 추정이라고 표기. 구간은 정수 초, 실제 영상 범위 안, 3~8개, 겹치지 않도록. 각 구간 detail은 실제 화면의 모양/색/움직임/구현 단서, tip은 실습 제안. 한국어로 간결하고 구체적으로 작성.
@@ -170,6 +172,10 @@ def relevant_metadata(category,item):
     blob=(sn.get("title","")+" "+sn.get("description","")).lower()
     vfx=bool(re.search(r"\bvfx\b|visual effects|particle|niagara|shader|flipbook|sprite sheet|이펙트|셰이더|パーティクル",blob))
     engine=bool(re.search(r"unity|unreal|niagara|houdini|game|게임|ue[45]",blob))
+    if category=="도트 이펙트":
+        pixel=bool(re.search(r"pixel[ -]?art|pixel[ -]?vfx|pixel[ -]?effect|aseprite|pixelorama|pixellab|픽셀[ -]?아트|도트[ -]?이펙트|ドット絵",blob))
+        effect=bool(re.search(r"\bvfx\b|effects? animation|visual effects|explosion|fireball|fire animation|animate fire|slash|hit spark|magic effect|spell effect|smoke animation|sprite effect|폭발|검기|타격|화염|마법[ -]?이펙트|エフェクト",blob))
+        return pixel and effect
     if category=="게임영상":
         return bool(re.search(r"gameplay|game play|combat|battle|trailer|전투|트레일러|게임플레이",blob))
     if category=="AI영상":

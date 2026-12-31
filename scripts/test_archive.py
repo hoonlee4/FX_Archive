@@ -44,6 +44,13 @@ class Tests(unittest.TestCase):
         self.assertEqual(c["videoTimelines"]["123456789ab"]["status"],"visual")
         self.assertEqual(v["analysis"]["visual"],"기존")
         self.assertEqual(v["analysis"]["tech"],"실습")
+    def test_pixel_category(self):
+        self.assertIn("도트 이펙트",archive.CATEGORIES)
+        def item(title,description=""):return {"snippet":{"title":title,"description":description}}
+        self.assertTrue(archive.relevant_metadata("도트 이펙트",item("Pixel Art Tutorial: Explosions & VFX")))
+        self.assertTrue(archive.relevant_metadata("도트 이펙트",item("How to Animate FIRE in Pixel Art")))
+        self.assertFalse(archive.relevant_metadata("도트 이펙트",item("Aseprite character portrait")))
+        self.assertFalse(archive.relevant_metadata("도트 이펙트",item("Unity VFX particle waterfall")))
     def test_current_archive(self):
         archive.validate(archive.read(archive.CAT),archive.read(archive.TOOLS))
 

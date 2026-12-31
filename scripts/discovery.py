@@ -4,13 +4,19 @@ from urllib.parse import urlencode
 from html.parser import HTMLParser
 from archive import request, api, yt_url, duration, NOW, ID, Stop
 
-# Seeded only from videos already registered in FX Archive.
+# Public creator feed seeds; pixel art creators verified against their published video metadata.
 SEEDS={
+    "도트 이펙트":["t8FIMv-8QpI","qcI0mVFZd_U","CqWc9-a4BJw"],
     "게임영상":["IJo8cwH2hYA","0UFzxtsvVWs","1oZjwUUNIpU"],
     "이펙트영상":["T_zktTRBCCA","7iai1U150Io"],
     "AI영상":["n4x5RxvCkT0","8OEVQ2SWi0Q","Lxp2ngbnvrs","EE1Vuvs3dos"],
     "2D 이펙트":["u0hynwGhHIQ","_eSk556EEJ4","EGdj1Nuf4fU"],
 }
+PIXEL_BACKFILL=[
+    ("2026-10-06","t8FIMv-8QpI","How to Make Animated Pixel Art VFX in PixelLab","Pixel art game VFX: fireball, slash, lightning, water; Pixelorama and Aseprite."),
+    ("2026-02-15","CqWc9-a4BJw","How to Animate FIRE in Pixel Art (Easy step-by-step tutorial)","Frame-by-frame pixel art fire animation for game effects."),
+    ("2024-03-22","qcI0mVFZd_U","Pixel Art Tutorial: Explosions & VFX","Pixel art explosion animation and VFX using Aseprite."),
+]
 CHANNEL=re.compile(r"^UC[A-Za-z0-9_-]{22}$")
 NS={"atom":"http://www.w3.org/2005/Atom","yt":"http://www.youtube.com/xml/schemas/2015","media":"http://search.yahoo.com/mrss/"}
 class Meta(HTMLParser):
@@ -53,11 +59,20 @@ def candidates(category,seen):
                 desc=row.findtext("media:group/media:description",namespaces=NS) or ""
                 entries.append((day,i,title,desc,ts))
         except (Stop,ET.ParseError,ValueError):continue
-    if not feed_ok:raise Stop(category+" public YouTube feeds unavailable")
+    if category=="도트 이펙트":
+        already={row[1] for row in entries}
+        for date,i,title,desc in PIXEL_BACKFILL:
+            if i not in seen and i not in already:
+                ts=date+"T00:00:00Z"
+                entries.append((dt.datetime.fromisoformat(ts.replace("Z","+00:00")),i,title,desc,ts))
+    if not feed_ok and not entries:raise Stop(category+" public YouTube feeds unavailable")
     output=[]
     for _,i,title,desc,ts in sorted(entries,reverse=True):
         if len(output)>=8:break
         blob=(title+" "+desc).lower()
+        if category=="도트 이펙트":
+            from archive import relevant_metadata
+            if not relevant_metadata(category,{"snippet":{"title":title,"description":desc}}):continue
         if category=="AI영상" and not re.search(r"\bai\b|gemini|claude|chatgpt|astra|comfyui|인공지능",blob):continue
         if category=="2D 이펙트" and not re.search(r"after effects|aftereffects|애프터 이펙트",blob):continue
         try:
