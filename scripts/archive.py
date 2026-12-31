@@ -178,7 +178,7 @@ def relevant_metadata(category,item):
     engine=bool(re.search(r"unity|unreal|niagara|houdini|game|게임|ue[45]",blob))
     if category=="도트 이펙트":
         pixel=bool(re.search(r"pixel[ -]?art|pixel[ -]?vfx|pixel[ -]?effect|aseprite|pixelorama|pixellab|픽셀[ -]?아트|도트[ -]?이펙트|ドット絵",blob))
-        effect=bool(re.search(r"\bvfx\b|effects? animation|visual effects|explosion|fireball|fire animation|animate fire|slash|hit spark|magic effect|spell effect|smoke animation|sprite effect|폭발|검기|타격|화염|마법[ -]?이펙트|エフェクト",blob))
+        effect=bool(re.search(r"\bvfx\b|effects? animation|visual effects|explosion|fireball|fire animation|animate fire|slash|hit spark|magic effect|spell effect|smoke animation|sprite effect|폭발|검기|타격|화염|마법[ -]?이펙트|エフェクト",sn.get("title","").lower()))
         return pixel and effect
     if category=="게임영상":
         return bool(re.search(r"gameplay|game play|combat|battle|trailer|전투|트레일러|게임플레이",blob))

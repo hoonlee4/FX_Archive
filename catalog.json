@@ -5,6 +5,57 @@
   "scheduleCoverage": "2026-12-30 공개 신작게임달력 EXACT 87건 / WAME ICS 106건 확인. 신규 119건, 정밀도 불확실 20건 및 기존 제목/일정 상충 3건 보류. 기존 기록 보존.",
   "videos": [
     {
+      "id": "auto_qcI0mVFZd_U",
+      "category": "도트 이펙트",
+      "title": "Pixel Art Tutorial: Explosions & VFX",
+      "youtubeUrl": "https://www.youtube.com/watch?v=qcI0mVFZd_U",
+      "dayLabel": "목요일 (12/31)",
+      "addedAt": "2026-12-31T10:56:31.652Z",
+      "publishedAt": "2024-03-22",
+      "description": "Penusbmic의 도트 폭발 및 VFX 애니메이션 튜토리얼입니다. 제작자 공개 설명에 Aseprite와 Pixquare 사용이 명시되어 있으며 실제 영상 분석은 대기 중입니다.",
+      "tags": [
+        "픽셀아트",
+        "폭발",
+        "Aseprite",
+        "프레임 애니메이션"
+      ],
+      "analysis": {}
+    },
+    {
+      "id": "auto_CqWc9-a4BJw",
+      "category": "도트 이펙트",
+      "title": "How to Animate FIRE in Pixel Art (Easy step-by-step tutorial) 🔥",
+      "youtubeUrl": "https://www.youtube.com/watch?v=CqWc9-a4BJw",
+      "dayLabel": "목요일 (12/31)",
+      "addedAt": "2026-12-31T10:56:31.652Z",
+      "publishedAt": "2026-02-15",
+      "description": "게임용 픽셀 아트 화염을 프레임 단위로 애니메이션하는 강의입니다. 실제 영상 분석은 대기 중입니다.",
+      "tags": [
+        "픽셀아트",
+        "화염",
+        "프레임 애니메이션"
+      ],
+      "analysis": {}
+    },
+    {
+      "id": "auto_t8FIMv-8QpI",
+      "category": "도트 이펙트",
+      "title": "How to Make Animated Pixel Art VFX in PixelLab",
+      "youtubeUrl": "https://www.youtube.com/watch?v=t8FIMv-8QpI",
+      "dayLabel": "목요일 (12/31)",
+      "addedAt": "2026-12-31T10:56:31.652Z",
+      "publishedAt": "2026-10-06",
+      "description": "PixelLab의 도트 VFX 튜토리얼. 공개 제작자 설명에서 파이어볼·검기·번개·물 효과와 루프, 팔레트 및 픽셀 정리 작업을 확인했습니다. 실제 영상 분석은 대기 중입니다.",
+      "tags": [
+        "픽셀아트",
+        "PixelLab",
+        "Aseprite",
+        "Pixelorama",
+        "스프라이트 시트"
+      ],
+      "analysis": {}
+    },
+    {
       "id": "auto_Sigava_oPOg",
       "category": "AI영상",
       "title": "Use AI for transparent PNG assets",
@@ -4300,6 +4351,27 @@
       "sourceUrl": "https://www.youtube.com/watch?v=Sigava_oPOg",
       "checkedAt": "2026-12-31",
       "basis": "공개 원본 메타데이터를 확인했습니다. 실제 화면 분석은 아직 완료되지 않았으며 향후 자동 재시도합니다.",
+      "segments": []
+    },
+    "t8FIMv-8QpI": {
+      "status": "pending",
+      "sourceUrl": "https://www.youtube.com/watch?v=t8FIMv-8QpI",
+      "checkedAt": "2026-12-31",
+      "basis": "공개 영상 제목·제작자 설명과 공식 YouTube oEmbed 후보 검증을 확인했습니다. 화면 분석 및 정확한 시간 구간은 대기 중입니다.",
+      "segments": []
+    },
+    "CqWc9-a4BJw": {
+      "status": "pending",
+      "sourceUrl": "https://www.youtube.com/watch?v=CqWc9-a4BJw",
+      "checkedAt": "2026-12-31",
+      "basis": "공개 영상 제목·제작자 설명과 공식 YouTube oEmbed 후보 검증을 확인했습니다. 화면 분석 및 정확한 시간 구간은 대기 중입니다.",
+      "segments": []
+    },
+    "qcI0mVFZd_U": {
+      "status": "pending",
+      "sourceUrl": "https://www.youtube.com/watch?v=qcI0mVFZd_U",
+      "checkedAt": "2026-12-31",
+      "basis": "공개 영상 제목·제작자 설명과 공식 YouTube oEmbed 후보 검증을 확인했습니다. 화면 분석 및 정확한 시간 구간은 대기 중입니다.",
       "segments": []
     }
   },
