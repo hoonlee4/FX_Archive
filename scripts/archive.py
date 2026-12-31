@@ -24,6 +24,10 @@ DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 TOOL_CATS = {"이펙트 편집":"burst","텍스처 생성":"layer-group","플립북 · 변환":"film","셰이더 · 맵":"water"}
 class Stop(Exception): pass
 
+# Use one exception class even when the entry point is executed as a script.
+if __name__ == "__main__":
+    sys.modules["archive"] = sys.modules[__name__]
+
 def read(p): return json.loads(p.read_text(encoding="utf-8"))
 def save(p, data):
     temp = p.with_suffix(".tmp")
