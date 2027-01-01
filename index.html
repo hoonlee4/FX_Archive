@@ -75,6 +75,82 @@
   .dash-panel{background:#111622;border:1px solid #273142;border-radius:16px;padding:16px;min-width:0}.dash-panel h3{font-weight:700;color:#f8fafc;font-size:15px}.dash-link{color:#67e8f9;font-size:12px}.effect-tile{display:flex;align-items:center;gap:10px;text-align:left;padding:13px;background:#111622;border:1px solid #273142;border-radius:12px;min-width:0}.effect-tile[aria-pressed=true]{border-color:#22d3ee;background:#103044}.effect-tile:hover{border-color:#64748b}.effect-icon{height:34px;width:34px;display:grid;place-items:center;flex-shrink:0;border-radius:10px;background:#263244}.fx-progress{height:7px;background:#273142;border-radius:999px;overflow:hidden}.fx-progress span{display:block;height:100%;background:#22d3ee;border-radius:999px}.texture-check{background-color:#303846;background-image:conic-gradient(#1b2330 25%,#303846 0 50%,#1b2330 0 75%,#303846 0);background-size:28px 28px}.texture-stage{display:grid;place-items:center;min-height:260px;max-height:520px;border:1px solid #344155;border-radius:12px;overflow:hidden}.texture-stage canvas{max-width:100%;max-height:500px;object-fit:contain;image-rendering:auto}.note-line{display:flex;gap:10px;align-items:start}.note-line p{overflow-wrap:anywhere}.fx-resource-card{min-width:0}.fx-resource-card img{height:clamp(150px,20vw,260px)}.fx-resource-card .media-empty{height:130px;display:grid;place-items:center;background:#0b1019;border-radius:10px;color:#61738c}.fx-resource-card [data-preview]{cursor:zoom-in}.tab-section{min-width:0}.fx-toolbar select{max-width:100%}.fx-calendar-day{min-width:0} @media(max-width:640px){.dash-panel{padding:12px}.fx-toolbar select{flex-basis:130px}.fx-toolbar input{flex-basis:100%}#calendarGrid{gap:3px}#calendarGrid button{padding:4px;min-height:62px}#calendarGrid button div{font-size:8px}.effect-tile{padding:9px;gap:6px}.effect-icon{width:26px;height:26px}.texture-stage{min-height:180px}.fx-control{font-size:13px;padding:8px 9px}} @media(prefers-reduced-motion:reduce){.fade-in{animation:none}}
   .external-tool-card{display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid #293346;border-radius:16px;background:#111622;min-width:0}.external-tool-card[aria-current=true]{border-color:#22d3ee;box-shadow:0 0 0 1px #22d3ee55}.external-tool-visual{height:86px;border-radius:12px;display:flex;align-items:center;gap:14px;padding:16px;overflow:hidden}.external-tool-visual.fire{background:radial-gradient(ellipse at 18% 60%,#873015 0%,#3a211d 28%,#151820 75%);color:#fb923c}.external-tool-visual.texture{background:linear-gradient(135deg,#143c44,#19304c 55%,#282040);color:#67e8f9}.external-tool-visual i{font-size:32px}.external-tool-visual p{font-weight:700;color:white;font-size:15px}.external-tool-view{width:100%;height:clamp(560px,78vh,1000px);border:0;display:block;background:#0c111a}.external-tool-view:fullscreen{width:100%;height:100%;background:#0c111a}.external-tool-viewer:fullscreen{display:flex;flex-direction:column;background:#080d16;width:100%;height:100%}.external-tool-viewer:fullscreen iframe{flex:1;min-height:0;height:100%}@media(max-width:640px){.external-tool-view{height:75vh;min-height:520px}.external-tool-card{padding:13px}}
 .tool-mini-icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;font-size:20px}.tool-fire{background:#3b231c;color:#fb923c}.tool-tex{background:#143641;color:#67e8f9}.tool-shader{background:#2b2545;color:#c4b5fd}.tool-film{background:#164437;color:#6ee7b7}.tool-cat-active{border-color:#22d3ee!important;color:#67e8f9!important;background:#133443!important}.external-tool-card{padding:15px;gap:10px}.external-tool-card p{overflow-wrap:anywhere}
+
+  /* Mobile-only layout. Desktop utility classes and desktop ordering remain untouched. */
+  .fx-mobile-only{display:none}
+  @media (max-width:767px), (max-width:959px) and (pointer:coarse) {
+    main{padding:12px!important;min-width:0;max-width:100%}
+    main .tab-section{min-width:0;max-width:100%}
+    main .tab-section p, main .tab-section h2, main .tab-section h3{overflow-wrap:anywhere}
+    header.sticky{height:60px;padding-inline:12px!important;gap:8px}
+    #pageTitle{font-size:16px}
+    #openSidebarBtn,#closeSidebarBtn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+    #sidebar{width:min(280px,calc(100vw - 32px));max-width:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
+    #sidebar .nav-btn{min-height:44px}
+    #sidebar nav{overscroll-behavior:contain;min-height:0}
+    #sidebar>div:last-child button{min-height:44px}
+    #section-home:not(.hidden){display:flex;flex-direction:column;gap:16px}
+    #section-home:not(.hidden)>*{margin-top:0!important;margin-bottom:0!important;min-width:0}
+    #fxHomeSummary{order:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    #fxHomeSummary>div{padding:10px 12px!important;min-width:0;min-height:74px}
+    #fxHomeSummary>div>div{margin-bottom:3px}
+    #fxHomeSummary>div>div>span{font-size:13px;line-height:1.3;min-width:0}
+    #fxHomeSummary>div>p[id]{font-size:22px;line-height:1.2}
+    #fxHomeSummary>div>p:not([id]){display:none}
+    #fxRecentVideos{order:1}
+    #fxDashboardPanels{order:2}
+    #homeFilterBar,#scheduleCategoryFilterBar{gap:6px}
+    #homeFilterBar button,#scheduleCategoryFilterBar button{min-height:44px;font-size:13px;white-space:nowrap}
+    .catalog-video-status{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+    .fx-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;min-width:0}
+    .fx-toolbar input[type=search]{grid-column:1/-1;width:100%;min-height:44px}
+    .fx-toolbar select,.fx-toolbar button{width:100%;max-width:none;min-width:0;min-height:44px}
+    .fx-toolbar .fx-mobile-filter-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+    .fx-toolbar:not(.fx-mobile-expanded) .fx-mobile-extra{display:none}
+    .fx-toolbar .fx-mobile-filter-toggle[aria-expanded=true]{border-color:#22d3ee;color:#67e8f9}
+    .fx-toolbar [id^=fxCount-]{grid-column:1/-1;font-size:12px;line-height:1.5}
+    .fx-control{font-size:15px;min-height:44px;padding:9px 10px}
+    input.fx-control,select.fx-control,textarea.fx-control{font-size:16px}
+    .fx-label{font-size:14px}
+    .tab-section>div:first-child>button[onclick^="openVideoModal"]{min-height:44px;flex-shrink:0;white-space:normal;max-width:43%}
+    #homeVideoGrid,#gameVideoGrid,#vfxVideoGrid,#aiVideoGrid,#fx2dVideoGrid,#pixelVideoGrid,#effectVideos{grid-template-columns:minmax(0,1fr);gap:12px}
+    article{min-width:0}
+    article h3 button{font-size:15px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+    article p.text-xs{font-size:13px;line-height:1.55}
+    article button[aria-label="북마크 토글"]{width:44px;height:44px}
+    article a[target="_blank"]{min-height:44px;padding-inline:12px;font-size:13px}
+    article [aria-label="최근 7일 내 신규 등록 영상"]{font-size:12px;padding:5px 9px}
+    .dash-panel{min-width:0}
+    .dash-panel .dash-link,.dash-panel button.fx-control{min-height:44px}
+    #playerModal{padding:8px;align-items:center}
+    #playerModal>div{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);min-width:0;overscroll-behavior:contain}
+    #playerModal>div>div:first-child{padding:8px 10px;gap:8px}
+    #playerModal button[aria-label="닫기"]{min-width:44px;min-height:44px;flex-shrink:0}
+    #playerModal .fx-detail{font-size:15px!important;line-height:1.7;overflow-wrap:anywhere}
+    #playerModal a,#playerModal button.fx-control,#playerModal summary{min-height:44px}
+    #fxCalendarPanel{padding:10px!important}
+    #fxCalendarPanel>div:first-child{gap:6px;flex-wrap:wrap}
+    #calendarMonthLabel{font-size:16px;white-space:nowrap}
+    #fxCalendarPanel button[aria-label="이전 달"],#fxCalendarPanel button[aria-label="다음 달"],#fxCalendarPanel button[onclick="goToDefaultMonth()"]{min-height:44px;min-width:44px}
+    #calendarGrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+    #calendarGrid>div,#calendarGrid>button{min-height:52px;border-radius:8px;min-width:0}
+    #calendarGrid>button{padding:4px 2px;align-items:center;justify-content:flex-start;gap:3px}
+    #calendarGrid>button>span:first-child{font-size:13px}
+    #calendarGrid .fx-calendar-desktop-events{display:none}
+    #calendarGrid .fx-calendar-mobile-count{display:block;font-size:11px;line-height:1.25;max-width:100%;white-space:nowrap;color:#67e8f9;background:#164e6360;border-radius:5px;padding:2px 3px}
+    #fxCalendarPanel .fx-calendar-mobile-hint{display:block;font-size:12px;line-height:1.5;color:#94a3b8}
+    #selectedDateLabel{scroll-margin-top:78px;font-size:13px}
+    #scheduleList>section>div{flex-wrap:wrap;gap:6px}
+    #scheduleList>section>div>div:first-child{flex:1 1 100%;min-width:0}
+    #scheduleList>section>div>button,#scheduleList>section>div>a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+    #scheduleList p,#scheduleList a{overflow-wrap:anywhere}
+    .external-tool-view{height:65vh;height:65dvh;min-height:320px}
+  }
+  @media (min-width:640px) and (max-width:959px) and (orientation:landscape) and (pointer:coarse) {
+    #fxHomeSummary{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #homeVideoGrid,#gameVideoGrid,#vfxVideoGrid,#aiVideoGrid,#fx2dVideoGrid,#pixelVideoGrid,#effectVideos{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #playerEmbedContainer{width:min(100%,calc(55vh * 16 / 9));width:min(100%,calc(55dvh * 16 / 9));margin-inline:auto}
+  }
 </style>
 </head>
 <body class="min-h-screen flex bg-bgMain text-slate-200 selection:bg-neonCyan/30 selection:text-white">
@@ -192,7 +268,7 @@
       <!-- SECTION: HOME / DASHBOARD -->
       <section id="section-home" class="tab-section space-y-6 fade-in">
         <!-- Summary Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6 gap-4">
+        <div id="fxHomeSummary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6 gap-4">
           <div onclick="switchTab('game')" class="cursor-pointer p-5 rounded-2xl bg-bgCard border border-white/10 hover:border-neonCyan/50 transition-all group">
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-mono text-neonCyan">게임영상</span>
@@ -244,9 +320,9 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4"><section class="dash-panel"><div class="flex justify-between items-center mb-3"><h3>이번 주 일정</h3><button class="dash-link" onclick="switchTab('schedule')">캘린더 →</button></div><div id="dashWeek" class="space-y-2"></div></section><section class="dash-panel"><div class="flex justify-between items-center mb-3"><h3>스터디 현황</h3><button class="dash-link" onclick="switchTab('study')">스터디 관리 →</button></div><div id="dashWork" class="space-y-3"></div></section></div>
+        <div id="fxDashboardPanels" class="grid grid-cols-1 lg:grid-cols-2 gap-4"><section class="dash-panel"><div class="flex justify-between items-center mb-3"><h3>이번 주 일정</h3><button class="dash-link" onclick="switchTab('schedule')">캘린더 →</button></div><div id="dashWeek" class="space-y-2"></div></section><section class="dash-panel"><div class="flex justify-between items-center mb-3"><h3>스터디 현황</h3><button class="dash-link" onclick="switchTab('study')">스터디 관리 →</button></div><div id="dashWork" class="space-y-3"></div></section></div>
         <!-- All Videos Archive on Home -->
-        <div class="space-y-4">
+        <div id="fxRecentVideos" class="space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 class="text-lg font-bold text-white">최근 추가 영상</h2>
@@ -382,7 +458,7 @@
 
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-400"><a class="underline hover:text-white" href="https://newgamecalender.notion.site/2027-https-newgame-calendar-vercel-app-b672193ee56a48539e5bd54d57017a70" target="_blank" rel="noopener noreferrer">이전 Notion · 이전 안내</a><span class="text-neonCyan">● 게임출시</span><span class="text-amber-300">● 테스트·데모</span><span class="text-purple-300">● 팝업/전시</span><span class="text-emerald-300">● 개인작업</span></div>
         <!-- Monthly Calendar -->
-        <div class="p-4 sm:p-5 rounded-2xl bg-bgCard border border-white/10 space-y-4">
+        <div id="fxCalendarPanel" class="p-4 sm:p-5 rounded-2xl bg-bgCard border border-white/10 space-y-4">
           <div class="flex items-center justify-between">
             <h3 id="calendarMonthLabel" class="text-base sm:text-lg font-bold text-white">2026년 12월</h3>
             <div class="flex items-center gap-2">
@@ -406,6 +482,7 @@
             <div class="text-sky-400">토</div>
           </div>
           <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+          <p class="fx-mobile-only fx-calendar-mobile-hint">날짜를 누르면 아래에서 해당 날짜의 전체 일정을 볼 수 있습니다.</p>
         </div>
 
         <!-- Schedule List -->
@@ -1817,6 +1894,9 @@
       selectedDateFilter = selectedDateFilter === dateStr ? null : dateStr;
       renderCalendar();
       renderSchedules();
+      if(selectedDateFilter && matchMedia('(max-width:767px), (max-width:959px) and (pointer:coarse)').matches){
+        document.getElementById('selectedDateLabel')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+      }
     }
 
     function clearDateFilter() {
@@ -1849,7 +1929,7 @@
         const more = dayEvents.length > 2 ? `<div class="text-[9px] text-slate-400 px-1">+${dayEvents.length - 2}건</div>` : '';
 
         html += `
-          <button onclick="selectDate('${dateStr}')" class="min-w-0 min-h-[68px] sm:min-h-[82px] p-1.5 rounded-xl border text-left flex flex-col gap-1 transition-all ${
+          <button onclick="selectDate('${dateStr}')" aria-label="${dateStr} · 일정 ${dayEvents.length}건" aria-pressed="${isSelected}" class="min-w-0 min-h-[68px] sm:min-h-[82px] p-1.5 rounded-xl border text-left flex flex-col gap-1 transition-all ${
             isSelected
               ? 'border-neonCyan bg-neonCyan/10'
               : isToday
@@ -1857,7 +1937,8 @@
                 : 'border-white/10 bg-white/[0.02] hover:bg-white/[0.05]'
           }">
             <span class="text-[11px] font-mono font-semibold ${isToday ? 'text-amber-300' : 'text-slate-300'}">${d}</span>
-            <div class="space-y-0.5 w-full">${badges}${more}</div>
+            <div class="fx-calendar-desktop-events space-y-0.5 w-full">${badges}${more}</div>
+            ${dayEvents.length?`<span class="fx-mobile-only fx-calendar-mobile-count">${dayEvents.length}건</span>`:''}
           </button>
         `;
       }
@@ -1987,7 +2068,7 @@
       return items;
     }
     function changeVideoFilter(tab, key, value) {
-      videoFilters[tab][key]=value;pageLimits[tab]=24; if(tab==='home')renderHomeGrid();else renderCategoryGrids();
+      videoFilters[tab][key]=value;pageLimits[tab]=24; syncMobileFilterButton(tab); if(tab==='home')renderHomeGrid();else renderCategoryGrids();
     }
     function toggleView() {
       viewMode=viewMode==='compact'?'detail':'compact';
@@ -2008,7 +2089,21 @@
           // Include manually entered style/engine in the tag filter.
           if(previous&&vals.includes(previous))select.value=previous;else videoFilters[tab][key]='';
         }
+        syncMobileFilterButton(tab);
       });
+    }
+    function syncMobileFilterButton(tab) {
+      const button=document.getElementById('fxMobileFilter-'+tab);
+      if(!button)return;
+      const active=['effect','tag','facet','status'].filter(k=>Boolean(videoFilters[tab]?.[k])).length;
+      const expanded=button.getAttribute('aria-expanded')==='true';
+      button.textContent=(expanded?'필터 닫기':'세부 필터')+(active?' ('+active+')':'');
+    }
+    function toggleMobileFilters(tab,button) {
+      const expanded=button.getAttribute('aria-expanded')!=='true';
+      button.setAttribute('aria-expanded',String(expanded));
+      button.closest('.fx-toolbar').classList.toggle('fx-mobile-expanded',expanded);
+      syncMobileFilterButton(tab);
     }
     function installVideoToolbars() {
       const grids={home:'homeVideoGrid',game:'gameVideoGrid',vfx:'vfxVideoGrid',ai:'aiVideoGrid',fx2d:'fx2dVideoGrid',pixel:'pixelVideoGrid'};
@@ -2018,12 +2113,13 @@
         const status=document.createElement("p");status.className="catalog-video-status text-xs text-slate-400 mb-2";status.dataset.videoTab=tab;status.textContent="월·수·금·일 자동 추가 · 자료 불러오는 중…";document.getElementById(id).before(status);
         toolbar.innerHTML=`
           <input class="fx-control" type="search" aria-label="영상 검색" placeholder="제목, 태그, 분석 내용 검색" oninput="changeVideoFilter('${tab}','query',this.value)">
-          <select id="fx-${tab}-effect" class="fx-control" aria-label="이펙트 종류" onchange="changeVideoFilter('${tab}','effect',this.value)"></select>
-          <select id="fx-${tab}-tag" class="fx-control" aria-label="태그 및 기술" onchange="changeVideoFilter('${tab}','tag',this.value)"></select>
-          <select id="fx-${tab}-facet" class="fx-control" aria-label="세부 분류" onchange="changeVideoFilter('${tab}','facet',this.value)"></select><select class="fx-control" aria-label="스터디 상태" onchange="changeVideoFilter('${tab}','status',this.value)"><option value="">전체 상태</option>${STATUSES.map(s=>'<option>'+s+'</option>').join('')}</select>
+          <button type="button" id="fxMobileFilter-${tab}" class="fx-mobile-only fx-mobile-filter-toggle fx-control" aria-expanded="false" onclick="toggleMobileFilters('${tab}',this)">세부 필터</button>
+          <select id="fx-${tab}-effect" class="fx-control fx-mobile-extra" aria-label="이펙트 종류" onchange="changeVideoFilter('${tab}','effect',this.value)"></select>
+          <select id="fx-${tab}-tag" class="fx-control fx-mobile-extra" aria-label="태그 및 기술" onchange="changeVideoFilter('${tab}','tag',this.value)"></select>
+          <select id="fx-${tab}-facet" class="fx-control fx-mobile-extra" aria-label="세부 분류" onchange="changeVideoFilter('${tab}','facet',this.value)"></select><select class="fx-control fx-mobile-extra" aria-label="스터디 상태" onchange="changeVideoFilter('${tab}','status',this.value)"><option value="">전체 상태</option>${STATUSES.map(s=>'<option>'+s+'</option>').join('')}</select>
           <select class="fx-control" aria-label="정렬" onchange="changeVideoFilter('${tab}','sort',this.value)"><option value="latest">등록 순서</option><option value="oldest">등록 역순</option><option value="shortest">짧은 영상부터</option><option value="title">제목순</option></select>
-          <button class="fx-control fx-view-toggle" onclick="toggleView()" aria-pressed="${viewMode==='detail'}">${viewMode==='compact'?'상세 보기':'간략 보기'}</button>
-          <button class="fx-control" onclick="resetVideoFilters('${tab}',this.closest('.fx-toolbar'))">초기화</button>
+          <button class="fx-control fx-view-toggle fx-mobile-extra" onclick="toggleView()" aria-pressed="${viewMode==='detail'}">${viewMode==='compact'?'상세 보기':'간략 보기'}</button>
+          <button class="fx-control fx-mobile-extra" onclick="resetVideoFilters('${tab}',this.closest('.fx-toolbar'))">초기화</button>
           <span class="text-xs text-slate-400" id="fxCount-${tab}"></span>`;
         document.getElementById(id).before(toolbar);
       });
@@ -2031,7 +2127,7 @@
     }
     function resetVideoFilters(tab, toolbar) {
       pageLimits[tab]=24; videoFilters[tab]={query:'',effect:'',tag:'',status:'',sort:'latest'};
-      toolbar.querySelector('input').value='';toolbar.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
+      toolbar.querySelector('input').value='';toolbar.querySelectorAll('select').forEach(s=>s.selectedIndex=0);syncMobileFilterButton(tab);
       if(tab==='home')setHomeFilter('all'); else renderCategoryGrids();
     }
     function updateStudy(id,status) {
