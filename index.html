@@ -231,6 +231,41 @@
 @media(max-width:900px){.lab-hit-stage canvas{height:clamp(295px,80vw,390px)}}
 .lab-hit-chip{clip-path:none;width:32px;height:18px;background:radial-gradient(ellipse,#fff 0%,var(--hit-color) 25%,transparent 75%);box-shadow:none}
 
+/* Texture Studio: true RGBA canvas, checker only in CSS (never exported). */
+.lab-tex-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:18px;align-items:start;margin:12px 0}
+.lab-tex-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#d4e2f1;font-size:13px;margin-top:12px}
+.lab-tex-history{margin:0 0 0 auto!important}
+.lab-tex-select{font:inherit;font-size:16px;padding:8px 10px;min-height:44px;max-width:100%;background:#101b2b;color:#e5f5ff;border:1px solid #41566e;border-radius:8px}
+.lab-tex-tools .lab-tex-select{width:100%;margin:6px 0}
+.lab-tex-tools .lab-card{display:grid;gap:8px;padding:13px}
+.lab-tex-label{color:#dceaf6;font-size:14px}
+.lab-tex-stage{position:relative;max-width:640px;aspect-ratio:1;width:100%;border:1px solid #51627a;border-radius:10px;overflow:hidden;background:repeating-conic-gradient(#2c394b 0% 25%,#1b2737 0% 50%) 0 0/24px 24px}
+.lab-tex-stage[data-bg=black]{background:#000}
+.lab-tex-stage[data-bg=white]{background:#fff}
+#lab-tex-canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lab-tex-preview-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.lab-tex-preview-row>div{display:grid;gap:4px;text-align:center;min-width:0;color:#a8b8c8;font-size:11px}
+.lab-tex-preview-row canvas{display:block;width:112px;height:112px;max-width:100%;background:#000;border:1px solid #354b63;border-radius:8px}
+.lab-tex-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#section-lab .lab-tex-presets button{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:73px;padding:7px 4px}
+.lab-tex-preset-icon{width:38px;height:38px;border-radius:6px;background:#101723;display:block}
+.lab-tex-preset-icon[data-shape=glow]{background:radial-gradient(circle,#fff 0%,#fff9 14%,#fff4 40%,transparent 65%),#101723}
+.lab-tex-preset-icon[data-shape=shell]{background:radial-gradient(circle,transparent 28%,#ffffffbb 41%,#ffffff55 47%,transparent 58%),#101723}
+.lab-tex-preset-icon[data-shape=arc]{background:radial-gradient(ellipse at 35% 67%,transparent 47%,#fff 52%,#fff5 61%,transparent 67%),#101723}
+.lab-tex-preset-icon[data-shape=smoke]{background:radial-gradient(circle at 36% 35%,#ffffff99,transparent 45%),radial-gradient(circle at 62% 52%,#ffffff88,transparent 46%),radial-gradient(circle at 42% 68%,#ffffff66,transparent 44%),#101723}
+.lab-tex-file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+#section-lab .lab-tex-file{display:inline-flex;align-items:center;cursor:pointer;font-size:13px}
+#section-lab .lab-tex-file:focus-within{border-color:#60e8ef}
+@media(max-width:900px){.lab-tex-layout{grid-template-columns:minmax(0,1fr);gap:12px}.lab-tex-history{margin:0!important;flex-basis:100%}.lab-tex-stage{max-width:512px;margin:auto}.lab-tex-background{justify-content:center}}
+@media(max-width:370px){.lab-tex-preview-row{gap:8px}.lab-tex-preview-row canvas{width:100px;height:100px}.lab-tex-tools .lab-card{padding:10px}}
+
+.lab-tex-quick{margin-bottom:10px;border:1px solid #30445b;border-radius:10px;background:#111c2b;padding:8px 10px}
+.lab-tex-quick .lab-actions{margin:0 0 4px;align-items:center}
+.lab-tex-quick .lab-range label{display:flex;justify-content:space-between;align-items:center;color:#d4e2f1;font-size:13px}
+.lab-tex-quick input[type=range]{width:100%;accent-color:#57e4e9;height:30px}
+.lab-tex-quick-color{display:flex;align-items:center;gap:4px;color:#a9b9cc;font-size:12px}
+@media(max-width:370px){.lab-tex-quick{padding:7px}.lab-tex-quick .lab-btn{padding:8px}.lab-tex-quick-color input{width:40px!important}}
+
 </style>
 </head>
 <body class="min-h-screen flex bg-bgMain text-slate-200 selection:bg-neonCyan/30 selection:text-white">
@@ -500,6 +535,7 @@
     <div class="lab-menu" role="group" aria-label="연구실 선택">
       <button type="button" data-lab="particle" aria-pressed="true"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span><strong>이펙트 놀이터</strong><small>파티클 실험</small></span></button>
       <button type="button" data-lab="pixel" aria-pressed="false"><i class="fa-solid fa-table-cells" aria-hidden="true"></i><span><strong>도트 제작소</strong><small>스프라이트 애니메이션</small></span></button>
+      <button type="button" data-lab="texture" aria-pressed="false"><i class="fa-solid fa-paintbrush" aria-hidden="true"></i><span><strong>텍스처 제작소</strong><small>RGBA 텍스처 그리기</small></span></button>
       <button type="button" data-lab="quiz" aria-pressed="false"><i class="fa-solid fa-brain" aria-hidden="true"></i><span><strong>이펙트 퀴즈</strong><small>지식 테스트</small></span></button>
       <button type="button" data-lab="color" aria-pressed="false"><i class="fa-solid fa-palette" aria-hidden="true"></i><span><strong>컬러 연구소</strong><small>색상 조합 실험</small></span></button>
       <button type="button" data-lab="hit" aria-pressed="false"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span><strong>타격감 연구소</strong><small>콤보 &amp; 타격 연출</small></span></button>
@@ -519,6 +555,32 @@
       <div><canvas id="lab-pixel-canvas" class="lab-pixel" width="256" height="256" aria-label="16×16 도트 편집 캔버스"></canvas>
         <div class="lab-palette" id="lab-palette"></div><div class="lab-actions"><input type="color" id="lab-custom-color" value="#59e7ed" aria-label="직접 색상 선택"><button class="lab-btn" id="lab-eraser" aria-pressed="false">지우개</button><button class="lab-btn" id="lab-undo">실행 취소</button><button class="lab-btn" id="lab-frame-clear">프레임 비우기</button></div></div>
       <div class="lab-controls"><div class="lab-card"><div class="lab-stats"><span id="lab-frame-label">프레임 1/1</span><span>최대 8프레임</span></div><div class="lab-frames" id="lab-frames"></div><div class="lab-actions"><button class="lab-btn" id="lab-add-frame">+ 추가</button><button class="lab-btn" id="lab-copy-frame">복제</button><button class="lab-btn" id="lab-delete-frame">삭제</button></div></div><div class="lab-card"><canvas class="lab-preview" id="lab-pixel-preview" width="16" height="16" aria-label="애니메이션 미리보기"></canvas><div class="lab-range"><label for="lab-fps">재생 속도 <output id="lab-fps-value">8 FPS</output></label><input type="range" id="lab-fps" min="1" max="24" value="8"></div><div class="lab-actions"><button class="lab-btn primary" id="lab-play" aria-pressed="false">재생</button><button class="lab-btn" id="lab-export">PNG 저장</button><button class="lab-btn" id="lab-pixel-sample">예제 불러오기</button></div></div><p class="lab-feedback" id="lab-pixel-status" aria-live="polite"></p></div>
+    </div>
+  </div>
+  <div class="lab-panel" id="lab-texture" hidden>
+    <h3>텍스처 제작소</h3><p class="lab-muted">게임 VFX 텍스처를 직접 그려 보세요. 알파가 살아 있는 PNG와 마스크를 만들 수 있습니다.</p>
+    <div class="lab-tex-top"><label for="lab-tex-resolution">해상도</label><select id="lab-tex-resolution" class="lab-tex-select"><option value="128">128 × 128</option><option value="256">256 × 256</option><option value="512" selected>512 × 512</option><option value="1024">1024 × 1024</option></select><span id="lab-tex-size" class="lab-muted">512 × 512 px</span><div class="lab-actions lab-tex-history"><button class="lab-btn" id="lab-tex-undo" disabled>↶ 실행 취소</button><button class="lab-btn" id="lab-tex-redo" disabled>↷ 다시 실행</button><button class="lab-btn" id="lab-tex-clear">비우기</button></div></div>
+    <p class="lab-feedback" id="lab-tex-status" aria-live="polite">그리기를 시작하면 이 브라우저에 자동 저장됩니다.</p>
+    <div class="lab-tex-layout">
+      <div class="lab-tex-work">
+        <div class="lab-tex-quick"><div class="lab-actions" id="lab-tex-brushes"><button class="lab-btn" data-tex-tool="soft" aria-pressed="true">소프트</button><button class="lab-btn" data-tex-tool="hard" aria-pressed="false">하드</button><button class="lab-btn" data-tex-tool="eraser" aria-pressed="false">지우개</button><label class="lab-tex-quick-color">색상 <input id="lab-tex-color" type="color" value="#ffffff" aria-label="브러시 색상"></label></div><div class="lab-range"><label for="lab-tex-brush-size">크기 <output id="lab-tex-brush-size-value">64 px</output></label><input id="lab-tex-brush-size" type="range" min="1" max="256" value="64"></div></div>
+        <div class="lab-tex-stage" id="lab-tex-stage" data-bg="checker">
+          <canvas id="lab-tex-canvas" width="512" height="512" aria-label="텍스처 그리기 캔버스"></canvas>
+        </div>
+        <div class="lab-actions lab-tex-background" role="group" aria-label="캔버스 미리보기 배경">
+          <button class="lab-btn" data-tex-bg="checker" aria-pressed="true">투명 배경</button><button class="lab-btn" data-tex-bg="black" aria-pressed="false">검정</button><button class="lab-btn" data-tex-bg="white" aria-pressed="false">흰색</button>
+        </div>
+        <div class="lab-tex-preview-row"><div><canvas id="lab-tex-preview" width="112" height="112" aria-label="검정 배경 미리보기"></canvas><span>텍스처 미리보기</span></div><div><canvas id="lab-tex-alpha" width="112" height="112" aria-label="알파 채널 미리보기"></canvas><span>알파 채널</span></div></div>
+      </div>
+      <div class="lab-controls lab-tex-tools">
+        <div class="lab-card"><strong class="lab-tex-label">브러시 설정</strong><div class="lab-palette" id="lab-tex-palette"></div>
+          <div class="lab-range"><label for="lab-tex-opacity">불투명도 <output id="lab-tex-opacity-value">100%</output></label><input id="lab-tex-opacity" type="range" min="5" max="100" value="100"></div>
+          <div class="lab-range"><label for="lab-tex-hardness">경도 <output id="lab-tex-hardness-value">20%</output></label><input id="lab-tex-hardness" type="range" min="0" max="100" value="20"></div>
+          <label for="lab-tex-symmetry">대칭 그리기</label><select id="lab-tex-symmetry" class="lab-tex-select"><option value="none">없음</option><option value="x">좌우 대칭</option><option value="y">상하 대칭</option><option value="rad4">4방향 회전 대칭</option><option value="rad8">8방향 회전 대칭</option></select>
+        </div>
+        <div class="lab-card"><strong class="lab-tex-label">VFX 베이스 텍스처</strong><p class="lab-muted">현재 그림 위에 선택한 색의 텍스처를 추가합니다.</p><div id="lab-tex-presets" class="lab-tex-presets"></div></div>
+        <div class="lab-card"><strong class="lab-tex-label">가져오기 / 내보내기</strong><div class="lab-actions"><label class="lab-tex-file lab-btn" for="lab-tex-import">이미지 불러오기</label><input class="lab-tex-file-input" id="lab-tex-import" type="file" accept="image/png,image/jpeg,image/webp" aria-label="이미지 불러오기"></div><label for="lab-tex-export-mode">PNG 저장 방식</label><select class="lab-tex-select" id="lab-tex-export-mode"><option value="rgba">RGBA · 투명 PNG</option><option value="alpha">알파 마스크 · 흑백</option><option value="black">검정 배경 · RGB</option></select><div class="lab-actions"><button id="lab-tex-export" class="lab-btn primary">PNG 다운로드</button></div><p class="lab-feedback" id="lab-tex-export-status" aria-live="polite"></p></div>
+      </div>
     </div>
   </div>
   <div class="lab-panel" id="lab-quiz" hidden>
@@ -2901,6 +2963,62 @@ function drawHit(dt,wall){if(!hitCanvas.fit())return;const c=hitCanvas,g=c.ctx;d
  if(impact<.07&&h.flash&&!reduced){g.fillStyle=rgba('#f6e9d1',h.flash/100*decay(impact,.005,.07));g.fillRect(0,0,c.w,c.h)}
 }
 
+// Texture Studio. Drawing is event-driven: no continuous animation and no server.
+const TEX_DB='fxlab_texture_studio_v1',TEX_FALLBACK='fxlab_texture_draft_v1';
+const texView=$('tex-canvas'),texDimensions=[128,256,512,1024];
+let texBase=null,texLayer=null,texCtx=null,texLayerCtx=null,texViewCtx=null,texSize=512,texTool='soft',texStroke=null,texStamp=null,texStampKey='',texPaintFrame=0,texReady=false,texInit=false,texUndo=[],texRedo=[],texRev=0,texSavedRev=0,texSaveTimer=0,texDBPromise=null,texExportUrl='';
+const texMemory=16*1024*1024;
+function texSurface(n){const c=document.createElement('canvas');c.width=c.height=n;return c}
+function texStatus(msg){$('tex-status').textContent=msg}
+function texSetSize(n){texSize=n;texBase=texSurface(n);texLayer=texSurface(n);texCtx=texBase.getContext('2d',{willReadFrequently:true});texLayerCtx=texLayer.getContext('2d');texView.width=texView.height=n;texViewCtx=texView.getContext('2d');$('tex-resolution').value=String(n);$('tex-size').textContent=n+' × '+n+' px';$('tex-brush-size').max=String(Math.floor(n/2));if(+$('tex-brush-size').value>n/2)$('tex-brush-size').value=String(n/2);texUpdateControls();texStampKey=''}
+function texUpdateControls(){for(const [id,unit] of [['brush-size',' px'],['opacity','%'],['hardness','%']])$('tex-'+id+'-value').textContent=$('tex-'+id).value+unit}
+function texRender(){if(!texViewCtx)return;const g=texViewCtx;g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,texSize,texSize);g.drawImage(texBase,0,0);if(texStroke){g.globalAlpha=texStroke.opacity;g.globalCompositeOperation=texStroke.erase?'destination-out':'source-over';g.drawImage(texLayer,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over'}}
+function texScheduleRender(){if(!texPaintFrame)texPaintFrame=requestAnimationFrame(()=>{texPaintFrame=0;texRender()})}
+function texPreview(){if(!texBase)return;const p=$('tex-preview'),a=$('tex-alpha'),g=p.getContext('2d'),ag=a.getContext('2d',{willReadFrequently:true});g.clearRect(0,0,p.width,p.height);g.drawImage(texBase,0,0,p.width,p.height);ag.clearRect(0,0,a.width,a.height);ag.drawImage(texBase,0,0,a.width,a.height);const im=ag.getImageData(0,0,a.width,a.height);for(let i=0;i<im.data.length;i+=4){const alpha=im.data[i+3];im.data[i]=im.data[i+1]=im.data[i+2]=alpha;im.data[i+3]=255}ag.putImageData(im,0,0)}
+function texUpdateHistory(){$('tex-undo').disabled=!texUndo.length;$('tex-redo').disabled=!texRedo.length}
+function texSnapshot(){return {n:texSize,pixels:texCtx.getImageData(0,0,texSize,texSize)}}
+function texTrim(list){let bytes=list.reduce((sum,x)=>sum+x.pixels.data.byteLength,0);while(list.length>1&&(bytes>texMemory/2||list.length>24)){bytes-=list[0].pixels.data.byteLength;list.shift()}}
+function texCheckpoint(){texUndo.push(texSnapshot());texTrim(texUndo);texRedo=[];texUpdateHistory()}
+function texRestore(snap){if(snap.n!==texSize)texSetSize(snap.n);texCtx.putImageData(snap.pixels,0,0);texChanged()}
+function texChanged(){texRev++;texRender();texPreview();texUpdateHistory();texStatus('자동 저장 중…');if(texSaveTimer)clearTimeout(texSaveTimer);texSaveTimer=setTimeout(()=>{texSaveTimer=0;texSaveDraft()},300)}
+function texCommit(){if(!texStroke)return;if(texPaintFrame){cancelAnimationFrame(texPaintFrame);texPaintFrame=0}texCheckpoint();texCtx.save();texCtx.globalAlpha=texStroke.opacity;texCtx.globalCompositeOperation=texStroke.erase?'destination-out':'source-over';texCtx.drawImage(texLayer,0,0);texCtx.restore();texStroke=null;texLayerCtx.clearRect(0,0,texSize,texSize);texChanged()}
+function texUndoAction(){if(!texReady)return;texCommit();if(!texUndo.length)return;texRedo.push(texSnapshot());texTrim(texRedo);texRestore(texUndo.pop())}
+function texRedoAction(){if(!texReady)return;texCommit();if(!texRedo.length)return;texUndo.push(texSnapshot());texTrim(texUndo);texRestore(texRedo.pop())}
+function texDB(){if(texDBPromise)return texDBPromise;texDBPromise=new Promise((resolve,reject)=>{if(!window.indexedDB){reject(Error('IndexedDB unavailable'));return}let done=false;const timeout=setTimeout(()=>{done=true;reject(Error('storage timeout'))},2500);try{const req=indexedDB.open(TEX_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('drafts'))req.result.createObjectStore('drafts')};req.onsuccess=()=>{clearTimeout(timeout);if(done){req.result.close();return}done=true;resolve(req.result)};req.onerror=req.onblocked=()=>{clearTimeout(timeout);if(!done){done=true;reject(Error('storage unavailable'))}}}catch(e){clearTimeout(timeout);reject(e)}});return texDBPromise}
+function texDBRead(db){return new Promise((resolve,reject)=>{const t=db.transaction('drafts','readonly'),req=t.objectStore('drafts').get('current');req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);t.onabort=()=>reject(t.error)})}
+function texDBWrite(db,blob,n){return new Promise((resolve,reject)=>{const t=db.transaction('drafts','readwrite');t.objectStore('drafts').put({blob,n,updatedAt:Date.now()},'current');t.oncomplete=()=>resolve();t.onabort=t.onerror=()=>reject(t.error)})}
+function texBlob(c){return new Promise((resolve,reject)=>{try{if(c.toBlob)c.toBlob(b=>b?resolve(b):reject(Error('PNG encoding failed')),'image/png');else{const u=c.toDataURL('image/png'),raw=atob(u.split(',')[1]),a=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)a[i]=raw.charCodeAt(i);resolve(new Blob([a],{type:'image/png'}))}}catch(e){reject(e)}})}
+function texImage(src){return new Promise((resolve,reject)=>{const blob=typeof src!=='string',url=blob?URL.createObjectURL(src):src,img=new Image();img.onload=()=>{if(blob)URL.revokeObjectURL(url);resolve(img)};img.onerror=()=>{if(blob)URL.revokeObjectURL(url);reject(Error('image decode failed'))};img.src=url})}
+async function texSaveDraft(){if(!texReady||!texBase||texRev===texSavedRev)return;const revision=texRev,n=texSize;try{const blob=await texBlob(texBase);if(revision!==texRev)return;const db=await texDB();if(revision!==texRev)return;await texDBWrite(db,blob,n);if(revision===texRev){texSavedRev=revision;texStatus('이 브라우저에 텍스처가 자동 저장되었습니다.')}}catch{if(revision!==texRev)return;try{const png=texBase.toDataURL('image/png');localStorage.setItem(TEX_FALLBACK,JSON.stringify({png,n,updatedAt:Date.now()}));texSavedRev=revision;texStatus('이 브라우저에 텍스처가 자동 저장되었습니다.')}catch{texStatus('브라우저 저장 공간이 부족합니다. PNG로 다운로드해 보관하세요.')}}}
+async function texEnter(){if(texInit)return;texInit=true;texSetSize(512);texRender();texPreview();texStatus('저장된 텍스처를 확인하는 중…');let stored=null;
+ try{stored=await texDBRead(await texDB())}catch{}try{const local=JSON.parse(localStorage.getItem(TEX_FALLBACK)||'null');if(local&&(!stored||Number(local.updatedAt||0)>Number(stored.updatedAt||0)))stored=local}catch{}
+ if(stored&&texDimensions.includes(stored.n)&&(stored.blob||stored.png)){try{const img=await texImage(stored.blob||stored.png);texSetSize(stored.n);texCtx.drawImage(img,0,0,texSize,texSize);texStatus('이전에 저장한 텍스처를 불러왔습니다.')}catch{texStatus('저장된 텍스처를 열 수 없어 빈 캔버스를 준비했습니다.')}}else texStatus('그리기를 시작하면 이 브라우저에 자동 저장됩니다.');
+ texReady=true;texRender();texPreview();texUpdateHistory()
+}
+function texPoint(e){const b=texView.getBoundingClientRect();return {x:clamp((e.clientX-b.left)/b.width*texSize,0,texSize),y:clamp((e.clientY-b.top)/b.height*texSize,0,texSize)}}
+function texBrush(d,hard,color){d=clamp(d,1,texSize/2);const key=d+':'+hard+':'+color;if(texStampKey===key&&texStamp)return texStamp;const c=texSurface(Math.ceil(d)+2),g=c.getContext('2d'),r=d/2,m=c.width/2;g.fillStyle=color;if(hard<.995&&d>2){const grad=g.createRadialGradient(m,m,0,m,m,r);grad.addColorStop(0,color);grad.addColorStop(Math.min(.97,hard),color);grad.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=grad;g.fillRect(0,0,c.width,c.height)}else{g.beginPath();g.arc(m,m,r,0,Math.PI*2);g.fill()}texStamp=c;texStampKey=key;return c}
+function texPoints(x,y,mode){const n=texSize,mid=n/2;if(mode==='x')return [[x,y],[n-x,y]];if(mode==='y')return [[x,y],[x,n-y]];if(mode==='rad4'||mode==='rad8'){const k=mode==='rad4'?4:8,a=Math.atan2(y-mid,x-mid),r=Math.hypot(x-mid,y-mid);return Array.from({length:k},(_,i)=>[mid+r*Math.cos(a+i*2*Math.PI/k),mid+r*Math.sin(a+i*2*Math.PI/k)])}return [[x,y]]}
+function texDab(x,y){const s=texStroke;if(!s)return;const seen=new Set();for(const [xx,yy] of texPoints(x,y,s.symmetry)){const k=Math.round(xx*2)+','+Math.round(yy*2);if(seen.has(k))continue;seen.add(k);texLayerCtx.drawImage(s.stamp,xx-s.stamp.width/2,yy-s.stamp.height/2)}}
+function texLine(next){const s=texStroke;if(!s)return;const last=s.last,dx=next.x-last.x,dy=next.y-last.y,dist=Math.hypot(dx,dy),step=Math.max(.7,s.size*.16),count=Math.min(180,Math.ceil(dist/step));if(count>0)for(let i=1;i<=count;i++)texDab(last.x+dx*i/count,last.y+dy*i/count);s.last=next;texScheduleRender()}
+bindDrag(texView,e=>{if(!texReady)return;e.preventDefault();texCommit();const size=+$('tex-brush-size').value,hard=+$('tex-hardness').value/100,color=texTool==='eraser'?'#ffffff':$('tex-color').value;const start=texPoint(e);texLayerCtx.clearRect(0,0,texSize,texSize);texStroke={last:start,size,stamp:texBrush(size,hard,color),opacity:+$('tex-opacity').value/100,erase:texTool==='eraser',symmetry:$('tex-symmetry').value};texDab(start.x,start.y);texScheduleRender()},e=>{if(texStroke)texLine(texPoint(e))},()=>texCommit());
+function texSelectTool(tool){texTool=tool;all('[data-tex-tool]',root).forEach(b=>b.setAttribute('aria-pressed',b.dataset.texTool===tool));if(tool==='soft')$('tex-hardness').value='20';if(tool==='hard')$('tex-hardness').value='100';if(tool==='eraser')$('tex-hardness').value='75';texUpdateControls()}
+all('[data-tex-tool]',root).forEach(b=>b.addEventListener('click',()=>texSelectTool(b.dataset.texTool)));
+function texSetColor(col){$('tex-color').value=col;if(texTool==='eraser')texSelectTool('soft');all('.lab-swatch',$('tex-palette')).forEach(b=>b.setAttribute('aria-pressed',b.dataset.color===col))}
+['#ffffff','#000000','#5fe9ff','#5887ff','#a177ff','#ff6d99','#ff9c45','#fff06a','#74e69e','#abb8cb'].forEach(c=>{const b=button('',()=>texSetColor(c),'lab-swatch');b.style.background=c;b.dataset.color=c;b.setAttribute('aria-label',c);b.setAttribute('aria-pressed',c==='#ffffff');$('tex-palette').append(b)});
+on('tex-color',()=>texSetColor($('tex-color').value),'input');for(const id of ['brush-size','opacity','hardness'])on('tex-'+id,texUpdateControls,'input');
+all('[data-tex-bg]',root).forEach(b=>b.addEventListener('click',()=>{$('tex-stage').dataset.bg=b.dataset.texBg;all('[data-tex-bg]',root).forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+on('tex-undo',texUndoAction);on('tex-redo',texRedoAction);on('tex-clear',()=>{if(!texReady)return;texCommit();texCheckpoint();texCtx.clearRect(0,0,texSize,texSize);texChanged()});
+on('tex-resolution',()=>{if(!texReady){$('tex-resolution').value=String(texSize);return}texCommit();const n=+$('tex-resolution').value;if(!texDimensions.includes(n)||n===texSize)return;texCheckpoint();const old=texBase,oldSize=texSize;const b=+$('tex-brush-size').value;texSetSize(n);$('tex-brush-size').value=String(clamp(Math.round(b*n/oldSize),1,n/2));texUpdateControls();texCtx.imageSmoothingEnabled=true;texCtx.drawImage(old,0,0,n,n);texChanged()},'change');
+const texPresets=[['glow','발광'],['shell','충격파'],['arc','참격'],['smoke','연기']];
+texPresets.forEach(([shape,name])=>{const b=button(name,()=>{if(!texReady)return;texCommit();texCheckpoint();const src=tint(shape,$('tex-color').value),side=texSize*(shape==='glow'?.94:.9);texCtx.save();texCtx.globalAlpha=+$('tex-opacity').value/100;texCtx.drawImage(src,(texSize-side)/2,(texSize-side)/2,side,side);texCtx.restore();texChanged()});const icon=document.createElement('span');icon.className='lab-tex-preset-icon';icon.dataset.shape=shape;icon.setAttribute('aria-hidden','true');b.prepend(icon);$('tex-presets').append(b)});
+on('tex-import',async()=>{const input=$('tex-import'),f=input.files?.[0];input.value='';if(!f||!texReady)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>12*1024*1024){texStatus('PNG, JPEG, WebP 형식의 12MB 이하 파일을 선택하세요.');return}try{const img=await texImage(f);if(img.naturalWidth>8192||img.naturalHeight>8192)throw Error('image too large');texCommit();texCheckpoint();const scale=Math.min(texSize/img.naturalWidth,texSize/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;texCtx.drawImage(img,(texSize-w)/2,(texSize-h)/2,w,h);texChanged()}catch{texStatus('이미지를 불러올 수 없습니다. 다른 PNG, JPEG 또는 WebP 파일을 선택하세요.')}},'change');
+function texExportCanvas(mode){if(mode==='rgba')return texBase;const c=texSurface(texSize),g=c.getContext('2d',{willReadFrequently:true});if(mode==='black'){g.fillStyle='#000';g.fillRect(0,0,texSize,texSize);g.drawImage(texBase,0,0)}else{g.drawImage(texBase,0,0);const im=g.getImageData(0,0,texSize,texSize);for(let i=0;i<im.data.length;i+=4){let a=im.data[i+3];im.data[i]=im.data[i+1]=im.data[i+2]=a;im.data[i+3]=255}g.putImageData(im,0,0)}return c}
+on('tex-export',()=>{if(!texReady)return;texCommit();const mode=$('tex-export-mode').value,c=texExportCanvas(mode),url=c.toDataURL('image/png'),a=document.createElement('a');a.href=url;a.download='fxlab-texture-'+texSize+'-'+mode+'.png';a.style.display='none';document.body.append(a);a.click();setTimeout(()=>a.remove(),1000);const status=$('tex-export-status');status.textContent='PNG '+texSize+'×'+texSize+' 저장 요청. ';const link=document.createElement('a');link.textContent='아이폰에서 이미지 열기';link.className='lab-btn';link.target='_blank';link.rel='noopener';link.href=url;link.style.display='inline-flex';status.append(link);if(texExportUrl)URL.revokeObjectURL(texExportUrl);texExportUrl='';texBlob(c).then(blob=>{if(link.isConnected){texExportUrl=URL.createObjectURL(blob);link.href=texExportUrl}}).catch(()=>{})});
+document.addEventListener('keydown',e=>{if(!visible||active!=='texture'||!texReady||(!e.ctrlKey&&!e.metaKey)||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||''))return;const k=e.key.toLowerCase();if(k==='z'||k==='y'){e.preventDefault();if(k==='y'||e.shiftKey)texRedoAction();else texUndoAction()}});
+function texLeave(){texCommit();if(texPaintFrame){cancelAnimationFrame(texPaintFrame);texPaintFrame=0}if(texSaveTimer){clearTimeout(texSaveTimer);texSaveTimer=0;texSaveDraft()}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&texInit)texLeave()});
+window.addEventListener('pagehide',()=>{if(texInit)texLeave()});
+
 // Render only while visible and changing. The timer limits wakeups before requesting a frame.
 let frameTimer=0,dirty=false,shown=true,autoColor=false;
 const views={particle:particle.el,pixel:$('pixel-preview'),color:colorCanvas.el,hit:hitCanvas.el};
@@ -2925,15 +3043,16 @@ function pauseCheck(){if(!allowed()){stopLoop();if(playingHit&&active==='hit'&&!
 if('IntersectionObserver'in window){const io=new IntersectionObserver(()=>pauseCheck(),{threshold:[0,.01]});Object.values(views).forEach(el=>io.observe(el))}else window.addEventListener('scroll',pauseCheck,{passive:true});
 if('ResizeObserver'in window){const ro=new ResizeObserver(()=>{if(visible){stopLoop();wake(true)}});[particle.el,colorCanvas.el,hitCanvas.el].forEach(el=>ro.observe(el))}
 window.addEventListener('resize',()=>{stopLoop();wake(true)},{passive:true});
-function select(name){if(!['particle','pixel','quiz','color','hit'].includes(name))return;stopLoop();if(active==='hit'&&name!=='hit'&&playingHit)endHit('도전 종료');active=name;all('[data-lab]',root).forEach(b=>b.setAttribute('aria-pressed',b.dataset.lab===name));all('.lab-panel',root).forEach(p=>p.hidden=p.id!=='lab-'+name);
+function select(name){if(!['particle','pixel','texture','quiz','color','hit'].includes(name))return;stopLoop();if(active==='texture'&&name!=='texture')texLeave();if(active==='hit'&&name!=='hit'&&playingHit)endHit('도전 종료');active=name;all('[data-lab]',root).forEach(b=>b.setAttribute('aria-pressed',b.dataset.lab===name));all('.lab-panel',root).forEach(p=>p.hidden=p.id!=='lab-'+name);
  if(name==='particle'&&!pList.length)pBurst();
  if(name==='color'){colorTimer=0;if(!cList.length)cBurst()}
  if(name==='pixel')renderPixel();
+ if(name==='texture')texEnter();
  if(name==='hit'){if(hitCanvas.fit())drawHit(0,0)}
  wake(true)
 }
 all('[data-lab]',root).forEach(b=>b.addEventListener('click',()=>select(b.dataset.lab)));
-window.FXLab={enter(){visible=true;shown=true;select(active);wake(true)},leave(){visible=false;stopLoop();if(playingHit)endHit('도전 종료')}};
+window.FXLab={enter(){visible=true;shown=true;select(active);wake(true)},leave(){if(active==='texture')texLeave();visible=false;stopLoop();if(playingHit)endHit('도전 종료')}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopLoop();if(playingHit)hitPaused=true}else pauseCheck()});
 window.addEventListener('pagehide',()=>{shown=false;stopLoop();if(playingHit)hitPaused=true});
 window.addEventListener('pageshow',()=>{shown=true;pauseCheck()});
