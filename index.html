@@ -1091,7 +1091,15 @@
       if(activeVideoId){const active=videos.find(v=>v.id===activeVideoId);if(active){renderPlayerOverview(active);renderVideoTimeline(active);document.getElementById("playerAnalysisBox").innerHTML=detailedAnalysisHtml(active);}}
       feedSchedules=c.schedules.filter(s=>s&&typeof s.title==="string"&&typeof s.id==="string"&&validDate(s.date)&&(!s.endDate||(validDate(s.endDate)&&s.endDate>=s.date))&&["신작게임달력","WAME"].includes(s.source));
       document.getElementById("scheduleFeedStatus").textContent=(c.scheduleUpdatedAt?"확인일 "+c.scheduleUpdatedAt+" · ":"")+feedSchedules.length+"건 · "+(c.scheduleCoverage||"확인된 일정");
-      document.querySelectorAll(".catalog-video-status").forEach(el=>el.textContent="월·수·금·일 자동 추가 · "+(c.videoUpdatedAt?"최근 갱신 "+c.videoUpdatedAt:"첫 자동 갱신 예정"));
+      document.querySelectorAll(".catalog-video-status").forEach(el=>{
+        const cats={game:"게임영상",vfx:"이펙트영상",ai:"AI영상",fx2d:"2D 이펙트",pixel:"도트 이펙트"};
+        const rows=c.videoCollection?.categories||{};
+        const row=rows[cats[el.dataset.videoTab]];
+        let detail="";
+        if(row)detail=" · 최근 수집 "+row.added+"개"+(row.status==="failed"?" (검색 실패)":row.status==="no-match"?" (조건 충족 후보 없음)":"");
+        else if(el.dataset.videoTab==="home"&&Object.keys(rows).length)detail=" · "+Object.entries(rows).map(([k,r])=>k+" "+r.added+"개"+(r.status==="failed"?"(실패)":"")).join(" / ");
+        el.textContent="월·수·금·일 자동 추가 · "+(c.videoUpdatedAt?"최근 갱신 "+c.videoUpdatedAt:"첫 자동 갱신 예정")+detail;
+      });
     }
     async function refreshCatalog(){if(catalogBusy)return;catalogBusy=true;try{const response=await fetch("./catalog.json",{cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const c=await response.json();integrateCatalog(c);try{localStorage.setItem(CATALOG_CACHE_KEY,JSON.stringify(c));}catch(e){}renderAll();}catch(e){try{const c=JSON.parse(localStorage.getItem(CATALOG_CACHE_KEY)||"null");if(c){integrateCatalog(c);renderAll();}else document.querySelectorAll(".catalog-video-status").forEach(el=>el.textContent="자동 갱신 자료 연결 실패");}catch(_){}document.getElementById("scheduleFeedStatus").textContent+=" · 연결 실패(마지막 확인 자료 표시)";}finally{catalogBusy=false;}}
 
@@ -1349,10 +1357,16 @@
     }
 
     // Build Video Card HTML
+    // New means recently added to this archive, not the original YouTube publication date.
+    function isNewVideo(v,now=Date.now()) {
+      const stamp=Date.parse(v.addedAt||"");
+      return Number.isFinite(stamp)&&stamp<=now&&now-stamp<7*24*60*60*1000;
+    }
     function buildVideoCardHtml(v) {
       const thumbUrl = getThumbnailUrl(v.youtubeUrl);
       const badgeClass = getBadgeClass(v.category);
       const isBookmarked = bookmarks.includes(v.id);
+      const isNew = isNewVideo(v);
       const tags = (v.tags || []).slice(0, 3).map(t =>
         `<span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">${escapeHtml(t)}</span>`
       ).join('');
@@ -1370,9 +1384,10 @@
                 </div>
               </div>
             </button>
-            <button onclick="toggleBookmark('${v.id}', event)" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/70 border border-white/15 flex items-center justify-center hover:bg-black transition-all" aria-label="북마크 토글">
+            <button onclick="toggleBookmark('${v.id}', event)" class="absolute top-2.5 ${isNew ? 'left-2.5' : 'right-2.5'} w-8 h-8 rounded-full bg-black/70 border border-white/15 flex items-center justify-center hover:bg-black transition-all" aria-label="북마크 토글">
               <i class="fa-${isBookmarked ? 'solid text-amber-300' : 'regular text-slate-300'} fa-star text-xs"></i>
             </button>
+            ${isNew ? '<span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md bg-neonCyan text-slate-950 font-bold text-[11px] shadow-lg tracking-wide" aria-label="최근 7일 내 신규 등록 영상">NEW</span>' : ''}
             ${v.duration ? `<span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/80 text-[11px] font-mono text-white">${escapeHtml(v.duration)}</span>` : ''}
           </div>
 
@@ -2000,7 +2015,7 @@
       Object.entries(grids).forEach(([tab,id])=>{
         videoFilters[tab]={query:'',effect:'',tag:'',status:'',sort:'latest'};
         const toolbar=document.createElement('div');toolbar.className='fx-toolbar';
-        const status=document.createElement("p");status.className="catalog-video-status text-xs text-slate-400 mb-2";status.textContent="월·수·금·일 자동 추가 · 자료 불러오는 중…";document.getElementById(id).before(status);
+        const status=document.createElement("p");status.className="catalog-video-status text-xs text-slate-400 mb-2";status.dataset.videoTab=tab;status.textContent="월·수·금·일 자동 추가 · 자료 불러오는 중…";document.getElementById(id).before(status);
         toolbar.innerHTML=`
           <input class="fx-control" type="search" aria-label="영상 검색" placeholder="제목, 태그, 분석 내용 검색" oninput="changeVideoFilter('${tab}','query',this.value)">
           <select id="fx-${tab}-effect" class="fx-control" aria-label="이펙트 종류" onchange="changeVideoFilter('${tab}','effect',this.value)"></select>

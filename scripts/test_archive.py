@@ -51,6 +51,20 @@ class Tests(unittest.TestCase):
         self.assertTrue(archive.relevant_metadata("도트 이펙트",item("How to Animate FIRE in Pixel Art")))
         self.assertFalse(archive.relevant_metadata("도트 이펙트",item("Aseprite character portrait")))
         self.assertFalse(archive.relevant_metadata("도트 이펙트",item("Unity VFX particle waterfall")))
+
+    def test_category_rejection_logging(self):
+        item={"id":"123456789ab","snippet":{"title":"After Effects Game VFX Slash","description":"sprite animation"},"status":{"privacyStatus":"public","embeddable":True}}
+        self.assertIsNone(archive.candidate_rejection("2D 이펙트",item,set()))
+        self.assertEqual(archive.candidate_rejection("2D 이펙트",item,{"123456789ab"}),"duplicate")
+        self.assertEqual(archive.candidate_rejection("게임영상",item,set()),"irrelevant_metadata")
+    def test_fallback_and_report(self):
+        item={"id":"123456789ab","snippet":{"title":"After Effects Game VFX Slash","description":"sprite animation","publishedAt":"2026-12-30T00:00:00Z"},"status":{"privacyStatus":"public","embeddable":True},"contentDetails":{}}
+        c={"videos":[],"videoTimelines":{}}
+        with patch.dict(archive.os.environ,{"YOUTUBE_API_KEY":"test"}), patch.object(archive,"CATEGORIES",{"2D 이펙트":"query"}), patch.object(archive,"known_ids",return_value=set()), patch.object(archive,"api_candidates",side_effect=[[],[]]) as search, patch("discovery.candidates",return_value=[item]), patch.object(archive,"check_video_links"):
+            archive.videos(c)
+        self.assertEqual(search.call_count,2)
+        self.assertEqual(c["videoCollection"]["categories"]["2D 이펙트"]["added"],1)
+        self.assertEqual(c["videoTimelines"]["123456789ab"]["status"],"pending")
     def test_current_archive(self):
         archive.validate(archive.read(archive.CAT),archive.read(archive.TOOLS))
 

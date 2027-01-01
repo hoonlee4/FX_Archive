@@ -18,6 +18,14 @@ CATEGORIES = {
     "AI영상": "AI game VFX creation Unreal Niagara Unity shader workflow",
     "2D 이펙트": "After Effects game VFX sprite sheet flipbook tutorial",
 }
+
+EXTRA_QUERIES = {
+    "도트 이펙트": "pixel art effects animation game VFX Aseprite fire explosion",
+    "게임영상": "official gameplay trailer combat boss battle action game",
+    "이펙트영상": "game effect tutorial Unity VFX Graph Unreal Niagara stylized",
+    "AI영상": "AI game VFX sprite sheet particle shader Unity Unreal tutorial",
+    "2D 이펙트": "After Effects game effects 2D slash impact sprite animation",
+}
 FIELDS = ("basis", "visual", "timing", "tech", "tip", "focus", "timingPlan", "recipe", "quality", "practice")
 ID = re.compile(r"^[\w-]{11}$", re.ASCII)
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -174,14 +182,14 @@ def check_video_links(c):
 def relevant_metadata(category,item):
     sn=item.get("snippet",{})
     blob=(sn.get("title","")+" "+sn.get("description","")).lower()
-    vfx=bool(re.search(r"\bvfx\b|visual effects|particle|niagara|shader|flipbook|sprite sheet|이펙트|셰이더|パーティクル",blob))
+    vfx=bool(re.search(r"\bvfx\b|visual effects|particle|niagara|shader|flipbook|sprite sheet|game effects?|이펙트|셰이더|パーティクル",blob))
     engine=bool(re.search(r"unity|unreal|niagara|houdini|game|게임|ue[45]",blob))
     if category=="도트 이펙트":
         pixel=bool(re.search(r"pixel[ -]?art|pixel[ -]?vfx|pixel[ -]?effect|aseprite|pixelorama|pixellab|픽셀[ -]?아트|도트[ -]?이펙트|ドット絵",blob))
         effect=bool(re.search(r"\bvfx\b|effects? animation|visual effects|explosion|fireball|fire animation|animate fire|slash|hit spark|magic effect|spell effect|smoke animation|sprite effect|폭발|검기|타격|화염|마법[ -]?이펙트|エフェクト",sn.get("title","").lower()))
         return pixel and effect
     if category=="게임영상":
-        return bool(re.search(r"gameplay|game play|combat|battle|trailer|전투|트레일러|게임플레이",blob))
+        return bool(re.search(r"gameplay|game play|combat|battle|trailer|swordplay|boss fight|launch trailer|전투|트레일러|게임플레이",blob))
     if category=="AI영상":
         return vfx and engine and bool(re.search(r"\bai\b|gemini|claude|chatgpt|astra|comfyui|인공지능",blob)) and bool(re.search(r"creat|mak|build|generat|workflow|tutorial|breakdown|implement|제작|만들|구현|개선",blob))
     if category=="2D 이펙트":
@@ -204,28 +212,61 @@ def pending_video(i,category,item,sec):
        "basis":"공개 원본 메타데이터를 확인했습니다. 실제 화면 분석은 아직 완료되지 않았으며 향후 자동 재시도합니다.","segments":[]}
     return v,t
 
+def candidate_rejection(category,item,seen):
+    i=item.get("id","")
+    if not isinstance(i,str) or not ID.fullmatch(i): return "invalid_id"
+    if i in seen: return "duplicate"
+    status=item.get("status",{})
+    if status.get("privacyStatus")!="public" or not status.get("embeddable"): return "unavailable"
+    if not relevant_metadata(category,item): return "irrelevant_metadata"
+    return None
+
+def api_candidates(query,days,seen):
+    search=yt_api("search",part="snippet",type="video",q=query,order="date",maxResults=30,videoEmbeddable="true",publishedAfter=(NOW-dt.timedelta(days=days)).isoformat())
+    ids=list(dict.fromkeys(x["id"]["videoId"] for x in search.get("items",[]) if ID.fullmatch(x["id"].get("videoId","")) and x["id"]["videoId"] not in seen))
+    return yt_api("videos",part="snippet,contentDetails,status",id=",".join(ids)).get("items",[]) if ids else []
+
 def videos(c):
+    from collections import Counter
+    from discovery import candidates as feed_candidates
     seen=known_ids(c); found=0; failures=0; successful=0
+    report={}
     for category,query in CATEGORIES.items():
-        try:
-            if os.environ.get("YOUTUBE_API_KEY"):
-                search=yt_api("search",part="snippet",type="video",q=query,order="date",maxResults=15,videoEmbeddable="true",publishedAfter=(NOW-dt.timedelta(days=90)).isoformat())
-                ids=[x["id"]["videoId"] for x in search.get("items",[]) if ID.fullmatch(x["id"].get("videoId","")) and x["id"]["videoId"] not in seen]
-                details=yt_api("videos",part="snippet,contentDetails,status",id=",".join(ids)).get("items",[]) if ids else []
-            else:
-                from discovery import candidates as feed_candidates
-                details=feed_candidates(category,seen)
-            successful+=1
-        except (Stop,ValueError,KeyError) as exc:
-            failures+=1; print(f"::warning::{category} search unavailable: {exc}"); continue
-        for item in details:
-            i=item["id"]; sec=duration(item.get("contentDetails",{}).get("duration",""))
-            if not ID.fullmatch(i) or i in seen or item["status"].get("privacyStatus")!="public" or not item["status"].get("embeddable") or not relevant_metadata(category,item):continue
-            result=pending_video(i,category,item,sec)
-            if result:
-                v,t=result;c["videos"].insert(0,v);c["videoTimelines"][i]=t;seen.add(i);found+=1
+        rejected=Counter(); attempts=[]; added=0; tested=set(); any_success=False
+        # The second pass broadens the publication window and uses alternate wording;
+        # public creator feeds also provide a fallback when the API is unavailable.
+        sources=[]
+        if os.environ.get("YOUTUBE_API_KEY"):
+            sources=[("api-90",lambda:api_candidates(query,90,seen)),
+                     ("api-365",lambda:api_candidates(EXTRA_QUERIES[category],365,seen))]
+        sources.append(("creator-feeds-90/365",lambda:feed_candidates(category,seen,report=rejected)))
+        for label,collect in sources:
+            try:
+                details=collect(); any_success=True
+                attempts.append({"source":label,"candidates":len(details)})
+            except (Stop,ValueError,KeyError) as exc:
+                attempts.append({"source":label,"error":str(exc)[:180]})
+                print(f"::warning::{category} {label}: {exc}"); continue
+            for item in details:
+                i=item.get("id","")
+                if i in tested: rejected["already_tested"]+=1; continue
+                tested.add(i)
+                reason=candidate_rejection(category,item,seen)
+                if reason: rejected[reason]+=1; continue
+                sec=duration(item.get("contentDetails",{}).get("duration",""))
+                result=pending_video(i,category,item,sec)
+                if not result: rejected["invalid_metadata"]+=1; continue
+                v,t=result
+                c["videos"].insert(0,v);c["videoTimelines"][i]=t;seen.add(i);found+=1;added+=1
                 print(f"Registered analysis pending {category}: {i}");break
+            if added:break
+        if any_success: successful+=1
+        else: failures+=1
+        report[category]={"added":added,"attempts":attempts,"rejected":dict(rejected),
+                          "status":"added" if added else "no-match" if any_success else "failed"}
+        print(f"{category}: {json.dumps(report[category],ensure_ascii=False)}")
     if not successful:raise Stop("All video searches failed; catalog unchanged")
+    c["videoCollection"]={"checkedAt":NOW.isoformat(),"categories":report}
     try:check_video_links(c)
     except (Stop,ValueError,KeyError) as exc: print(f"::warning::Link recheck unavailable: {exc}")
     if not failures:c["videoCheckedAt"]=DAY

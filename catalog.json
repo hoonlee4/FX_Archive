@@ -5,6 +5,38 @@
   "scheduleCoverage": "2026-12-30 공개 신작게임달력 EXACT 87건 / WAME ICS 106건 확인. 신규 119건, 정밀도 불확실 20건 및 기존 제목/일정 상충 3건 보류. 기존 기록 보존.",
   "videos": [
     {
+      "id": "auto_WCWH8AnEvbI",
+      "category": "2D 이펙트",
+      "title": "After Effects: Slash VFX Tutorial",
+      "youtubeUrl": "https://www.youtube.com/watch?v=WCWH8AnEvbI",
+      "dayLabel": "금요일 (01/01)",
+      "addedAt": "2027-01-01T11:43:56+09:00",
+      "publishedAt": "2023-08-11",
+      "tags": [
+        "After Effects",
+        "검기",
+        "2D VFX"
+      ],
+      "description": "Plebarae의 After Effects 2022 검기 제작 튜토리얼. 게임용 스타일라이즈드 이펙트 제작 참고용으로 미등록 우수 자료를 보충했습니다. 실제 화면 분석 대기.",
+      "analysis": {}
+    },
+    {
+      "id": "auto_pfMJY5qOVPg",
+      "category": "게임영상",
+      "title": "Onimusha: Way of the Sword - Launch Trailer | PS5 Games",
+      "youtubeUrl": "https://www.youtube.com/watch?v=pfMJY5qOVPg",
+      "dayLabel": "금요일 (01/01)",
+      "addedAt": "2027-01-01T11:43:56+09:00",
+      "publishedAt": "2026-09-03",
+      "tags": [
+        "공식 트레일러",
+        "검기",
+        "전투 VFX"
+      ],
+      "description": "PlayStation 공식 공개 트레일러. 검술 액션과 귀신의 힘을 활용한 전투 연출 참고용입니다. 공개 메타데이터 확인, 실제 화면 분석 대기.",
+      "analysis": {}
+    },
+    {
       "id": "auto_yd8jzuzWUoI",
       "category": "AI영상",
       "title": "AI로 이런 에너지 빔도 만들 수 있을까? ⚡ 스타일라이즈드 게임이팩트",
@@ -4436,6 +4468,20 @@
       "checkedAt": "2027-01-01",
       "basis": "공개 원본 메타데이터를 확인했습니다. 실제 화면 분석은 아직 완료되지 않았으며 향후 자동 재시도합니다.",
       "segments": []
+    },
+    "pfMJY5qOVPg": {
+      "status": "pending",
+      "sourceUrl": "https://www.youtube.com/watch?v=pfMJY5qOVPg",
+      "checkedAt": "2027-01-01",
+      "basis": "공개 영상 제목, 제작자 및 설명 확인. 실제 화면과 재생 시간은 자동 검증 대기.",
+      "segments": []
+    },
+    "WCWH8AnEvbI": {
+      "status": "pending",
+      "sourceUrl": "https://www.youtube.com/watch?v=WCWH8AnEvbI",
+      "checkedAt": "2027-01-01",
+      "basis": "공개 영상 제목, 제작자 및 설명 확인. 실제 화면과 재생 시간은 자동 검증 대기.",
+      "segments": []
     }
   },
   "videoChecks": {
@@ -4663,6 +4709,16 @@
       "status": "available",
       "checkedAt": "2027-01-01",
       "note": "YouTube 공식 oEmbed에 공개 임베드 정보 확인. 실제 지역별 재생 여부는 별도."
+    },
+    "pfMJY5qOVPg": {
+      "status": "unknown",
+      "checkedAt": "2027-01-01",
+      "note": "공개 영상 메타데이터 확인. 임베드 및 지역별 재생 여부는 자동 재확인 대기."
+    },
+    "WCWH8AnEvbI": {
+      "status": "unknown",
+      "checkedAt": "2027-01-01",
+      "note": "공개 영상 메타데이터 확인. 임베드 및 지역별 재생 여부는 자동 재확인 대기."
     }
   },
   "videoCheckedAt": "2027-01-01",
@@ -4690,6 +4746,74 @@
     "RPyF19VCUnA": {
       "at": "2027-01-01T10:46:28.171079+09:00",
       "status": "duration-unverified"
+    }
+  },
+  "videoCollection": {
+    "checkedAt": "2027-01-01T11:43:56+09:00",
+    "categories": {
+      "게임영상": {
+        "added": 1,
+        "status": "added",
+        "attempts": [
+          {
+            "source": "creator-feeds",
+            "candidates": 8
+          },
+          {
+            "source": "manual-verified-metadata",
+            "candidates": 1
+          }
+        ],
+        "rejected": {}
+      },
+      "이펙트영상": {
+        "added": 1,
+        "status": "added",
+        "attempts": [
+          {
+            "source": "creator-feeds",
+            "candidates": 4
+          }
+        ],
+        "rejected": {}
+      },
+      "AI영상": {
+        "added": 1,
+        "status": "added",
+        "attempts": [
+          {
+            "source": "creator-feeds",
+            "candidates": 8
+          }
+        ],
+        "rejected": {}
+      },
+      "2D 이펙트": {
+        "added": 1,
+        "status": "added",
+        "attempts": [
+          {
+            "source": "creator-feeds",
+            "candidates": 0
+          },
+          {
+            "source": "manual-verified-metadata",
+            "candidates": 1
+          }
+        ],
+        "rejected": {}
+      },
+      "도트 이펙트": {
+        "added": 1,
+        "status": "added",
+        "attempts": [
+          {
+            "source": "creator-feeds",
+            "candidates": 2
+          }
+        ],
+        "rejected": {}
+      }
     }
   }
 }
