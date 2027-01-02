@@ -266,6 +266,21 @@
 .lab-tex-quick-color{display:flex;align-items:center;gap:4px;color:#a9b9cc;font-size:12px}
 @media(max-width:370px){.lab-tex-quick{padding:7px}.lab-tex-quick .lab-btn{padding:8px}.lab-tex-quick-color input{width:40px!important}}
 
+/* Categorized sample palette. Real alpha-mask thumbnails; no animated previews. */
+.lab-tex-sample-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:end}
+.lab-tex-sample-filters>div{display:grid;gap:4px;min-width:0}
+.lab-tex-sample-filters label{font-size:12px;color:#bacde0}
+.lab-tex-sample-filters .lab-tex-select{margin:0!important;min-width:0;width:100%}
+.lab-tex-search{width:100%;min-width:0;min-height:44px;font-size:16px;background:#101b2b;color:#e5f5ff;border:1px solid #41566e;border-radius:8px;padding:7px 9px}
+.lab-tex-presets{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#section-lab .lab-tex-presets button{justify-content:flex-start;min-height:105px;gap:4px;font-size:12px;line-height:1.4;overflow-wrap:anywhere;word-break:keep-all;white-space:normal;padding:7px 3px}
+.lab-tex-sample-image{width:64px;height:64px;max-width:100%;object-fit:contain;background:#080c12;border:1px solid #2d3f54;border-radius:7px;display:block}
+.lab-tex-sample-category{font-size:10px;color:#91a8bd;line-height:1.2}
+.lab-tex-sample-summary{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:#9eb7ca;font-size:12px}
+.lab-tex-sample-pages{display:flex;justify-content:space-between;gap:8px}
+.lab-tex-sample-pages[hidden],#lab-tex-sample-empty[hidden]{display:none!important}
+#lab-tex-sample-note{min-height:16px;color:#7de5c0;font-size:12px;overflow-wrap:anywhere}
+@media(max-width:370px){.lab-tex-sample-filters{grid-template-columns:minmax(0,1fr)}.lab-tex-presets{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-tex-sample-image{width:62px;height:62px}}
 </style>
 </head>
 <body class="min-h-screen flex bg-bgMain text-slate-200 selection:bg-neonCyan/30 selection:text-white">
@@ -578,7 +593,7 @@
           <div class="lab-range"><label for="lab-tex-hardness">경도 <output id="lab-tex-hardness-value">20%</output></label><input id="lab-tex-hardness" type="range" min="0" max="100" value="20"></div>
           <label for="lab-tex-symmetry">대칭 그리기</label><select id="lab-tex-symmetry" class="lab-tex-select"><option value="none">없음</option><option value="x">좌우 대칭</option><option value="y">상하 대칭</option><option value="rad4">4방향 회전 대칭</option><option value="rad8">8방향 회전 대칭</option></select>
         </div>
-        <div class="lab-card"><strong class="lab-tex-label">VFX 베이스 텍스처</strong><p class="lab-muted">현재 그림 위에 선택한 색의 텍스처를 추가합니다.</p><div id="lab-tex-presets" class="lab-tex-presets"></div></div>
+        <div class="lab-card"><strong class="lab-tex-label">VFX 베이스 텍스처</strong><p class="lab-muted">선택한 색과 불투명도로 현재 그림 위에 추가합니다.</p><div class="lab-tex-sample-filters"><div><label for="lab-tex-sample-category">카테고리</label><select class="lab-tex-select" id="lab-tex-sample-category" aria-label="텍스처 카테고리"></select></div><div><label for="lab-tex-sample-search">샘플 검색</label><input type="search" class="lab-tex-search" id="lab-tex-sample-search" placeholder="예: 참격" autocomplete="off"></div></div><div class="lab-tex-sample-summary"><span id="lab-tex-sample-count" aria-live="polite"></span><span>터치하여 추가</span></div><div id="lab-tex-presets" class="lab-tex-presets"></div><p id="lab-tex-sample-empty" class="lab-muted" hidden>검색 결과가 없습니다. 다른 검색어를 입력하세요.</p><div class="lab-tex-sample-pages" id="lab-tex-sample-pages"><button id="lab-tex-sample-prev" class="lab-btn">이전</button><button id="lab-tex-sample-next" class="lab-btn">다음</button></div><p id="lab-tex-sample-note" aria-live="polite"></p></div>
         <div class="lab-card"><strong class="lab-tex-label">가져오기 / 내보내기</strong><div class="lab-actions"><label class="lab-tex-file lab-btn" for="lab-tex-import">이미지 불러오기</label><input class="lab-tex-file-input" id="lab-tex-import" type="file" accept="image/png,image/jpeg,image/webp" aria-label="이미지 불러오기"></div><label for="lab-tex-export-mode">PNG 저장 방식</label><select class="lab-tex-select" id="lab-tex-export-mode"><option value="rgba">RGBA · 투명 PNG</option><option value="alpha">알파 마스크 · 흑백</option><option value="black">검정 배경 · RGB</option></select><div class="lab-actions"><button id="lab-tex-export" class="lab-btn primary">PNG 다운로드</button></div><p class="lab-feedback" id="lab-tex-export-status" aria-live="polite"></p></div>
       </div>
     </div>
@@ -2993,7 +3008,7 @@ async function texSaveDraft(){if(!texReady||!texBase||texRev===texSavedRev)retur
 async function texEnter(){if(texInit)return;texInit=true;texSetSize(512);texRender();texPreview();texStatus('저장된 텍스처를 확인하는 중…');let stored=null;
  try{stored=await texDBRead(await texDB())}catch{}try{const local=JSON.parse(localStorage.getItem(TEX_FALLBACK)||'null');if(local&&(!stored||Number(local.updatedAt||0)>Number(stored.updatedAt||0)))stored=local}catch{}
  if(stored&&texDimensions.includes(stored.n)&&(stored.blob||stored.png)){try{const img=await texImage(stored.blob||stored.png);texSetSize(stored.n);texCtx.drawImage(img,0,0,texSize,texSize);texStatus('이전에 저장한 텍스처를 불러왔습니다.')}catch{texStatus('저장된 텍스처를 열 수 없어 빈 캔버스를 준비했습니다.')}}else texStatus('그리기를 시작하면 이 브라우저에 자동 저장됩니다.');
- texReady=true;texRender();texPreview();texUpdateHistory()
+ texReady=true;texRender();texPreview();texUpdateHistory();tsEnter()
 }
 function texPoint(e){const b=texView.getBoundingClientRect();return {x:clamp((e.clientX-b.left)/b.width*texSize,0,texSize),y:clamp((e.clientY-b.top)/b.height*texSize,0,texSize)}}
 function texBrush(d,hard,color){d=clamp(d,1,texSize/2);const key=d+':'+hard+':'+color;if(texStampKey===key&&texStamp)return texStamp;const c=texSurface(Math.ceil(d)+2),g=c.getContext('2d'),r=d/2,m=c.width/2;g.fillStyle=color;if(hard<.995&&d>2){const grad=g.createRadialGradient(m,m,0,m,m,r);grad.addColorStop(0,color);grad.addColorStop(Math.min(.97,hard),color);grad.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=grad;g.fillRect(0,0,c.width,c.height)}else{g.beginPath();g.arc(m,m,r,0,Math.PI*2);g.fill()}texStamp=c;texStampKey=key;return c}
@@ -3009,8 +3024,110 @@ on('tex-color',()=>texSetColor($('tex-color').value),'input');for(const id of ['
 all('[data-tex-bg]',root).forEach(b=>b.addEventListener('click',()=>{$('tex-stage').dataset.bg=b.dataset.texBg;all('[data-tex-bg]',root).forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 on('tex-undo',texUndoAction);on('tex-redo',texRedoAction);on('tex-clear',()=>{if(!texReady)return;texCommit();texCheckpoint();texCtx.clearRect(0,0,texSize,texSize);texChanged()});
 on('tex-resolution',()=>{if(!texReady){$('tex-resolution').value=String(texSize);return}texCommit();const n=+$('tex-resolution').value;if(!texDimensions.includes(n)||n===texSize)return;texCheckpoint();const old=texBase,oldSize=texSize;const b=+$('tex-brush-size').value;texSetSize(n);$('tex-brush-size').value=String(clamp(Math.round(b*n/oldSize),1,n/2));texUpdateControls();texCtx.imageSmoothingEnabled=true;texCtx.drawImage(old,0,0,n,n);texChanged()},'change');
-const texPresets=[['glow','발광'],['shell','충격파'],['arc','참격'],['smoke','연기']];
-texPresets.forEach(([shape,name])=>{const b=button(name,()=>{if(!texReady)return;texCommit();texCheckpoint();const src=tint(shape,$('tex-color').value),side=texSize*(shape==='glow'?.94:.9);texCtx.save();texCtx.globalAlpha=+$('tex-opacity').value/100;texCtx.drawImage(src,(texSize-side)/2,(texSize-side)/2,side,side);texCtx.restore();texChanged()});const icon=document.createElement('span');icon.className='lab-tex-preset-icon';icon.dataset.shape=shape;icon.setAttribute('aria-hidden','true');b.prepend(icon);$('tex-presets').append(b)});
+// VFX sample library: original grayscale alpha masks, rendered on demand.
+// The same mathematical mask drives the thumbnail and painted result.
+const tsCategories=[['light','발광'],['wave','링·충격파'],['trail','참격·궤적'],['smoke','연기·불꽃'],['electric','번개·스파크'],['magic','마법·문양'],['noise','노이즈·마스크'],['detail','파편·디테일']];
+const tsG=(d,w)=>Math.exp(-Math.pow(d/Math.max(.0001,w),2));
+const tsCut=(r,k=.95)=>decay(r,k-.08,k);
+const tsBand=(r,rr,w)=>tsG(r-rr,w);
+const tsAngle=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+const tsSegment=(x,y,ax,ay,bx,by)=>{let dx=bx-ax,dy=by-ay,t=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1),0,1);return Math.hypot(x-ax-t*dx,y-ay-t*dy)};
+const tsLine=(x,y,points,w=.025)=>{let d=9;for(let i=1;i<points.length;i++)d=Math.min(d,tsSegment(x,y,...points[i-1],...points[i]));return tsG(d,w)};
+const tsStar=(x,y,r,a,n=4,offset=0,w=.10)=>{let v=tsG(r,.105);for(let i=0;i<n;i++){const q=2*Math.PI*i/n+offset,c=Math.cos(q),s=Math.sin(q),d=x*c+y*s,perp=-x*s+y*c;if(d>=0&&d<.94){let end=.72+.22*Math.pow(Math.sin(i*2.7+1),2);v=Math.max(v,tsG(perp,w*Math.pow(1-clamp(d/end,0,1),1.6)+.005)*decay(d,end*.4,end))}}return v*tsCut(r)};
+const tsArc=(x,y,r,a,rr=.70,w=.20,start=-2.6,span=3.8,grain=0)=>{const t=((a-start+Math.PI*4)%(Math.PI*2))/span;if(t>1)return 0;const e=Math.pow(Math.sin(Math.PI*t),.6),n=grain?fbm(x*5+12,y*5-3):.5,edge=rr+.025*Math.sin(t*17)+grain*(n-.5)*.08,d=edge-r;return sm(-.025,.005,d)*decay(d,w*e*.72,w*e+.025)*sm(0,.08,t)*decay(t,.87,1)*(.75+.25*n)};
+const tsStreak=(x,y,w=.16)=>{const u=(x+1)/2,width=.012+w*Math.pow(Math.sin(Math.PI*u),.65);return env(u,.08,.78,1)*tsG(y,width)*(.25+.75*u)};
+const tsCloud=(x,y,r,a,k=1)=>{let n=fbm(x*3.9*k+12,y*4.1*k-5),edge=.57+.14*Math.sin(a*5+.7)+.09*Math.sin(a*9-1)+.15*(n-.5);return decay(r,edge-.29,edge+.13)*(.25+.75*n)*tsCut(r)};
+const tsFbm=(x,y,k=4)=>fbm(x*k+7,y*k-3);
+const tsPolyline=[[-.16,-.88],[.07,-.55],[-.19,-.40],[.20,-.12],[-.04,.09],[.23,.40],[.03,.51],[.24,.87]];
+const tsBranch1=[[.2,-.12],[.47,-.05],[.39,.22],[.72,.33]],tsBranch2=[[-.19,-.40],[-.48,-.25],[-.62,-.02],[-.83,.09]];
+const tsPieces=Array.from({length:18},(_,i)=>{const a=hash(i+8,2)*Math.PI*2,r=.16+.72*hash(i+4,8);return {x:Math.cos(a)*r,y:Math.sin(a)*r,rot:hash(i,11)*Math.PI*2,k:.04+.08*hash(i,6),v:.25+.75*hash(i,18)}});
+function tsShard(x,y,p){let dx=x-p.x,dy=y-p.y,c=Math.cos(p.rot),s=Math.sin(p.rot),u=(dx*c+dy*s)/p.k,v=(-dx*s+dy*c)/p.k;return decay(Math.abs(u),.73,1)*decay(Math.abs(v),.22*(1-Math.min(1,Math.abs(u)) ),.52*(1-Math.min(1,Math.abs(u)))+.002)*p.v}
+function tsPattern(x,y,kind){let value=0;for(const p of tsPieces){let d=Math.hypot(x-p.x,y-p.y);if(d>p.k*2)continue;value=Math.max(value,kind==='shard'?tsShard(x,y,p):tsG(d,p.k*(kind==='dot'?.35:.58))*p.v)}return value}
+function tsPolygon(x,y,n,rad,rot=0){let a=Math.atan2(y,x)-rot,sector=2*Math.PI/n,edge=rad*Math.cos(Math.PI/n)/Math.cos(((a+Math.PI*4+sector/2)%sector)-sector/2);return Math.hypot(x,y)-edge}
+function tsSeal(r,a,segments=12){const f=Math.abs(Math.sin(a*segments*.5));return Math.max(tsBand(r,.75,.013),tsBand(r,.60,.012),tsBand(r,.88,.015)*sm(.55,.8,f),Math.max(tsBand(r,.69,.032),tsBand(r,.82,.024))*decay(f,.10,.32))}
+function tsCell(x,y){const fx=x*5,fy=y*5,ix=Math.floor(fx),iy=Math.floor(fy);let d1=99,d2=99;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){let dx=ix+i+hash(ix+i,iy+j)-fx,dy=iy+j+hash(ix+i+31,iy+j-7)-fy,d=dx*dx+dy*dy;if(d<d1){d2=d1;d1=d}else if(d<d2)d2=d}return sm(.015,.25,Math.sqrt(d2)-Math.sqrt(d1))}
+const tsSamples=[
+ // 7 light masks
+ ['light','glow','발광','soft glow radial',(x,y,r)=>Math.pow(Math.max(0,1-r),2.8)],
+ ['light','core','집중광','hot core laser',(x,y,r)=>Math.exp(-10*r*r)*tsCut(r)],
+ ['light','halo','후광','halo aura',(x,y,r)=>tsBand(r,.40,.25)*decay(r,.65,.95)*.85],
+ ['light','cross','십자 섬광','cross flash',(x,y,r,a)=>tsStar(x,y,r,a,4,.06,.10)],
+ ['light','star6','육각 섬광','star flare',(x,y,r,a)=>tsStar(x,y,r,a,6,.25,.065)],
+ ['light','lens','렌즈 플레어','lens flare',(x,y,r)=>Math.max(tsG(r,.17),tsG(y,.033)*decay(Math.abs(x),.25,.96),.35*tsG(y,.12)*decay(Math.abs(x),.12,.77))],
+ ['light','diamond','다이아 발광','diamond light',(x,y)=>Math.pow(Math.max(0,1-(Math.abs(x)+Math.abs(y))/.94),1.4)],
+ // 7 ring and shockwave masks
+ ['wave','shell','충격파','shockwave ripple',(x,y,r,a)=>{let n=fbm(x*5-6,y*5+9),rr=.64+.025*Math.sin(a*5)+.045*Math.sin(a*11+1.2)+.16*(fbm(Math.cos(a)*3.2+8,Math.sin(a)*3.2-9)-.5);return tsG(r-rr,.042)*(.35+.65*n)*tsCut(r)}],
+ ['wave','ring','얇은 링','thin circle',(x,y,r)=>tsBand(r,.68,.025)*tsCut(r)],
+ ['wave','ringbold','두꺼운 링','solid ring',(x,y,r)=>tsBand(r,.65,.11)*tsCut(r)],
+ ['wave','double','이중 충격파','double ring',(x,y,r)=>Math.max(tsBand(r,.5,.034),tsBand(r,.79,.025)*.68)],
+ ['wave','broken','깨진 링','broken segmented',(x,y,r,a)=>tsBand(r,.70+.025*Math.sin(a*9),.053)*sm(-.2,.5,Math.sin(a*9+.5))],
+ ['wave','ground','지면 파동','ground ellipse',(x,y)=>tsBand(Math.hypot(x,y*2.65),.76,.037)*decay(Math.abs(x),.79,.98)],
+ ['wave','ripple','연속 물결','water ripple',(x,y,r)=>Math.max(tsBand(r,.25,.040),tsBand(r,.51,.026)*.72,tsBand(r,.78,.022)*.42)],
+ // 7 slashes / trails
+ ['trail','arc','참격','slash crescent',(x,y,r,a)=>tsArc(x,y,r,a,.77,.22,-2.76,4.14,.65)],
+ ['trail','finearc','날카로운 참격','thin slash blade',(x,y,r,a)=>tsArc(x,y,r,a,.79,.085,-2.8,3.6,0)],
+ ['trail','brusharc','붓터치 참격','painted slash',(x,y,r,a)=>tsArc(x,y,r,a,.78,.37,-2.4,3.9,1)*(.4+.6*tsFbm(x,y,5))],
+ ['trail','streak','속도 궤적','speed streak',(x,y)=>tsStreak(x,y,.15)],
+ ['trail','comet','혜성 꼬리','comet trail',(x,y)=>Math.max(tsStreak(x,y,.24)*.85,tsG(Math.hypot(x-.42,y),.16))],
+ ['trail','curve','곡선 궤적','curved ribbon',(x,y)=>tsStreak(x,y-.25*Math.sin(x*2.5),.12)],
+ ['trail','spiral','나선 궤적','spiral ribbon',(x,y,r,a)=>{let theta=(a+Math.PI)/6.283;return tsBand(r,.16+.72*theta,.042)*env(theta,.12,.85,1)*tsCut(r)}],
+ // 7 smoke and flame
+ ['smoke','smoke','연기','smoke cloud',(x,y,r,a)=>tsCloud(x,y,r,a)],
+ ['smoke','puff','구름 덩어리','puff cloud',(x,y,r,a)=>Math.max(tsCloud(x+.19,y-.16,Math.hypot(x+.19,y-.16),a,1.2),tsCloud(x-.24,y+.13,Math.hypot(x-.24,y+.13),a,.9))*.87*tsCut(r)],
+ ['smoke','wisp','흩어지는 연기','wispy mist',(x,y,r,a)=>{let n=tsFbm(x,y,5),rr=.57+.06*Math.sin(a*3)+.08*(n-.5);return tsG(r-rr,.17)*sm(.32,.66,n)*tsCut(r)}],
+ ['smoke','column','연기 기둥','smoke column',(x,y)=>{let u=(y+1)/2,n=tsFbm(x,y,5),w=.18+.36*(1-u);return env(u,.1,.8,1)*tsG(x-.13*Math.sin(y*5),w)*(.2+.8*n)}],
+ ['smoke','flame','불꽃 실루엣','flame fire',(x,y)=>{let u=(1-y)/2,w=.03+.47*Math.pow(Math.sin(Math.PI*u),.65)*(1-.45*u),n=tsFbm(x,y,4);return env(u,.10,.85,1)*tsG(x-.14*Math.sin(u*5),w)*(.55+.45*n)}],
+ ['smoke','dust','지면 먼지','ground dust',(x,y)=>{let r=Math.hypot(x,y*2.25),n=tsFbm(x,y,4);return decay(r,.17,.95)*(.25+.75*n)}],
+ ['smoke','blastpuff','폭발 구름','explosion puff',(x,y,r,a)=>{let n=tsFbm(x,y,4),rr=.64+.09*Math.sin(a*7)+.12*(n-.5);return decay(r,rr-.32,rr+.12)*(.45+.55*n)*tsCut(r)}],
+ // 7 electric & spark masks
+ ['electric','bolt','번개 줄기','lightning bolt',(x,y)=>Math.max(tsLine(x,y,tsPolyline,.021),tsLine(x,y,tsPolyline,.072)*.27)],
+ ['electric','fork','갈라지는 번개','fork lightning',(x,y)=>Math.max(tsLine(x,y,tsPolyline,.020),tsLine(x,y,tsBranch1,.016)*.8,tsLine(x,y,tsBranch2,.014)*.7,tsLine(x,y,tsPolyline,.065)*.22)],
+ ['electric','electricarc','전기 아크','electric arc',(x,y,r,a)=>tsBand(r,.63+.035*Math.sin(a*19)+.027*Math.sin(a*31),.022)*sm(-.3,.55,Math.sin(a*4+.9))],
+ ['electric','rays','방사형 스파크','radial sparks',(x,y,r,a)=>tsStar(x,y,r,a,11,.10,.026)*decay(r,.65,.98)],
+ ['electric','speedlines','다발 스피드라인','speed lines',(x,y)=>Math.max(tsStreak(x,y,.036),tsStreak(x+.12,y-.22,.025)*.8,tsStreak(x-.13,y+.19,.022)*.6,tsStreak(x-.22,y+.38,.018)*.4)],
+ ['electric','sparkburst','스파크 다발','spark cluster',(x,y,r,a)=>Math.max(tsStar(x,y,r,a,7,.18,.042)*.8,tsPattern(x,y,'shard'))],
+ ['electric','embers','잔불 스파크','embers twinkle',(x,y)=>tsPattern(x,y,'glow')],
+ // 7 magic and motifs
+ ['magic','seal','마법진','magic seal rune',(x,y,r,a)=>Math.max(tsSeal(r,a,12),tsBand(r,.38,.012),tsG(tsPolygon(x,y,6,.40,.3),.014))],
+ ['magic','diamondseal','다이아 문양','diamond seal',(x,y,r)=>Math.max(tsG(tsPolygon(x,y,4,.74,0),.018),tsG(tsPolygon(x,y,4,.48,Math.PI/4),.014),tsBand(r,.84,.012))],
+ ['magic','hexseal','육각 문양','hex geometry',(x,y,r)=>Math.max(tsG(tsPolygon(x,y,6,.79,.17),.022),tsG(tsPolygon(x,y,6,.55,.17+Math.PI/6),.018),tsBand(r,.40,.012))],
+ ['magic','radiant','팔방 문양','eight point ritual',(x,y,r,a)=>Math.max(tsBand(r,.76,.016),tsStar(x,y,r,a,8,0,.025)*.8,tsBand(r,.25,.018))],
+ ['magic','segments','분절 문양','segmented ring',(x,y,r,a)=>Math.max(tsBand(r,.78,.038)*sm(.2,.6,Math.sin(a*8)),tsBand(r,.53,.016),tsBand(r,.64,.016)*sm(.3,.7,Math.cos(a*8)))],
+ ['magic','triad','삼각 문양','triangle ritual',(x,y,r)=>Math.max(tsG(tsPolygon(x,y,3,.77,-Math.PI/2),.020),tsG(tsPolygon(x,y,3,.59,Math.PI/2),.015),tsBand(r,.84,.013))],
+ ['magic','vortex','마력 소용돌이','vortex spiral',(x,y,r,a)=>{let z=Math.sin(a*3-r*16);return sm(.35,.83,z)*sm(.08,.22,r)*decay(r,.65,.95)}],
+ // 7 noise/masks: useful as alpha masks; not necessarily transparent at edges
+ ['noise','softnoise','구름 노이즈','cloud fractal noise',(x,y)=>sm(.24,.76,tsFbm(x,y,3))],
+ ['noise','grain','미세 노이즈','fine grain',(x,y)=>sm(.25,.75,noise(x*36+3,y*36-7)*.6+noise(x*79,y*79)*.4)],
+ ['noise','dissolve','디졸브 마스크','dissolve',(x,y)=>sm(.40,.65,tsFbm(x,y,6))],
+ ['noise','flow','흐름 노이즈','flow noise',(x,y)=>sm(.22,.78,fbm(x*3+y*1.2,y*8+3))],
+ ['noise','cell','셀룰러 마스크','cell voronoi',(x,y)=>tsCell(x,y)],
+ ['noise','gradient','선형 그라디언트','linear gradient',(x,y)=>clamp((1-y)/2,0,1)],
+ ['noise','rib','물결 스트라이프','wavy stripe mask',(x,y)=>sm(-.20,.65,Math.sin(x*17+y*3+tsFbm(x,y,3)*5))],
+ // 7 shards and details
+ ['detail','single','날카로운 파편','shard crystal',(x,y)=>{const yy=Math.abs(y),w=.35*(1-Math.min(1,Math.abs(x)));return decay(Math.abs(x),.67,.93)*decay(yy,w*.60,w+.018)}],
+ ['detail','fragments','파편 다발','shards debris',(x,y)=>tsPattern(x,y,'shard')],
+ ['detail','crystal','얼음 결정','ice crystal',(x,y)=>Math.max(decay(Math.abs(x),.18,.28)*decay(Math.abs(y),.60,.91)*decay(Math.abs(x)+Math.max(0,Math.abs(y)-.52),.23,.35),tsStreak(y,x,.035)*.8)],
+ ['detail','drops','액체 방울','liquid drops',(x,y)=>{let t=(y+1)/2,w=.035+.40*Math.pow(Math.sin(Math.PI*t),.8)*Math.pow(t,.65);return env(t,.18,.83,1)*decay(Math.abs(x),w*.72,w)}],
+ ['detail','dots','도트 파편','dots particles',(x,y)=>tsPattern(x,y,'dot')],
+ ['detail','scratches','스크래치','scratches marks',(x,y)=>Math.max(tsStreak(x+.10,y-x*.32,.021),tsStreak(x-.08,y-x*.32-.22,.015)*.7,tsStreak(x+.30,y-x*.32+.20,.015)*.65)],
+ ['detail','crack','균열','cracks ground',(x,y)=>{let a=tsLine(x,y,[[-.86,.10],[-.38,.05],[-.12,-.13],[.15,.12],[.51,.06],[.84,.36]],.018),b=tsLine(x,y,[[-.12,-.13],[-.28,-.55],[-.12,-.78]],.014),c=tsLine(x,y,[[.15,.12],[.02,.49],[.35,.80]],.014);return Math.max(a,b*.8,c*.8)*tsCut(Math.hypot(x,y))}]
+];
+const tsPageSize=12,tsThumbs=new Map(),tsMasks=new Map();let tsPage=0,tsRendered=false;
+function tsMask(sample,n){const key=sample[1]+':'+n;if(tsMasks.has(key))return tsMasks.get(key);const c=texture(n,sample[4]);if(tsMasks.size>=10)tsMasks.delete(tsMasks.keys().next().value);tsMasks.set(key,c);return c}
+function tsThumb(sample){const key=sample[1];if(tsThumbs.has(key))return tsThumbs.get(key);const c=texture(72,sample[4]),url=c.toDataURL('image/png');tsThumbs.set(key,url);return url}
+function tsAdd(sample){if(!texReady)return;texCommit();texCheckpoint();
+ const mask=tsMask(sample,Math.min(texSize,512)),c=texSurface(mask.width),g=c.getContext('2d');g.drawImage(mask,0,0);g.globalCompositeOperation='source-in';g.fillStyle=$('tex-color').value;g.fillRect(0,0,c.width,c.height);
+ // The noise category deliberately fills the square for useful mask export.
+ const side=sample[0]==='noise'?texSize:texSize*.94;texCtx.save();texCtx.globalAlpha=+$('tex-opacity').value/100;texCtx.drawImage(c,(texSize-side)/2,(texSize-side)/2,side,side);texCtx.restore();texChanged();$('tex-sample-note').textContent=sample[2]+' · 캔버스에 추가됨';
+}
+function tsRender(){if(!tsRendered)return;let cat=$('tex-sample-category').value,query=$('tex-sample-search').value.trim().toLowerCase();
+ const matches=tsSamples.filter(s=>(cat==='all'||s[0]===cat)&&(!query||(s[2]+' '+s[3]+' '+(tsCategories.find(c=>c[0]===s[0])||[])[1]).toLowerCase().includes(query)));
+ const pages=Math.max(1,Math.ceil(matches.length/tsPageSize));tsPage=clamp(tsPage,0,pages-1);const host=$('tex-presets');host.replaceChildren();const frag=document.createDocumentFragment();
+ for(const sample of matches.slice(tsPage*tsPageSize,(tsPage+1)*tsPageSize)){const b=button(sample[2],()=>tsAdd(sample));b.dataset.sample=sample[1];b.setAttribute('aria-label',sample[2]+' 텍스처 추가');const img=document.createElement('img');img.className='lab-tex-sample-image';img.src=tsThumb(sample);img.alt='';img.width=72;img.height=72;img.draggable=false;b.prepend(img);if(cat==='all'){const label=document.createElement('small');label.className='lab-tex-sample-category';label.textContent=tsCategories.find(c=>c[0]===sample[0])[1];b.append(label)}frag.append(b)}
+ host.append(frag);$('tex-sample-count').textContent=matches.length+'개 샘플 · '+(tsPage+1)+' / '+pages+' 페이지';$('tex-sample-empty').hidden=matches.length!==0;$('tex-sample-prev').disabled=tsPage===0;$('tex-sample-next').disabled=tsPage>=pages-1;$('tex-sample-pages').hidden=pages===1;
+}
+function tsEnter(){if(tsRendered)return;tsRendered=true;const select=$('tex-sample-category');for(const [id,label] of [['all','전체'],...tsCategories]){const opt=document.createElement('option');opt.value=id;const n=id==='all'?tsSamples.length:tsSamples.filter(s=>s[0]===id).length;opt.textContent=label+' ('+n+')';select.append(opt)}select.value='all';tsRender()}
+on('tex-sample-category',()=>{tsPage=0;tsRender()},'change');on('tex-sample-search',()=>{tsPage=0;tsRender()},'input');on('tex-sample-prev',()=>{tsPage--;tsRender()});on('tex-sample-next',()=>{tsPage++;tsRender()});
 on('tex-import',async()=>{const input=$('tex-import'),f=input.files?.[0];input.value='';if(!f||!texReady)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>12*1024*1024){texStatus('PNG, JPEG, WebP 형식의 12MB 이하 파일을 선택하세요.');return}try{const img=await texImage(f);if(img.naturalWidth>8192||img.naturalHeight>8192)throw Error('image too large');texCommit();texCheckpoint();const scale=Math.min(texSize/img.naturalWidth,texSize/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;texCtx.drawImage(img,(texSize-w)/2,(texSize-h)/2,w,h);texChanged()}catch{texStatus('이미지를 불러올 수 없습니다. 다른 PNG, JPEG 또는 WebP 파일을 선택하세요.')}},'change');
 function texExportCanvas(mode){if(mode==='rgba')return texBase;const c=texSurface(texSize),g=c.getContext('2d',{willReadFrequently:true});if(mode==='black'){g.fillStyle='#000';g.fillRect(0,0,texSize,texSize);g.drawImage(texBase,0,0)}else{g.drawImage(texBase,0,0);const im=g.getImageData(0,0,texSize,texSize);for(let i=0;i<im.data.length;i+=4){let a=im.data[i+3];im.data[i]=im.data[i+1]=im.data[i+2]=a;im.data[i+3]=255}g.putImageData(im,0,0)}return c}
 on('tex-export',()=>{if(!texReady)return;texCommit();const mode=$('tex-export-mode').value,c=texExportCanvas(mode),url=c.toDataURL('image/png'),a=document.createElement('a');a.href=url;a.download='fxlab-texture-'+texSize+'-'+mode+'.png';a.style.display='none';document.body.append(a);a.click();setTimeout(()=>a.remove(),1000);const status=$('tex-export-status');status.textContent='PNG '+texSize+'×'+texSize+' 저장 요청. ';const link=document.createElement('a');link.textContent='아이폰에서 이미지 열기';link.className='lab-btn';link.target='_blank';link.rel='noopener';link.href=url;link.style.display='inline-flex';status.append(link);if(texExportUrl)URL.revokeObjectURL(texExportUrl);texExportUrl='';texBlob(c).then(blob=>{if(link.isConnected){texExportUrl=URL.createObjectURL(blob);link.href=texExportUrl}}).catch(()=>{})});
